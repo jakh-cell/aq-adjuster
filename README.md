@@ -65,9 +65,35 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `tests/test_multiagent_validation.py` | Tests for the multi-agent mapping, duplicate handling, report schema and data integrity (offline, using the committed annotation table). |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
+## Install
+
+AQ Adjuster has **zero third-party runtime dependencies** (Python standard library only) and needs Python 3.10 or newer.
+
+```bash
+pip install git+https://github.com/jakh-cell/aq-adjuster.git
+```
+
+Installing adds three command-line tools:
+
+```bash
+# Score six dimension values (Detection, Containment, Recovery, Diversity, Learning, Useful function)
+aq-score 52 52 52 52 52 52 --confidence 60
+aq-score 100 96 100 0 100 100 --json
+
+# Start the zero-dependency MCP server over stdio (JSON-RPC 2.0)
+aq-mcp
+aq-mcp --self-test
+
+# Live disruption benchmark against an OpenAI-compatible endpoint
+aq-benchmark --dry-run
+aq-benchmark --provider ollama --model llama3.2 --out ollama_log.json
+```
+
+The installed Python modules keep their file names, so `import aq_formula`, `import aq_mcp_server`, and the other modules work as usual. You can also keep running the scripts straight from a clone, as shown below.
+
 ## Quickstart
 
-Requires Python 3.9 or newer. No packages to install.
+Requires Python 3.10 or newer. No packages to install.
 
 ```bash
 git clone <this-repository-url>

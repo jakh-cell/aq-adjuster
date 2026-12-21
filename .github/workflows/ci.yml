@@ -33,3 +33,20 @@ jobs:
 
       - name: MCP server self-test
         run: python3 aq_mcp_server.py --self-test
+
+      - name: Install build backend (setuptools)
+        run: python3 -m pip install setuptools
+
+      - name: Install package (pip install .)
+        run: python3 -m pip install --no-build-isolation --no-deps .
+
+      - name: Smoke-test installed package and CLI scripts
+        working-directory: /tmp
+        run: |
+          python3 -c "import aq_formula, aq_profiles, aq_validation_suite, aq_mcp_server, aq_live_benchmark, aq_av_dataset_validation, aq_alfa_uav_validation, aq_multiagent_validation; from importlib.metadata import version; assert version('aq-adjuster') == '1.0.0'; print('aq_formula', aq_formula.compute_aq([95.1, 34.63, 99.4, 25.0, 18.05, 75.61])['linear_aq'])"
+          aq-score 52 52 52 52 52 52 --confidence 60
+          aq-score 100 96 100 0 100 100 --json
+          aq-mcp --version
+          aq-benchmark --help
+          aq-benchmark --self-test
+          aq-benchmark --dry-run --out /tmp/aq_dry_run_log.json

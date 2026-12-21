@@ -32,6 +32,7 @@ Examples:
 """
 import argparse
 import json
+import math
 import sys
 
 __version__ = "1.0.0"
@@ -89,7 +90,7 @@ def _normalize(scores):
 def linear_aq(scores):
     """Weighted linear AQ on a 0-100 scale."""
     s = _normalize(scores)
-    return sum((s[d] / 100.0) * WEIGHTS[d] for d in DIMENSIONS)
+    return math.fsum((s[d] / 100.0) * WEIGHTS[d] for d in DIMENSIONS)
 
 
 def bottleneck_adjusted_aq(linear, min_dimension):

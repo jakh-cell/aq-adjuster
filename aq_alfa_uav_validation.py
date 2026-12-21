@@ -464,7 +464,7 @@ def dimension_scores(flight, ch, extra):
     if fault:
         det = 0.0 if not lats else 100.0 * (1.0 - min(lats) / dur)
     else:
-        det = 100.0 * math.exp(-sum(exc))
+        det = 100.0 * math.exp(-math.fsum(exc))
     cont = 100.0 * math.exp(-extra["altitude_loss_fraction"] / CONTAINMENT_SCALE)
     h1 = st.mean([ch[c]["h1"] for c in CHANNELS])
     h2 = st.mean([ch[c]["h2"] for c in CHANNELS])

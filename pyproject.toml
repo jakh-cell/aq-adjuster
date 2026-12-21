@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aq-adjuster"
+version = "1.0.0"
+description = "AQ Adjuster v1.0: an open, experimental resilience score for AI and autonomous systems under disruption, with a <35 bottleneck safeguard, live LLM benchmark, zero-dependency MCP server, and real-world public dataset validations."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jackson Korakianitis" }]
+keywords = ["resilience", "ai-safety", "evaluation", "mcp", "autonomous-systems", "multi-agent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/jakh-cell/aq-adjuster"
+Repository = "https://github.com/jakh-cell/aq-adjuster"
+Issues = "https://github.com/jakh-cell/aq-adjuster/issues"
+
+[project.scripts]
+aq-score = "aq_formula:main"
+aq-mcp = "aq_mcp_server:main"
+aq-benchmark = "aq_live_benchmark:main"
+
+[tool.setuptools]
+py-modules = [
+    "aq_formula",
+    "aq_live_benchmark",
+    "aq_profiles",
+    "aq_validation_suite",
+    "aq_mcp_server",
+    "aq_av_dataset_validation",
+    "aq_alfa_uav_validation",
+    "aq_multiagent_validation",
+]
