@@ -6,6 +6,8 @@ An open, experimental framework for scoring how well AI and autonomous systems h
 
 Created by **Jackson Korakianitis** (Toronto, Canada). Public v1.0 release: [announcement on X](https://x.com/i/status/2134043716557967836).
 
+**Cite / Technical Report:** [AQ Adjuster v1.0 Technical Report](paper/AQ_Adjuster_v1_Technical_Report.md) · citation metadata in [CITATION.cff](CITATION.cff).
+
 > **Status:** v1.0 weights are provisional and not yet calibrated against live systems. AQ Adjuster is an experimental resilience tool, **not** an official regulatory certification (for example under the EU AI Act, NIST AI RMF, ISO/IEC 42001, FDA GMLP, or SEC/FINRA rules). Feedback and critique are welcome.
 
 ## The formula
@@ -63,6 +65,8 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `examples/mad_mast_annotations.json` | Compact derived MAST annotation table (no trace text) for offline, reproducible rebuilds. |
 | `examples/real_world_multiagent_validation.json` | Verified JSON report of the multi-agent trace validation. |
 | `tests/test_multiagent_validation.py` | Tests for the multi-agent mapping, duplicate handling, report schema and data integrity (offline, using the committed annotation table). |
+| `paper/AQ_Adjuster_v1_Technical_Report.md` | Technical report: formula, validation suite, live LLM benchmarks and the three real-world public dataset studies, with SHA-256 provenance. |
+| `CITATION.cff` | Citation metadata (CFF 1.2.0) for GitHub's "Cite this repository" button. |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
 ## Install

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use AQ Adjuster, please cite it as below."
+title: "AQ Adjuster: Operational Adversity Testing and Bottleneck-Capped Resilience Scoring for Autonomous and Multi-Agent Systems"
+version: "1.0.0"
+date-released: "2026-12-21"
+license: "MIT"
+authors:
+  - family-names: "Korakianitis"
+    given-names: "Jackson"
+repository-code: "https://github.com/jakh-cell/aq-adjuster"
+url: "https://github.com/jakh-cell/aq-adjuster/releases/tag/v1.0.0"
+keywords:
+  - resilience
+  - adversity testing
+  - autonomous systems
+  - multi-agent systems
+  - AI evaluation
