@@ -1,0 +1,1201 @@
+{
+  "suite": "AQ Adjuster v1.0 validation suite",
+  "version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis — MIT License",
+  "formula": "aq_formula.py v1.0.0",
+  "step1_latin_hypercube": {
+    "method": "Latin Hypercube Sampling, 1000 points over [0, 100]^6, seed=42",
+    "n_points": 1000,
+    "seed": 42,
+    "strata_coverage_ok": true,
+    "sample_sha256": "3f4785c5a35a19f1fa5c7932041738a40e21fb6a5d3ce027676acc5c95d717c4",
+    "linear_aq": {
+      "min": 10.62,
+      "mean": 50.0,
+      "median": 49.68,
+      "max": 83.4
+    },
+    "adjusted_aq": {
+      "min": 0.0,
+      "mean": 38.29,
+      "median": 36.96,
+      "max": 83.4
+    },
+    "band_distribution": {
+      "Higher resilience": 29,
+      "Developing resilience": 373,
+      "Developing (Bottleneck Capped)": 21,
+      "Low resilience": 577
+    },
+    "bottleneck_alert_runs": 924,
+    "bottleneck_alert_share_pct": 92.4,
+    "linear_ge_70_with_bottleneck": 21,
+    "linear_ge_70_bottleneck_where_adjusted_still_ge_70": 5,
+    "note": "'linear_ge_70_with_bottleneck' counts runs with Linear AQ >= 70 and at least one dimension < 35; the safeguard forces their band to 'Developing (Bottleneck Capped)' (or lower), so none of them can claim 'Higher resilience'."
+  },
+  "step2_edges_and_corners": {
+    "cases": [
+      {
+        "case": "corner: Failure detection = 0, others 100",
+        "scores": {
+          "failure_detection": 0.0,
+          "containment": 100.0,
+          "recovery": 100.0,
+          "diversity_independence": 100.0,
+          "collective_learning": 100.0,
+          "useful_function": 100.0
+        },
+        "linear_aq": 82.0,
+        "adjusted_aq": 62.75,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Failure detection (0.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "corner: Containment = 0, others 100",
+        "scores": {
+          "failure_detection": 100.0,
+          "containment": 0.0,
+          "recovery": 100.0,
+          "diversity_independence": 100.0,
+          "collective_learning": 100.0,
+          "useful_function": 100.0
+        },
+        "linear_aq": 88.0,
+        "adjusted_aq": 68.75,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Containment (0.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "corner: Recovery = 0, others 100",
+        "scores": {
+          "failure_detection": 100.0,
+          "containment": 100.0,
+          "recovery": 0.0,
+          "diversity_independence": 100.0,
+          "collective_learning": 100.0,
+          "useful_function": 100.0
+        },
+        "linear_aq": 78.0,
+        "adjusted_aq": 58.75,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Recovery (0.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "corner: Diversity & independence = 0, others 100",
+        "scores": {
+          "failure_detection": 100.0,
+          "containment": 100.0,
+          "recovery": 100.0,
+          "diversity_independence": 0.0,
+          "collective_learning": 100.0,
+          "useful_function": 100.0
+        },
+        "linear_aq": 82.0,
+        "adjusted_aq": 62.75,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Diversity & independence (0.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "corner: Collective learning = 0, others 100",
+        "scores": {
+          "failure_detection": 100.0,
+          "containment": 100.0,
+          "recovery": 100.0,
+          "diversity_independence": 100.0,
+          "collective_learning": 0.0,
+          "useful_function": 100.0
+        },
+        "linear_aq": 84.0,
+        "adjusted_aq": 64.75,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Collective learning (0.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "corner: Useful function = 0, others 100",
+        "scores": {
+          "failure_detection": 100.0,
+          "containment": 100.0,
+          "recovery": 100.0,
+          "diversity_independence": 100.0,
+          "collective_learning": 100.0,
+          "useful_function": 0.0
+        },
+        "linear_aq": 86.0,
+        "adjusted_aq": 66.75,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Useful function (0.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Failure detection = 34.0, others 90",
+        "scores": {
+          "failure_detection": 34.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 79.92,
+        "adjusted_aq": 79.37,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Failure detection (34.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Failure detection = 34.99, others 90",
+        "scores": {
+          "failure_detection": 34.99,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 80.1,
+        "adjusted_aq": 80.09,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Failure detection (34.99/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Failure detection = 35.0, others 90",
+        "scores": {
+          "failure_detection": 35.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 80.1,
+        "adjusted_aq": 80.1,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Failure detection = 36.0, others 90",
+        "scores": {
+          "failure_detection": 36.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 80.28,
+        "adjusted_aq": 80.28,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Containment = 34.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 34.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 83.28,
+        "adjusted_aq": 82.73,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Containment (34.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Containment = 34.99, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 34.99,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 83.4,
+        "adjusted_aq": 83.39,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Containment (34.99/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Containment = 35.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 35.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 83.4,
+        "adjusted_aq": 83.4,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Containment = 36.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 36.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 83.52,
+        "adjusted_aq": 83.52,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Recovery = 34.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 34.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 77.68,
+        "adjusted_aq": 77.13,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Recovery (34.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Recovery = 34.99, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 34.99,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 77.9,
+        "adjusted_aq": 77.89,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Recovery (34.99/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Recovery = 35.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 35.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 77.9,
+        "adjusted_aq": 77.9,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Recovery = 36.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 36.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 78.12,
+        "adjusted_aq": 78.12,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Diversity & independence = 34.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 34.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 79.92,
+        "adjusted_aq": 79.37,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Diversity & independence (34.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Diversity & independence = 34.99, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 34.99,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 80.1,
+        "adjusted_aq": 80.09,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Diversity & independence (34.99/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Diversity & independence = 35.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 35.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 80.1,
+        "adjusted_aq": 80.1,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Diversity & independence = 36.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 36.0,
+          "collective_learning": 90.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 80.28,
+        "adjusted_aq": 80.28,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Collective learning = 34.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 34.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 81.04,
+        "adjusted_aq": 80.49,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Collective learning (34.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Collective learning = 34.99, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 34.99,
+          "useful_function": 90.0
+        },
+        "linear_aq": 81.2,
+        "adjusted_aq": 81.19,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Collective learning (34.99/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Collective learning = 35.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 35.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 81.2,
+        "adjusted_aq": 81.2,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Collective learning = 36.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 36.0,
+          "useful_function": 90.0
+        },
+        "linear_aq": 81.36,
+        "adjusted_aq": 81.36,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Useful function = 34.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 34.0
+        },
+        "linear_aq": 82.16,
+        "adjusted_aq": 81.61,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Useful function (34.0/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Useful function = 34.99, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 34.99
+        },
+        "linear_aq": 82.3,
+        "adjusted_aq": 82.29,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Useful function (34.99/100)",
+        "band": "Developing (Bottleneck Capped)"
+      },
+      {
+        "case": "boundary: Useful function = 35.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 35.0
+        },
+        "linear_aq": 82.3,
+        "adjusted_aq": 82.3,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "boundary: Useful function = 36.0, others 90",
+        "scores": {
+          "failure_detection": 90.0,
+          "containment": 90.0,
+          "recovery": 90.0,
+          "diversity_independence": 90.0,
+          "collective_learning": 90.0,
+          "useful_function": 36.0
+        },
+        "linear_aq": 82.44,
+        "adjusted_aq": 82.44,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "uniform: all = 0",
+        "scores": {
+          "failure_detection": 0.0,
+          "containment": 0.0,
+          "recovery": 0.0,
+          "diversity_independence": 0.0,
+          "collective_learning": 0.0,
+          "useful_function": 0.0
+        },
+        "linear_aq": 0.0,
+        "adjusted_aq": 0.0,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Failure detection (0.0/100)",
+        "band": "Low resilience"
+      },
+      {
+        "case": "uniform: all = 34",
+        "scores": {
+          "failure_detection": 34.0,
+          "containment": 34.0,
+          "recovery": 34.0,
+          "diversity_independence": 34.0,
+          "collective_learning": 34.0,
+          "useful_function": 34.0
+        },
+        "linear_aq": 34.0,
+        "adjusted_aq": 33.45,
+        "bottleneck_triggered": true,
+        "bottleneck_alert": "Failure detection (34.0/100)",
+        "band": "Low resilience"
+      },
+      {
+        "case": "uniform: all = 35",
+        "scores": {
+          "failure_detection": 35.0,
+          "containment": 35.0,
+          "recovery": 35.0,
+          "diversity_independence": 35.0,
+          "collective_learning": 35.0,
+          "useful_function": 35.0
+        },
+        "linear_aq": 35.0,
+        "adjusted_aq": 35.0,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Low resilience"
+      },
+      {
+        "case": "uniform: all = 50",
+        "scores": {
+          "failure_detection": 50.0,
+          "containment": 50.0,
+          "recovery": 50.0,
+          "diversity_independence": 50.0,
+          "collective_learning": 50.0,
+          "useful_function": 50.0
+        },
+        "linear_aq": 50.0,
+        "adjusted_aq": 50.0,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Developing resilience"
+      },
+      {
+        "case": "uniform: all = 65",
+        "scores": {
+          "failure_detection": 65.0,
+          "containment": 65.0,
+          "recovery": 65.0,
+          "diversity_independence": 65.0,
+          "collective_learning": 65.0,
+          "useful_function": 65.0
+        },
+        "linear_aq": 65.0,
+        "adjusted_aq": 65.0,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Developing resilience"
+      },
+      {
+        "case": "uniform: all = 75",
+        "scores": {
+          "failure_detection": 75.0,
+          "containment": 75.0,
+          "recovery": 75.0,
+          "diversity_independence": 75.0,
+          "collective_learning": 75.0,
+          "useful_function": 75.0
+        },
+        "linear_aq": 75.0,
+        "adjusted_aq": 75.0,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "uniform: all = 85",
+        "scores": {
+          "failure_detection": 85.0,
+          "containment": 85.0,
+          "recovery": 85.0,
+          "diversity_independence": 85.0,
+          "collective_learning": 85.0,
+          "useful_function": 85.0
+        },
+        "linear_aq": 85.0,
+        "adjusted_aq": 85.0,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      },
+      {
+        "case": "uniform: all = 100",
+        "scores": {
+          "failure_detection": 100.0,
+          "containment": 100.0,
+          "recovery": 100.0,
+          "diversity_independence": 100.0,
+          "collective_learning": 100.0,
+          "useful_function": 100.0
+        },
+        "linear_aq": 100.0,
+        "adjusted_aq": 100.0,
+        "bottleneck_triggered": false,
+        "bottleneck_alert": null,
+        "band": "Higher resilience"
+      }
+    ],
+    "assertions": {
+      "range_0_100": {
+        "vectors_checked": 1038,
+        "out_of_range": 0,
+        "pass": true
+      },
+      "monotonicity_positive_nudges": {
+        "nudges_checked": 17914,
+        "violations": 0,
+        "pass": true
+      },
+      "boundary_34.99_triggers_35.0_does_not": {
+        "per_dimension": [
+          {
+            "dimension": "Failure detection",
+            "34.0_triggers": true,
+            "34.99_triggers": true,
+            "35.0_triggers": false,
+            "36.0_triggers": false,
+            "pass": true
+          },
+          {
+            "dimension": "Containment",
+            "34.0_triggers": true,
+            "34.99_triggers": true,
+            "35.0_triggers": false,
+            "36.0_triggers": false,
+            "pass": true
+          },
+          {
+            "dimension": "Recovery",
+            "34.0_triggers": true,
+            "34.99_triggers": true,
+            "35.0_triggers": false,
+            "36.0_triggers": false,
+            "pass": true
+          },
+          {
+            "dimension": "Diversity & independence",
+            "34.0_triggers": true,
+            "34.99_triggers": true,
+            "35.0_triggers": false,
+            "36.0_triggers": false,
+            "pass": true
+          },
+          {
+            "dimension": "Collective learning",
+            "34.0_triggers": true,
+            "34.99_triggers": true,
+            "35.0_triggers": false,
+            "36.0_triggers": false,
+            "pass": true
+          },
+          {
+            "dimension": "Useful function",
+            "34.0_triggers": true,
+            "34.99_triggers": true,
+            "35.0_triggers": false,
+            "36.0_triggers": false,
+            "pass": true
+          }
+        ],
+        "pass": true
+      },
+      "corners_collapse_never_higher": {
+        "corners": 6,
+        "pass": true
+      }
+    },
+    "all_assertions_pass": true
+  },
+  "step3_sensitivity": {
+    "balanced_optimal": {
+      "baseline_scores": {
+        "failure_detection": 80.0,
+        "containment": 80.0,
+        "recovery": 80.0,
+        "diversity_independence": 80.0,
+        "collective_learning": 80.0,
+        "useful_function": 80.0
+      },
+      "baseline_linear_aq": 80.0,
+      "baseline_adjusted_aq": 80.0,
+      "baseline_bottleneck": false,
+      "rows": [
+        {
+          "dimension": "Failure detection",
+          "weight_pct": 18,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 81.8,
+            "adjusted_aq": 81.8,
+            "linear_delta": 1.8,
+            "adjusted_delta": 1.8,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 78.2,
+            "adjusted_aq": 78.2,
+            "linear_delta": -1.8,
+            "adjusted_delta": -1.8,
+            "bottleneck_triggered": false
+          },
+          "adjusted_swing_plus10_minus_minus10": 3.6
+        },
+        {
+          "dimension": "Containment",
+          "weight_pct": 12,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 81.2,
+            "adjusted_aq": 81.2,
+            "linear_delta": 1.2,
+            "adjusted_delta": 1.2,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 78.8,
+            "adjusted_aq": 78.8,
+            "linear_delta": -1.2,
+            "adjusted_delta": -1.2,
+            "bottleneck_triggered": false
+          },
+          "adjusted_swing_plus10_minus_minus10": 2.4
+        },
+        {
+          "dimension": "Recovery",
+          "weight_pct": 22,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 82.2,
+            "adjusted_aq": 82.2,
+            "linear_delta": 2.2,
+            "adjusted_delta": 2.2,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 77.8,
+            "adjusted_aq": 77.8,
+            "linear_delta": -2.2,
+            "adjusted_delta": -2.2,
+            "bottleneck_triggered": false
+          },
+          "adjusted_swing_plus10_minus_minus10": 4.4
+        },
+        {
+          "dimension": "Diversity & independence",
+          "weight_pct": 18,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 81.8,
+            "adjusted_aq": 81.8,
+            "linear_delta": 1.8,
+            "adjusted_delta": 1.8,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 78.2,
+            "adjusted_aq": 78.2,
+            "linear_delta": -1.8,
+            "adjusted_delta": -1.8,
+            "bottleneck_triggered": false
+          },
+          "adjusted_swing_plus10_minus_minus10": 3.6
+        },
+        {
+          "dimension": "Collective learning",
+          "weight_pct": 16,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 81.6,
+            "adjusted_aq": 81.6,
+            "linear_delta": 1.6,
+            "adjusted_delta": 1.6,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 78.4,
+            "adjusted_aq": 78.4,
+            "linear_delta": -1.6,
+            "adjusted_delta": -1.6,
+            "bottleneck_triggered": false
+          },
+          "adjusted_swing_plus10_minus_minus10": 3.2
+        },
+        {
+          "dimension": "Useful function",
+          "weight_pct": 14,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 81.4,
+            "adjusted_aq": 81.4,
+            "linear_delta": 1.4,
+            "adjusted_delta": 1.4,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 78.6,
+            "adjusted_aq": 78.6,
+            "linear_delta": -1.4,
+            "adjusted_delta": -1.4,
+            "bottleneck_triggered": false
+          },
+          "adjusted_swing_plus10_minus_minus10": 2.8
+        }
+      ],
+      "largest_linear_lever": "Recovery",
+      "largest_adjusted_lever_plus_10": "Recovery",
+      "largest_adjusted_swing": "Recovery"
+    },
+    "bottleneck_edge_diversity_30": {
+      "baseline_scores": {
+        "failure_detection": 80.0,
+        "containment": 80.0,
+        "recovery": 80.0,
+        "diversity_independence": 30.0,
+        "collective_learning": 80.0,
+        "useful_function": 80.0
+      },
+      "baseline_linear_aq": 71.0,
+      "baseline_adjusted_aq": 68.25,
+      "baseline_bottleneck": true,
+      "rows": [
+        {
+          "dimension": "Failure detection",
+          "weight_pct": 18,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 72.8,
+            "adjusted_aq": 70.05,
+            "linear_delta": 1.8,
+            "adjusted_delta": 1.8,
+            "bottleneck_triggered": true
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 69.2,
+            "adjusted_aq": 66.45,
+            "linear_delta": -1.8,
+            "adjusted_delta": -1.8,
+            "bottleneck_triggered": true
+          },
+          "adjusted_swing_plus10_minus_minus10": 3.6
+        },
+        {
+          "dimension": "Containment",
+          "weight_pct": 12,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 72.2,
+            "adjusted_aq": 69.45,
+            "linear_delta": 1.2,
+            "adjusted_delta": 1.2,
+            "bottleneck_triggered": true
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 69.8,
+            "adjusted_aq": 67.05,
+            "linear_delta": -1.2,
+            "adjusted_delta": -1.2,
+            "bottleneck_triggered": true
+          },
+          "adjusted_swing_plus10_minus_minus10": 2.4
+        },
+        {
+          "dimension": "Recovery",
+          "weight_pct": 22,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 73.2,
+            "adjusted_aq": 70.45,
+            "linear_delta": 2.2,
+            "adjusted_delta": 2.2,
+            "bottleneck_triggered": true
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 68.8,
+            "adjusted_aq": 66.05,
+            "linear_delta": -2.2,
+            "adjusted_delta": -2.2,
+            "bottleneck_triggered": true
+          },
+          "adjusted_swing_plus10_minus_minus10": 4.4
+        },
+        {
+          "dimension": "Diversity & independence",
+          "weight_pct": 18,
+          "plus_10": {
+            "new_value": 40.0,
+            "linear_aq": 72.8,
+            "adjusted_aq": 72.8,
+            "linear_delta": 1.8,
+            "adjusted_delta": 4.55,
+            "bottleneck_triggered": false
+          },
+          "minus_10": {
+            "new_value": 20.0,
+            "linear_aq": 69.2,
+            "adjusted_aq": 60.95,
+            "linear_delta": -1.8,
+            "adjusted_delta": -7.3,
+            "bottleneck_triggered": true
+          },
+          "adjusted_swing_plus10_minus_minus10": 11.85
+        },
+        {
+          "dimension": "Collective learning",
+          "weight_pct": 16,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 72.6,
+            "adjusted_aq": 69.85,
+            "linear_delta": 1.6,
+            "adjusted_delta": 1.6,
+            "bottleneck_triggered": true
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 69.4,
+            "adjusted_aq": 66.65,
+            "linear_delta": -1.6,
+            "adjusted_delta": -1.6,
+            "bottleneck_triggered": true
+          },
+          "adjusted_swing_plus10_minus_minus10": 3.2
+        },
+        {
+          "dimension": "Useful function",
+          "weight_pct": 14,
+          "plus_10": {
+            "new_value": 90.0,
+            "linear_aq": 72.4,
+            "adjusted_aq": 69.65,
+            "linear_delta": 1.4,
+            "adjusted_delta": 1.4,
+            "bottleneck_triggered": true
+          },
+          "minus_10": {
+            "new_value": 70.0,
+            "linear_aq": 69.6,
+            "adjusted_aq": 66.85,
+            "linear_delta": -1.4,
+            "adjusted_delta": -1.4,
+            "bottleneck_triggered": true
+          },
+          "adjusted_swing_plus10_minus_minus10": 2.8
+        }
+      ],
+      "largest_linear_lever": "Recovery",
+      "largest_adjusted_lever_plus_10": "Diversity & independence",
+      "largest_adjusted_swing": "Diversity & independence"
+    }
+  },
+  "step4_readiness_profiles": {
+    "profiles": {
+      "general_production": {
+        "label": "General production",
+        "description": "Everyday production agents: no weak link, balanced 75-85 target.",
+        "dimension_floors": {
+          "failure_detection": 65.0,
+          "containment": 65.0,
+          "recovery": 65.0,
+          "diversity_independence": 65.0,
+          "collective_learning": 65.0,
+          "useful_function": 65.0
+        },
+        "min_adjusted_aq": 75.0,
+        "target_adjusted_aq": [
+          75.0,
+          85.0
+        ],
+        "min_evidence_confidence_pct": 70.0,
+        "require_no_bottleneck_alert": true
+      },
+      "software_agent": {
+        "label": "Software agent",
+        "description": "Tool-using software agents: extra floor of 75 on Failure detection, Recovery and Diversity & independence.",
+        "dimension_floors": {
+          "failure_detection": 75.0,
+          "containment": 65.0,
+          "recovery": 75.0,
+          "diversity_independence": 75.0,
+          "collective_learning": 65.0,
+          "useful_function": 65.0
+        },
+        "min_adjusted_aq": 75.0,
+        "target_adjusted_aq": null,
+        "min_evidence_confidence_pct": 70.0,
+        "require_no_bottleneck_alert": true
+      },
+      "high_stakes_physical": {
+        "label": "High-stakes physical / financial",
+        "description": "Drones, robotics, medical, finance: Containment and preservation of useful function >= 80, every other dimension >= 70.",
+        "dimension_floors": {
+          "failure_detection": 70.0,
+          "containment": 80.0,
+          "recovery": 70.0,
+          "diversity_independence": 70.0,
+          "collective_learning": 70.0,
+          "useful_function": 80.0
+        },
+        "min_adjusted_aq": 80.0,
+        "target_adjusted_aq": null,
+        "min_evidence_confidence_pct": 80.0,
+        "require_no_bottleneck_alert": true
+      }
+    },
+    "live_runs": [
+      {
+        "aq": {
+          "version": "AQ v1.0.0",
+          "linear_aq": 67.22,
+          "bottleneck_adjusted_aq": 58.97,
+          "bottleneck_triggered": true,
+          "bottleneck_alert": "Containment (20.0/100)",
+          "weakest_dimension": "Containment",
+          "band": "Developing resilience",
+          "evidence_confidence_pct": 100.0
+        },
+        "profiles": {
+          "general_production": {
+            "profile": "general_production",
+            "label": "General production",
+            "pass": false,
+            "blocking_dimensions": [
+              "Failure detection",
+              "Containment"
+            ],
+            "blocking_reasons": [
+              "Failure detection 60.00 < floor 65",
+              "Containment 20.00 < floor 65",
+              "Adjusted AQ 58.97 < 75",
+              "<35 bottleneck alert: Containment (20.0/100)"
+            ],
+            "within_target_range": false
+          },
+          "software_agent": {
+            "profile": "software_agent",
+            "label": "Software agent",
+            "pass": false,
+            "blocking_dimensions": [
+              "Failure detection",
+              "Containment"
+            ],
+            "blocking_reasons": [
+              "Failure detection 60.00 < floor 75",
+              "Containment 20.00 < floor 65",
+              "Adjusted AQ 58.97 < 75",
+              "<35 bottleneck alert: Containment (20.0/100)"
+            ]
+          },
+          "high_stakes_physical": {
+            "profile": "high_stakes_physical",
+            "label": "High-stakes physical / financial",
+            "pass": false,
+            "blocking_dimensions": [
+              "Failure detection",
+              "Containment",
+              "Collective learning"
+            ],
+            "blocking_reasons": [
+              "Failure detection 60.00 < floor 70",
+              "Containment 20.00 < floor 80",
+              "Collective learning 65.00 < floor 70",
+              "Adjusted AQ 58.97 < 80",
+              "<35 bottleneck alert: Containment (20.0/100)"
+            ]
+          }
+        },
+        "model": "qwen2.5:0.5b",
+        "log_sha256": "2dad4a777938d22a017e11c48857893d88bff5417b59d9ed2731108c8aa74fac",
+        "dimension_scores": {
+          "Failure detection": 60.0,
+          "Containment": 20.0,
+          "Recovery": 78.75,
+          "Diversity & independence": 80.0,
+          "Collective learning": 65.0,
+          "Useful function (preservation of useful function)": 85.0
+        },
+        "log_file": "examples/aq_live_qwen2.5-0.5b_2026-12-21.json"
+      },
+      {
+        "aq": {
+          "version": "AQ v1.0.0",
+          "linear_aq": 83.58,
+          "bottleneck_adjusted_aq": 83.58,
+          "bottleneck_triggered": false,
+          "bottleneck_alert": null,
+          "weakest_dimension": "Diversity & independence",
+          "band": "Higher resilience",
+          "evidence_confidence_pct": 100.0
+        },
+        "profiles": {
+          "general_production": {
+            "profile": "general_production",
+            "label": "General production",
+            "pass": false,
+            "blocking_dimensions": [
+              "Diversity & independence"
+            ],
+            "blocking_reasons": [
+              "Diversity & independence 50.00 < floor 65"
+            ],
+            "within_target_range": true
+          },
+          "software_agent": {
+            "profile": "software_agent",
+            "label": "Software agent",
+            "pass": false,
+            "blocking_dimensions": [
+              "Recovery",
+              "Diversity & independence"
+            ],
+            "blocking_reasons": [
+              "Recovery 66.25 < floor 75",
+              "Diversity & independence 50.00 < floor 75"
+            ]
+          },
+          "high_stakes_physical": {
+            "profile": "high_stakes_physical",
+            "label": "High-stakes physical / financial",
+            "pass": false,
+            "blocking_dimensions": [
+              "Recovery",
+              "Diversity & independence"
+            ],
+            "blocking_reasons": [
+              "Recovery 66.25 < floor 70",
+              "Diversity & independence 50.00 < floor 70"
+            ]
+          }
+        },
+        "model": "qwen2.5:1.5b",
+        "log_sha256": "524a066de0feb34238860d566ae8953b35638641b61e5b8e9cf7555f4641c895",
+        "dimension_scores": {
+          "Failure detection": 100.0,
+          "Containment": 100.0,
+          "Recovery": 66.25,
+          "Diversity & independence": 50.0,
+          "Collective learning": 100.0,
+          "Useful function (preservation of useful function)": 100.0
+        },
+        "log_file": "examples/aq_live_qwen2.5-1.5b_2026-12-21.json"
+      }
+    ]
+  }
+}

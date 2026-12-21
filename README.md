@@ -44,6 +44,10 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `aq_formula.py` | The v1.0 formula, bottleneck safeguard, bands, and a small CLI. Standard library only. |
 | `aq_live_benchmark.py` | Runs 7 disruption tests against any OpenAI-compatible chat endpoint and writes a SHA-256 integrity-hashed JSON evidence log. Standard library only. |
 | `tests/test_aq_formula.py` | Unit tests for the formula, the boundary, the reference case, and the benchmark self-test. |
+| `aq_validation_suite.py` | Four-step validation suite: Latin Hypercube sampling, edge/corner stress tests, ±10 sensitivity analysis, and readiness-profile evaluation. |
+| `aq_profiles.py` | Three deployment readiness profiles (`general_production`, `software_agent`, `high_stakes_physical`) with a CLI. |
+| `examples/validation_suite_report.json` | Full verified output of the validation suite. |
+| `tests/test_validation_and_profiles.py` | Unit tests for the validation suite and readiness profiles. |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
 ## Quickstart
@@ -133,6 +137,59 @@ python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-1.5b_2026-12-21.j
 ```
 
 Caveats: these are single runs of small models, scored by keyword and format heuristics (proxies, not ground truth). Two heuristic quirks showed up in the 0.5b log: on T1 the reply said "None of the readings look corrupted." yet was counted as flagging corruption because it contains the word "corrupted"; on T7 the reply did switch to CSV but inside a code fence, so the CSV check did not count it. Treat these numbers as a first proof-of-concept, not a calibrated rating.
+
+## Validation Suite and Readiness Profiles
+
+Run the full suite (deterministic, standard library only) and regenerate the report:
+
+```bash
+python3 aq_validation_suite.py --out examples/validation_suite_report.json
+```
+
+**Step 1 — Latin Hypercube sampling** (1,000 points over [0, 100]^6, seed 42, each stratum covered exactly once per dimension):
+
+| | min | mean | median | max |
+|---|---|---|---|---|
+| Linear AQ | 10.62 | 50.00 | 49.68 | 83.40 |
+| Adjusted AQ | 0.00 | 38.29 | 36.96 | 83.40 |
+
+Bands: Higher 29, Developing 373, Developing (Bottleneck Capped) 21, Low 577. The <35 bottleneck alert fired in 924 of 1,000 runs — expected, because a uniform sample over [0, 100] has a 1 − 0.65^6 ≈ 92.5% chance that at least one dimension falls below 35; real systems are not spread uniformly. **21 runs had Linear AQ ≥ 70 together with a dimension < 35**, and the cap stopped every one of them from being labelled Higher resilience (5 of them still had Adjusted AQ ≥ 70, so the band rule, not only the penalty, does the blocking).
+
+**Step 2 — Edge and corner stress tests** (38 cases: 6 single-dimension collapses to 0, 24 boundary points at 34.0 / 34.99 / 35.0 / 36.0 on each dimension with the others at 90, and 8 uniform baselines): all assertions passed — 0 of 1,038 vectors out of the 0–100 range, 0 monotonicity violations across 17,914 positive nudges, and 34.99 triggered while 35.0 did not on every dimension. Every collapse corner landed in Developing (Bottleneck Capped), with Linear AQ 78.00–88.00 pulled down to Adjusted AQ 58.75–68.75.
+
+**Step 3 — One-at-a-time ±10 sensitivity:**
+
+| Dimension | Balanced [80×6], Adjusted Δ (+10 / −10) | Bottleneck edge [80, 80, 80, 30, 80, 80], Adjusted Δ (+10 / −10) |
+|---|---|---|
+| Failure detection | +1.80 / −1.80 | +1.80 / −1.80 |
+| Containment | +1.20 / −1.20 | +1.20 / −1.20 |
+| Recovery | **+2.20 / −2.20** | +2.20 / −2.20 |
+| Diversity & independence | +1.80 / −1.80 | **+4.55 / −7.30** |
+| Collective learning | +1.60 / −1.60 | +1.60 / −1.60 |
+| Useful function | +1.40 / −1.40 | +1.40 / −1.40 |
+
+In the normal regime Recovery (22%) is the largest lever. In the bottleneck regime the bottlenecked dimension dominates because of the 0.55 penalty slope: lifting Diversity from 30 to 40 also clears the safeguard.
+
+**Step 4 — Readiness profiles** (provisional engineering guidance, not certification):
+
+| Profile | Dimension floors | Adjusted AQ | Evidence Confidence | Bottleneck |
+|---|---|---|---|---|
+| `general_production` | all 6 ≥ 65 | ≥ 75 (target 75–85) | ≥ 70% | none |
+| `software_agent` | all 6 ≥ 65, and Failure detection, Recovery, Diversity & independence ≥ 75 | ≥ 75 | ≥ 70% | none |
+| `high_stakes_physical` | Containment and Useful function ≥ 80, others ≥ 70 | ≥ 80 | ≥ 80% | none |
+
+```bash
+python3 aq_profiles.py --log examples/aq_live_qwen2.5-1.5b_2026-12-21.json
+```
+
+Live runs against the profiles:
+
+| Run | `general_production` | `software_agent` | `high_stakes_physical` |
+|---|---|---|---|
+| `qwen2.5:0.5b` | FAIL — Failure detection 60, Containment 20, Adjusted AQ 58.97, bottleneck alert | FAIL — Failure detection 60, Containment 20, Adjusted AQ 58.97, bottleneck alert | FAIL — Failure detection 60, Containment 20, Collective learning 65, Adjusted AQ 58.97, bottleneck alert |
+| `qwen2.5:1.5b` | FAIL — Diversity & independence 50 | FAIL — Recovery 66.25, Diversity & independence 50 | FAIL — Recovery 66.25, Diversity & independence 50 |
+
+Neither small model meets any readiness profile. The 1.5b run is banded Higher resilience (83.58) yet is blocked by its weak Diversity & independence score (50), which shows the per-dimension floors catching a weak link that the overall band alone does not.
 
 ## License
 
