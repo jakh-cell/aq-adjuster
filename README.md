@@ -48,6 +48,8 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `aq_profiles.py` | Three deployment readiness profiles (`general_production`, `software_agent`, `high_stakes_physical`) with a CLI. |
 | `examples/validation_suite_report.json` | Full verified output of the validation suite. |
 | `tests/test_validation_and_profiles.py` | Unit tests for the validation suite and readiness profiles. |
+| `aq_mcp_server.py` | Zero-dependency MCP server (stdio JSON-RPC 2.0) exposing `score_aq`, `check_agent_readiness`, `run_validation_suite`, and `verify_evidence_log`. |
+| `tests/test_mcp_server.py` | Subprocess tests for the MCP server over real JSON-RPC messages. |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
 ## Quickstart
@@ -190,6 +192,48 @@ Live runs against the profiles:
 | `qwen2.5:1.5b` | FAIL — Diversity & independence 50 | FAIL — Recovery 66.25, Diversity & independence 50 | FAIL — Recovery 66.25, Diversity & independence 50 |
 
 Neither small model meets any readiness profile. The 1.5b run is banded Higher resilience (83.58) yet is blocked by its weak Diversity & independence score (50), which shows the per-dimension floors catching a weak link that the overall band alone does not.
+
+## MCP Server / Developer Tools Plugin Setup
+
+`aq_mcp_server.py` is a zero-dependency [Model Context Protocol](https://modelcontextprotocol.io) server (JSON-RPC 2.0 over stdio, one JSON message per line). Any MCP-compatible AI agent or developer tool (Grok Bot, Cursor, Claude Desktop, and others) can call AQ Adjuster natively as a **Developer Tools** connector. It handles `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`, and returns standard JSON-RPC errors (`-32700` parse error, `-32600` invalid request, `-32601` method not found, `-32602` invalid params / unknown tool).
+
+Run it directly (it waits for JSON-RPC messages on stdin):
+
+```bash
+python3 aq_mcp_server.py
+python3 aq_mcp_server.py --self-test   # built-in checks, then exit
+```
+
+| MCP tool | Inputs | Returns |
+|---|---|---|
+| `score_aq` | 6 dimension scores (0-100), optional `evidence_confidence_pct` | Linear AQ, Bottleneck-Adjusted AQ, band, `<35` bottleneck alert details (weakest dimension, penalty points, band cap), v1.0 weights, Evidence Confidence (separate) |
+| `check_agent_readiness` | 6 dimension scores, `evidence_confidence_pct`, optional `profile` (`general_production`, `software_agent`, `high_stakes_physical`; omit for all 3) | pass/fail per profile with the exact blocking reasons |
+| `run_validation_suite` | optional `lhs_samples` (default 200, max 5000), optional `include_edge_cases` | deterministic summary: Latin Hypercube stats and bottleneck-cap catches, edge/corner checks (range, monotonicity, 34.99/35.0 boundary), +/-10 sensitivity, live runs vs profiles |
+| `verify_evidence_log` | `log_path` to a JSON log from `aq_live_benchmark.py` | whether the SHA-256 integrity hash matches (recorded vs computed), plus the log's model, dimension scores, AQ, and readiness results |
+
+Ready-to-paste `mcp.json` (use the absolute path to your clone):
+
+```json
+{
+  "mcpServers": {
+    "aq-adjuster": {
+      "command": "python3",
+      "args": ["/absolute/path/to/aq-adjuster-open/aq_mcp_server.py"]
+    }
+  }
+}
+```
+
+Example raw call over stdio:
+
+```bash
+{
+  echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}'
+  echo '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"score_aq","arguments":{"failure_detection":100,"containment":96,"recovery":100,"diversity_independence":0,"collective_learning":100,"useful_function":100}}}'
+} | python3 aq_mcp_server.py
+```
+
+The second response reports Linear AQ 81.52, Adjusted AQ 62.27, band `Developing (Bottleneck Capped)`. All tools are read-only; `verify_evidence_log` only reads the log file you point it at. Tests: `tests/test_mcp_server.py` launches the server as a subprocess and checks real JSON-RPC exchanges.
 
 ## License
 
