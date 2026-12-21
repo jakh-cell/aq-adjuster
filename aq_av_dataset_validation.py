@@ -166,7 +166,7 @@ class Dataset:
 
     def agg(self, m, ts):
         ts = set(ts)
-        miles = sum(float(r[t] or 0) for r in self.miles if r["Manufacturer"] == m for t in ts)
+        miles = math.fsum(float(r[t] or 0) for r in self.miles if r["Manufacturer"] == m for t in ts)
         d = sum(1 for r in self.dis if r["Manufacturer"] == m and r["MonthID"] in ts)
         c = sum(1 for r in self.col if r["Manufacturer"] == m and r["MonthID"] in ts)
         return miles, d, c
@@ -203,7 +203,7 @@ def change_score(later, earlier):
 def diversity_score(counts, d):
     if d < 2:
         return 100.0
-    h = -sum((v / d) * math.log(v / d) for v in counts.values())
+    h = -math.fsum((v / d) * math.log(v / d) for v in counts.values())
     return clamp(100.0 * h / math.log(d))
 
 
