@@ -1,0 +1,1877 @@
+{
+  "report": "AQ Adjuster v1.0 real-world public multi-agent AI failure trace validation",
+  "script_version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public multi-agent traces (MAD / MAST, UC Berkeley): LLM-judge MAST failure-mode labels mapped to the six AQ dimensions. Not a formal safety or production readiness certification, and not a judgement of any framework, model, or vendor.",
+  "source": {
+    "dataset": "MAD: Multi-Agent System Traces Dataset (MAST annotations)",
+    "dataset_url": "https://huggingface.co/datasets/mcemri/MAST-Data",
+    "pinned_revision": "95118ac951421753cf1deb87ddea3b01e693c41b",
+    "files": {
+      "full": {
+        "url": "https://huggingface.co/datasets/mcemri/MAST-Data/resolve/95118ac951421753cf1deb87ddea3b01e693c41b/MAD_full_dataset.json",
+        "bytes": 199574367,
+        "sha256": "d636ac63dfc1c6af2d312e862f4b7d383b62d3898d431ccd0e7a79d21d85406f"
+      },
+      "human_labelled": {
+        "url": "https://huggingface.co/datasets/mcemri/MAST-Data/resolve/95118ac951421753cf1deb87ddea3b01e693c41b/MAD_human_labelled_dataset.json",
+        "sha256": "30a0c4075078e9a1b8c39bc608d2b5156cc64c6bda1f6fd262786eb81ff4a286",
+        "note": "19 traces from the inter-annotator agreement study; rounds use different taxonomy revisions, so it is not used for scoring."
+      }
+    },
+    "upstream_repository": "https://github.com/multi-agent-systems-failure-taxonomy/MAST",
+    "upstream_repository_commit": "a70542e541b2104ef8fcd785778179e173fb8d70",
+    "license": "CC-BY-4.0",
+    "annotation_method": "LLM-as-a-judge MAST annotations (binary per failure mode), per the dataset card.",
+    "citation": "Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., Keutzer, K., Parameswaran, A., Klein, D., Ramchandran, K., Zaharia, M., Gonzalez, J. E., and Stoica, I. (2025). Why Do Multi-Agent LLM Systems Fail? NeurIPS 2025. arXiv:2503.13657.",
+    "loaded_from": "MAD_full_dataset.json (pinned, SHA-256 verified)"
+  },
+  "records": {
+    "published_rows": 1642,
+    "distinct_trajectories_global": 1537,
+    "trace_collections": 18,
+    "mas_frameworks": [
+      "AG2",
+      "AppWorld",
+      "ChatDev",
+      "HyperAgent",
+      "Magentic",
+      "MetaGPT",
+      "OpenManus"
+    ],
+    "llms": [
+      "Claude",
+      "CodeLlama",
+      "GPT-4o",
+      "GPT-4o-mini",
+      "Qwen"
+    ],
+    "benchmarks": [
+      "GAIA",
+      "GSM",
+      "MMLU",
+      "Olympiad",
+      "ProgramDev",
+      "ProgramDev-v2",
+      "SWE-Bench-Lite",
+      "Test-C"
+    ],
+    "rows_with_all_labels_null": 4,
+    "rows_by_collection": {
+      "AG2_GSM_Plus_Claude": 193,
+      "AG2_GSM_Plus_GPT4o": 30,
+      "AG2_MMLU_GPT4o_Mini": 168,
+      "AG2_Olympiad_GPT4o": 206,
+      "AppWorld_Test-C_GPT-4o": 30,
+      "ChatDev_ProgramDev-v2_CodeLlama": 100,
+      "ChatDev_ProgramDev-v2_Qwen": 100,
+      "ChatDev_ProgramDev2_GPT4o": 100,
+      "ChatDev_ProgramDev_GPT4o": 30,
+      "HyperAgent_SWE-Bench-Lite_Claude": 30,
+      "MagenticOne_GAIA_GPT4o": 30,
+      "Magentic_One_GPT4o": 165,
+      "MetaGPT_ProgramDev-v2_CodeLlama": 100,
+      "MetaGPT_ProgramDev-v2_Qwen": 100,
+      "MetaGPT_ProgramDev2_Claude": 100,
+      "MetaGPT_ProgramDev2_GPT4o": 100,
+      "MetaGPT_ProgramDev_GPT4o": 30,
+      "OpenManus_ProgramDev_GPT4o": 30
+    },
+    "distinct_trajectories_by_collection": {
+      "AG2_GSM_Plus_Claude": 193,
+      "AG2_GSM_Plus_GPT4o": 30,
+      "AG2_MMLU_GPT4o_Mini": 168,
+      "AG2_Olympiad_GPT4o": 206,
+      "AppWorld_Test-C_GPT-4o": 29,
+      "ChatDev_ProgramDev-v2_CodeLlama": 30,
+      "ChatDev_ProgramDev-v2_Qwen": 96,
+      "ChatDev_ProgramDev2_GPT4o": 100,
+      "ChatDev_ProgramDev_GPT4o": 30,
+      "HyperAgent_SWE-Bench-Lite_Claude": 30,
+      "MagenticOne_GAIA_GPT4o": 30,
+      "Magentic_One_GPT4o": 165,
+      "MetaGPT_ProgramDev-v2_CodeLlama": 100,
+      "MetaGPT_ProgramDev-v2_Qwen": 100,
+      "MetaGPT_ProgramDev2_Claude": 100,
+      "MetaGPT_ProgramDev2_GPT4o": 100,
+      "MetaGPT_ProgramDev_GPT4o": 30,
+      "OpenManus_ProgramDev_GPT4o": 30
+    }
+  },
+  "mapping": {
+    "failure_detection": {
+      "weight": 18,
+      "mast_modes": [
+        "2.2 Fail to Ask for Clarification",
+        "3.2 No or Incomplete Verification",
+        "3.3 Incorrect Verification"
+      ],
+      "proxy": "How rarely the trace shows a failure to obtain or check information: failing to ask for clarification (2.2), no or incomplete verification (3.2), incorrect verification (3.3).",
+      "formula": "100 * (1 - mean over the mapped modes of the mode's flag rate in the unit)"
+    },
+    "containment": {
+      "weight": 12,
+      "mast_modes": [
+        "1.4 Loss of Conversation History",
+        "2.1 Conversation Reset",
+        "2.3 Task Derailment"
+      ],
+      "proxy": "How rarely a problem spreads through the run: loss of conversation history (1.4), conversation reset (2.1), task derailment (2.3).",
+      "formula": "100 * (1 - mean over the mapped modes of the mode's flag rate in the unit)"
+    },
+    "recovery": {
+      "weight": 22,
+      "mast_modes": [
+        "1.5 Unaware of Termination Conditions",
+        "3.1 Premature Termination"
+      ],
+      "proxy": "How rarely the run ends badly with respect to finishing: unaware of termination conditions (1.5), premature termination (3.1).",
+      "formula": "100 * (1 - mean over the mapped modes of the mode's flag rate in the unit)"
+    },
+    "diversity_independence": {
+      "weight": 18,
+      "mast_modes": [
+        "1.2 Disobey Role Specification",
+        "2.4 Information Withholding",
+        "2.5 Ignored Other Agent's Input"
+      ],
+      "proxy": "How rarely agents fail to act as distinct, cooperating roles: disobeying role specification (1.2), information withholding (2.4), ignoring another agent's input (2.5).",
+      "formula": "100 * (1 - mean over the mapped modes of the mode's flag rate in the unit)"
+    },
+    "collective_learning": {
+      "weight": 16,
+      "mast_modes": [
+        "1.3 Step Repetition"
+      ],
+      "proxy": "How rarely the system repeats steps instead of progressing (1.3 Step Repetition), a proxy for not learning from earlier steps within the run. MAD has no across-run learning signal.",
+      "formula": "100 * (1 - mean over the mapped modes of the mode's flag rate in the unit)"
+    },
+    "useful_function": {
+      "weight": 14,
+      "mast_modes": [
+        "1.1 Disobey Task Specification",
+        "2.6 Reasoning-Action Mismatch"
+      ],
+      "proxy": "How rarely the delivered work departs from the task or from the agent's own reasoning: disobeying task specification (1.1), reasoning-action mismatch (2.6). MAD has no separate task-success label.",
+      "formula": "100 * (1 - mean over the mapped modes of the mode's flag rate in the unit)"
+    },
+    "notes": [
+      "Flag rate of a mode = mean over the unit's distinct trajectories of the trajectory's mean non-null label (0 or 1) for that mode.",
+      "Each of the 14 MAST modes is assigned to exactly one AQ dimension; the assignment is an exploratory design choice, not part of MAST and not calibrated.",
+      "Unit = one published trace collection (trace.key: MAS framework + benchmark + LLM). Collections are scored as published.",
+      "Repeated copies: some collections contain byte-identical trajectories more than once (same run copied, often with different LLM-judge labels). Copies are collapsed to one distinct trajectory and each label is the mean over its copies, so repeated copies are not counted as extra runs.",
+      "MagenticOne_GAIA_GPT4o (30 traces) is fully contained in Magentic_One_GPT4o (165 traces), with mostly different judge labels; both are scored as published, and pooled totals count distinct trajectories once.",
+      "4 published rows (ChatDev + CodeLlama, ProgramDev-v2) have null labels for all 14 modes; they are copies of trajectories labelled elsewhere and contribute nothing beyond their labelled copies.",
+      "A sensitivity check re-scores every collection using all published rows without collapsing copies.",
+      "Evidence Confidence is reported separately (share of label cells that are non-null) and never multiplied into AQ."
+    ]
+  },
+  "formula": "AQ Adjuster v1.0 (aq_formula.py): Linear AQ = weighted sum; if min dimension < 35, Adjusted AQ = max(0, Linear AQ - (35 - min) * 0.55).",
+  "collections": [
+    {
+      "unit": "AG2_GSM_Plus_Claude",
+      "mas_name": "AG2",
+      "llm_name": "Claude",
+      "benchmark_name": "GSM",
+      "published_rows": 193,
+      "distinct_trajectories": 193,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 50.78,
+      "mean_modes_flagged_per_trajectory": 1.425,
+      "mode_flag_rate_pct": {
+        "1.1": 24.35,
+        "1.2": 2.07,
+        "1.3": 20.21,
+        "1.4": 1.04,
+        "1.5": 8.29,
+        "2.1": 0.0,
+        "2.2": 9.84,
+        "2.3": 3.63,
+        "2.4": 0.0,
+        "2.5": 5.7,
+        "2.6": 30.05,
+        "3.1": 2.59,
+        "3.2": 14.51,
+        "3.3": 20.21
+      },
+      "dimension_scores": {
+        "Failure detection": 85.15,
+        "Containment": 98.45,
+        "Recovery": 94.56,
+        "Diversity & independence": 97.41,
+        "Collective learning": 79.79,
+        "Useful function": 72.8
+      },
+      "linear_aq": 88.44,
+      "bottleneck_adjusted_aq": 88.44,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 85.15,
+          "Containment": 98.45,
+          "Recovery": 94.56,
+          "Diversity & independence": 97.41,
+          "Collective learning": 79.79,
+          "Useful function": 72.8
+        },
+        "linear_aq": 88.44,
+        "bottleneck_adjusted_aq": 88.44,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "AG2_GSM_Plus_GPT4o",
+      "mas_name": "AG2",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "GSM",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 3.33,
+      "mean_modes_flagged_per_trajectory": 3.033,
+      "mode_flag_rate_pct": {
+        "1.1": 73.33,
+        "1.2": 0.0,
+        "1.3": 3.33,
+        "1.4": 0.0,
+        "1.5": 10.0,
+        "2.1": 0.0,
+        "2.2": 33.33,
+        "2.3": 16.67,
+        "2.4": 0.0,
+        "2.5": 6.67,
+        "2.6": 73.33,
+        "3.1": 10.0,
+        "3.2": 13.33,
+        "3.3": 63.33
+      },
+      "dimension_scores": {
+        "Failure detection": 63.33,
+        "Containment": 94.44,
+        "Recovery": 90.0,
+        "Diversity & independence": 97.78,
+        "Collective learning": 96.67,
+        "Useful function": 26.67
+      },
+      "linear_aq": 79.33,
+      "bottleneck_adjusted_aq": 74.75,
+      "linear_minus_adjusted": 4.58,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Useful function (26.67/100)",
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [
+        "Useful function"
+      ],
+      "band_from_adjusted": "Developing (Bottleneck Capped)",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 63.33,
+          "Containment": 94.44,
+          "Recovery": 90.0,
+          "Diversity & independence": 97.78,
+          "Collective learning": 96.67,
+          "Useful function": 26.67
+        },
+        "linear_aq": 79.33,
+        "bottleneck_adjusted_aq": 74.75,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing (Bottleneck Capped)"
+      }
+    },
+    {
+      "unit": "AG2_Olympiad_GPT4o",
+      "mas_name": "AG2",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "Olympiad",
+      "published_rows": 206,
+      "distinct_trajectories": 206,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 33.01,
+      "mean_modes_flagged_per_trajectory": 2.417,
+      "mode_flag_rate_pct": {
+        "1.1": 39.81,
+        "1.2": 7.28,
+        "1.3": 11.17,
+        "1.4": 1.94,
+        "1.5": 8.25,
+        "2.1": 0.49,
+        "2.2": 9.71,
+        "2.3": 13.59,
+        "2.4": 0.49,
+        "2.5": 12.62,
+        "2.6": 46.6,
+        "3.1": 14.56,
+        "3.2": 30.1,
+        "3.3": 45.15
+      },
+      "dimension_scores": {
+        "Failure detection": 71.68,
+        "Containment": 94.66,
+        "Recovery": 88.59,
+        "Diversity & independence": 93.2,
+        "Collective learning": 88.83,
+        "Useful function": 56.8
+      },
+      "linear_aq": 82.69,
+      "bottleneck_adjusted_aq": 82.69,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 71.68,
+          "Containment": 94.66,
+          "Recovery": 88.59,
+          "Diversity & independence": 93.2,
+          "Collective learning": 88.83,
+          "Useful function": 56.8
+        },
+        "linear_aq": 82.69,
+        "bottleneck_adjusted_aq": 82.69,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "AG2_MMLU_GPT4o_Mini",
+      "mas_name": "AG2",
+      "llm_name": "GPT-4o-mini",
+      "benchmark_name": "MMLU",
+      "published_rows": 168,
+      "distinct_trajectories": 168,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 85.71,
+      "mean_modes_flagged_per_trajectory": 0.381,
+      "mode_flag_rate_pct": {
+        "1.1": 1.79,
+        "1.2": 4.17,
+        "1.3": 4.76,
+        "1.4": 0.6,
+        "1.5": 1.19,
+        "2.1": 0.0,
+        "2.2": 1.79,
+        "2.3": 0.6,
+        "2.4": 0.0,
+        "2.5": 3.57,
+        "2.6": 8.93,
+        "3.1": 1.19,
+        "3.2": 4.76,
+        "3.3": 4.76
+      },
+      "dimension_scores": {
+        "Failure detection": 96.23,
+        "Containment": 99.6,
+        "Recovery": 98.81,
+        "Diversity & independence": 97.42,
+        "Collective learning": 95.24,
+        "Useful function": 94.64
+      },
+      "linear_aq": 97.04,
+      "bottleneck_adjusted_aq": 97.04,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 96.23,
+          "Containment": 99.6,
+          "Recovery": 98.81,
+          "Diversity & independence": 97.42,
+          "Collective learning": 95.24,
+          "Useful function": 94.64
+        },
+        "linear_aq": 97.04,
+        "bottleneck_adjusted_aq": 97.04,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "AppWorld_Test-C_GPT-4o",
+      "mas_name": "AppWorld",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "Test-C",
+      "published_rows": 30,
+      "distinct_trajectories": 29,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 3.45,
+      "mean_modes_flagged_per_trajectory": 3.603,
+      "mode_flag_rate_pct": {
+        "1.1": 20.69,
+        "1.2": 0.0,
+        "1.3": 37.93,
+        "1.4": 3.45,
+        "1.5": 17.24,
+        "2.1": 0.0,
+        "2.2": 27.59,
+        "2.3": 13.79,
+        "2.4": 0.0,
+        "2.5": 3.45,
+        "2.6": 75.86,
+        "3.1": 65.52,
+        "3.2": 34.48,
+        "3.3": 60.34
+      },
+      "dimension_scores": {
+        "Failure detection": 59.2,
+        "Containment": 94.25,
+        "Recovery": 58.62,
+        "Diversity & independence": 98.85,
+        "Collective learning": 62.07,
+        "Useful function": 51.72
+      },
+      "linear_aq": 69.83,
+      "bottleneck_adjusted_aq": 69.83,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 60.0,
+          "Containment": 93.33,
+          "Recovery": 58.33,
+          "Diversity & independence": 98.89,
+          "Collective learning": 60.0,
+          "Useful function": 50.0
+        },
+        "linear_aq": 69.23,
+        "bottleneck_adjusted_aq": 69.23,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Developing resilience"
+      }
+    },
+    {
+      "unit": "ChatDev_ProgramDev-v2_CodeLlama",
+      "mas_name": "ChatDev",
+      "llm_name": "CodeLlama",
+      "benchmark_name": "ProgramDev-v2",
+      "published_rows": 100,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 4,
+      "clean_share_pct": 0.0,
+      "mean_modes_flagged_per_trajectory": 8.825,
+      "mode_flag_rate_pct": {
+        "1.1": 76.67,
+        "1.2": 47.22,
+        "1.3": 100.0,
+        "1.4": 47.78,
+        "1.5": 100.0,
+        "2.1": 51.67,
+        "2.2": 17.5,
+        "2.3": 79.17,
+        "2.4": 2.22,
+        "2.5": 73.61,
+        "2.6": 94.72,
+        "3.1": 25.83,
+        "3.2": 85.0,
+        "3.3": 81.11
+      },
+      "dimension_scores": {
+        "Failure detection": 38.8,
+        "Containment": 40.46,
+        "Recovery": 37.08,
+        "Diversity & independence": 58.98,
+        "Collective learning": 0.0,
+        "Useful function": 14.31
+      },
+      "linear_aq": 32.62,
+      "bottleneck_adjusted_aq": 13.37,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (0.0/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning",
+        "Useful function"
+      ],
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Low resilience",
+      "evidence_confidence_pct": 96.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 39.24,
+          "Containment": 40.28,
+          "Recovery": 36.98,
+          "Diversity & independence": 59.03,
+          "Collective learning": 0.0,
+          "Useful function": 13.02
+        },
+        "linear_aq": 32.48,
+        "bottleneck_adjusted_aq": 13.23,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Low resilience"
+      }
+    },
+    {
+      "unit": "ChatDev_ProgramDev2_GPT4o",
+      "mas_name": "ChatDev",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "ProgramDev",
+      "published_rows": 100,
+      "distinct_trajectories": 100,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 6.0,
+      "mean_modes_flagged_per_trajectory": 3.19,
+      "mode_flag_rate_pct": {
+        "1.1": 89.0,
+        "1.2": 2.0,
+        "1.3": 28.0,
+        "1.4": 2.0,
+        "1.5": 6.0,
+        "2.1": 1.0,
+        "2.2": 20.0,
+        "2.3": 64.0,
+        "2.4": 0.0,
+        "2.5": 16.0,
+        "2.6": 45.0,
+        "3.1": 2.0,
+        "3.2": 29.0,
+        "3.3": 15.0
+      },
+      "dimension_scores": {
+        "Failure detection": 78.67,
+        "Containment": 77.67,
+        "Recovery": 96.0,
+        "Diversity & independence": 94.0,
+        "Collective learning": 72.0,
+        "Useful function": 33.0
+      },
+      "linear_aq": 77.66,
+      "bottleneck_adjusted_aq": 76.56,
+      "linear_minus_adjusted": 1.1,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Useful function (33.0/100)",
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [
+        "Useful function"
+      ],
+      "band_from_adjusted": "Developing (Bottleneck Capped)",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 78.67,
+          "Containment": 77.67,
+          "Recovery": 96.0,
+          "Diversity & independence": 94.0,
+          "Collective learning": 72.0,
+          "Useful function": 33.0
+        },
+        "linear_aq": 77.66,
+        "bottleneck_adjusted_aq": 76.56,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing (Bottleneck Capped)"
+      }
+    },
+    {
+      "unit": "ChatDev_ProgramDev_GPT4o",
+      "mas_name": "ChatDev",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "ProgramDev",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 50.0,
+      "mean_modes_flagged_per_trajectory": 1.6,
+      "mode_flag_rate_pct": {
+        "1.1": 26.67,
+        "1.2": 0.0,
+        "1.3": 23.33,
+        "1.4": 6.67,
+        "1.5": 6.67,
+        "2.1": 3.33,
+        "2.2": 6.67,
+        "2.3": 6.67,
+        "2.4": 3.33,
+        "2.5": 3.33,
+        "2.6": 16.67,
+        "3.1": 3.33,
+        "3.2": 36.67,
+        "3.3": 16.67
+      },
+      "dimension_scores": {
+        "Failure detection": 80.0,
+        "Containment": 94.44,
+        "Recovery": 95.0,
+        "Diversity & independence": 97.78,
+        "Collective learning": 76.67,
+        "Useful function": 78.33
+      },
+      "linear_aq": 87.47,
+      "bottleneck_adjusted_aq": 87.47,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 80.0,
+          "Containment": 94.44,
+          "Recovery": 95.0,
+          "Diversity & independence": 97.78,
+          "Collective learning": 76.67,
+          "Useful function": 78.33
+        },
+        "linear_aq": 87.47,
+        "bottleneck_adjusted_aq": 87.47,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "ChatDev_ProgramDev-v2_Qwen",
+      "mas_name": "ChatDev",
+      "llm_name": "Qwen",
+      "benchmark_name": "ProgramDev-v2",
+      "published_rows": 100,
+      "distinct_trajectories": 96,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 0.0,
+      "mean_modes_flagged_per_trajectory": 3.062,
+      "mode_flag_rate_pct": {
+        "1.1": 35.42,
+        "1.2": 0.0,
+        "1.3": 100.0,
+        "1.4": 1.04,
+        "1.5": 100.0,
+        "2.1": 0.0,
+        "2.2": 1.04,
+        "2.3": 8.33,
+        "2.4": 0.0,
+        "2.5": 4.17,
+        "2.6": 20.83,
+        "3.1": 1.04,
+        "3.2": 20.83,
+        "3.3": 13.54
+      },
+      "dimension_scores": {
+        "Failure detection": 88.19,
+        "Containment": 96.88,
+        "Recovery": 49.48,
+        "Diversity & independence": 98.61,
+        "Collective learning": 0.0,
+        "Useful function": 71.88
+      },
+      "linear_aq": 66.2,
+      "bottleneck_adjusted_aq": 46.95,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (0.0/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 88.67,
+          "Containment": 96.67,
+          "Recovery": 49.5,
+          "Diversity & independence": 98.67,
+          "Collective learning": 0.0,
+          "Useful function": 72.5
+        },
+        "linear_aq": 66.36,
+        "bottleneck_adjusted_aq": 47.11,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing resilience"
+      }
+    },
+    {
+      "unit": "HyperAgent_SWE-Bench-Lite_Claude",
+      "mas_name": "HyperAgent",
+      "llm_name": "Claude",
+      "benchmark_name": "SWE-Bench-Lite",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 10.0,
+      "mean_modes_flagged_per_trajectory": 6.167,
+      "mode_flag_rate_pct": {
+        "1.1": 26.67,
+        "1.2": 3.33,
+        "1.3": 76.67,
+        "1.4": 46.67,
+        "1.5": 53.33,
+        "2.1": 33.33,
+        "2.2": 43.33,
+        "2.3": 60.0,
+        "2.4": 20.0,
+        "2.5": 30.0,
+        "2.6": 73.33,
+        "3.1": 20.0,
+        "3.2": 70.0,
+        "3.3": 60.0
+      },
+      "dimension_scores": {
+        "Failure detection": 42.22,
+        "Containment": 53.33,
+        "Recovery": 63.33,
+        "Diversity & independence": 82.22,
+        "Collective learning": 23.33,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.46,
+      "bottleneck_adjusted_aq": 47.05,
+      "linear_minus_adjusted": 6.41,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (23.33/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 42.22,
+          "Containment": 53.33,
+          "Recovery": 63.33,
+          "Diversity & independence": 82.22,
+          "Collective learning": 23.33,
+          "Useful function": 50.0
+        },
+        "linear_aq": 53.46,
+        "bottleneck_adjusted_aq": 47.05,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing resilience"
+      }
+    },
+    {
+      "unit": "MagenticOne_GAIA_GPT4o",
+      "mas_name": "Magentic",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "GAIA",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 13.33,
+      "mean_modes_flagged_per_trajectory": 4.867,
+      "mode_flag_rate_pct": {
+        "1.1": 33.33,
+        "1.2": 6.67,
+        "1.3": 63.33,
+        "1.4": 13.33,
+        "1.5": 40.0,
+        "2.1": 6.67,
+        "2.2": 43.33,
+        "2.3": 40.0,
+        "2.4": 6.67,
+        "2.5": 33.33,
+        "2.6": 53.33,
+        "3.1": 40.0,
+        "3.2": 46.67,
+        "3.3": 60.0
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 80.0,
+        "Recovery": 60.0,
+        "Diversity & independence": 84.44,
+        "Collective learning": 36.67,
+        "Useful function": 56.67
+      },
+      "linear_aq": 60.8,
+      "bottleneck_adjusted_aq": 60.8,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 50.0,
+          "Containment": 80.0,
+          "Recovery": 60.0,
+          "Diversity & independence": 84.44,
+          "Collective learning": 36.67,
+          "Useful function": 56.67
+        },
+        "linear_aq": 60.8,
+        "bottleneck_adjusted_aq": 60.8,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Developing resilience"
+      }
+    },
+    {
+      "unit": "Magentic_One_GPT4o",
+      "mas_name": "Magentic",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "GAIA",
+      "published_rows": 165,
+      "distinct_trajectories": 165,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 23.03,
+      "mean_modes_flagged_per_trajectory": 3.939,
+      "mode_flag_rate_pct": {
+        "1.1": 28.48,
+        "1.2": 1.21,
+        "1.3": 50.3,
+        "1.4": 7.88,
+        "1.5": 28.48,
+        "2.1": 1.82,
+        "2.2": 38.79,
+        "2.3": 29.7,
+        "2.4": 6.67,
+        "2.5": 18.18,
+        "2.6": 48.48,
+        "3.1": 37.58,
+        "3.2": 40.61,
+        "3.3": 55.76
+      },
+      "dimension_scores": {
+        "Failure detection": 54.95,
+        "Containment": 86.87,
+        "Recovery": 66.97,
+        "Diversity & independence": 91.31,
+        "Collective learning": 49.7,
+        "Useful function": 61.52
+      },
+      "linear_aq": 68.05,
+      "bottleneck_adjusted_aq": 68.05,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 54.95,
+          "Containment": 86.87,
+          "Recovery": 66.97,
+          "Diversity & independence": 91.31,
+          "Collective learning": 49.7,
+          "Useful function": 61.52
+        },
+        "linear_aq": 68.05,
+        "bottleneck_adjusted_aq": 68.05,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Developing resilience"
+      }
+    },
+    {
+      "unit": "MetaGPT_ProgramDev2_Claude",
+      "mas_name": "MetaGPT",
+      "llm_name": "Claude",
+      "benchmark_name": "ProgramDev",
+      "published_rows": 100,
+      "distinct_trajectories": 100,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 5.0,
+      "mean_modes_flagged_per_trajectory": 3.13,
+      "mode_flag_rate_pct": {
+        "1.1": 23.0,
+        "1.2": 0.0,
+        "1.3": 38.0,
+        "1.4": 1.0,
+        "1.5": 5.0,
+        "2.1": 1.0,
+        "2.2": 20.0,
+        "2.3": 5.0,
+        "2.4": 0.0,
+        "2.5": 49.0,
+        "2.6": 34.0,
+        "3.1": 10.0,
+        "3.2": 71.0,
+        "3.3": 56.0
+      },
+      "dimension_scores": {
+        "Failure detection": 51.0,
+        "Containment": 97.67,
+        "Recovery": 92.5,
+        "Diversity & independence": 83.67,
+        "Collective learning": 62.0,
+        "Useful function": 71.5
+      },
+      "linear_aq": 76.24,
+      "bottleneck_adjusted_aq": 76.24,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 51.0,
+          "Containment": 97.67,
+          "Recovery": 92.5,
+          "Diversity & independence": 83.67,
+          "Collective learning": 62.0,
+          "Useful function": 71.5
+        },
+        "linear_aq": 76.24,
+        "bottleneck_adjusted_aq": 76.24,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "MetaGPT_ProgramDev-v2_CodeLlama",
+      "mas_name": "MetaGPT",
+      "llm_name": "CodeLlama",
+      "benchmark_name": "ProgramDev-v2",
+      "published_rows": 100,
+      "distinct_trajectories": 100,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 0.0,
+      "mean_modes_flagged_per_trajectory": 6.03,
+      "mode_flag_rate_pct": {
+        "1.1": 94.0,
+        "1.2": 12.0,
+        "1.3": 99.0,
+        "1.4": 23.0,
+        "1.5": 76.0,
+        "2.1": 9.0,
+        "2.2": 15.0,
+        "2.3": 57.0,
+        "2.4": 0.0,
+        "2.5": 51.0,
+        "2.6": 18.0,
+        "3.1": 26.0,
+        "3.2": 56.0,
+        "3.3": 67.0
+      },
+      "dimension_scores": {
+        "Failure detection": 54.0,
+        "Containment": 70.33,
+        "Recovery": 49.0,
+        "Diversity & independence": 79.0,
+        "Collective learning": 1.0,
+        "Useful function": 44.0
+      },
+      "linear_aq": 49.48,
+      "bottleneck_adjusted_aq": 30.78,
+      "linear_minus_adjusted": 18.7,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (1.0/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 54.0,
+          "Containment": 70.33,
+          "Recovery": 49.0,
+          "Diversity & independence": 79.0,
+          "Collective learning": 1.0,
+          "Useful function": 44.0
+        },
+        "linear_aq": 49.48,
+        "bottleneck_adjusted_aq": 30.78,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Low resilience"
+      }
+    },
+    {
+      "unit": "MetaGPT_ProgramDev2_GPT4o",
+      "mas_name": "MetaGPT",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "ProgramDev",
+      "published_rows": 100,
+      "distinct_trajectories": 100,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 10.0,
+      "mean_modes_flagged_per_trajectory": 2.47,
+      "mode_flag_rate_pct": {
+        "1.1": 16.0,
+        "1.2": 0.0,
+        "1.3": 24.0,
+        "1.4": 0.0,
+        "1.5": 0.0,
+        "2.1": 0.0,
+        "2.2": 18.0,
+        "2.3": 4.0,
+        "2.4": 0.0,
+        "2.5": 54.0,
+        "2.6": 23.0,
+        "3.1": 14.0,
+        "3.2": 61.0,
+        "3.3": 33.0
+      },
+      "dimension_scores": {
+        "Failure detection": 62.67,
+        "Containment": 98.67,
+        "Recovery": 93.0,
+        "Diversity & independence": 82.0,
+        "Collective learning": 76.0,
+        "Useful function": 80.5
+      },
+      "linear_aq": 81.77,
+      "bottleneck_adjusted_aq": 81.77,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 62.67,
+          "Containment": 98.67,
+          "Recovery": 93.0,
+          "Diversity & independence": 82.0,
+          "Collective learning": 76.0,
+          "Useful function": 80.5
+        },
+        "linear_aq": 81.77,
+        "bottleneck_adjusted_aq": 81.77,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "MetaGPT_ProgramDev_GPT4o",
+      "mas_name": "MetaGPT",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "ProgramDev",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 0.0,
+      "mean_modes_flagged_per_trajectory": 3.0,
+      "mode_flag_rate_pct": {
+        "1.1": 26.67,
+        "1.2": 0.0,
+        "1.3": 10.0,
+        "1.4": 0.0,
+        "1.5": 3.33,
+        "2.1": 0.0,
+        "2.2": 26.67,
+        "2.3": 6.67,
+        "2.4": 0.0,
+        "2.5": 46.67,
+        "2.6": 30.0,
+        "3.1": 10.0,
+        "3.2": 80.0,
+        "3.3": 60.0
+      },
+      "dimension_scores": {
+        "Failure detection": 44.44,
+        "Containment": 97.78,
+        "Recovery": 93.33,
+        "Diversity & independence": 84.44,
+        "Collective learning": 90.0,
+        "Useful function": 71.67
+      },
+      "linear_aq": 79.9,
+      "bottleneck_adjusted_aq": 79.9,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 44.44,
+          "Containment": 97.78,
+          "Recovery": 93.33,
+          "Diversity & independence": 84.44,
+          "Collective learning": 90.0,
+          "Useful function": 71.67
+        },
+        "linear_aq": 79.9,
+        "bottleneck_adjusted_aq": 79.9,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "MetaGPT_ProgramDev-v2_Qwen",
+      "mas_name": "MetaGPT",
+      "llm_name": "Qwen",
+      "benchmark_name": "ProgramDev-v2",
+      "published_rows": 100,
+      "distinct_trajectories": 100,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 7.0,
+      "mean_modes_flagged_per_trajectory": 2.19,
+      "mode_flag_rate_pct": {
+        "1.1": 12.0,
+        "1.2": 1.0,
+        "1.3": 35.0,
+        "1.4": 0.0,
+        "1.5": 3.0,
+        "2.1": 0.0,
+        "2.2": 4.0,
+        "2.3": 0.0,
+        "2.4": 0.0,
+        "2.5": 14.0,
+        "2.6": 16.0,
+        "3.1": 47.0,
+        "3.2": 33.0,
+        "3.3": 54.0
+      },
+      "dimension_scores": {
+        "Failure detection": 69.67,
+        "Containment": 100.0,
+        "Recovery": 75.0,
+        "Diversity & independence": 95.0,
+        "Collective learning": 65.0,
+        "Useful function": 86.0
+      },
+      "linear_aq": 80.58,
+      "bottleneck_adjusted_aq": 80.58,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 69.67,
+          "Containment": 100.0,
+          "Recovery": 75.0,
+          "Diversity & independence": 95.0,
+          "Collective learning": 65.0,
+          "Useful function": 86.0
+        },
+        "linear_aq": 80.58,
+        "bottleneck_adjusted_aq": 80.58,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      }
+    },
+    {
+      "unit": "OpenManus_ProgramDev_GPT4o",
+      "mas_name": "OpenManus",
+      "llm_name": "GPT-4o",
+      "benchmark_name": "ProgramDev",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 3.33,
+      "mean_modes_flagged_per_trajectory": 4.333,
+      "mode_flag_rate_pct": {
+        "1.1": 16.67,
+        "1.2": 0.0,
+        "1.3": 86.67,
+        "1.4": 10.0,
+        "1.5": 96.67,
+        "2.1": 6.67,
+        "2.2": 36.67,
+        "2.3": 30.0,
+        "2.4": 3.33,
+        "2.5": 3.33,
+        "2.6": 53.33,
+        "3.1": 16.67,
+        "3.2": 23.33,
+        "3.3": 50.0
+      },
+      "dimension_scores": {
+        "Failure detection": 63.33,
+        "Containment": 84.44,
+        "Recovery": 43.33,
+        "Diversity & independence": 97.78,
+        "Collective learning": 13.33,
+        "Useful function": 65.0
+      },
+      "linear_aq": 59.9,
+      "bottleneck_adjusted_aq": 47.98,
+      "linear_minus_adjusted": 11.92,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (13.33/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 63.33,
+          "Containment": 84.44,
+          "Recovery": 43.33,
+          "Diversity & independence": 97.78,
+          "Collective learning": 13.33,
+          "Useful function": 65.0
+        },
+        "linear_aq": 59.9,
+        "bottleneck_adjusted_aq": 47.98,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing resilience"
+      }
+    }
+  ],
+  "frameworks": [
+    {
+      "unit": "AG2",
+      "mas_name": "AG2",
+      "published_rows": 597,
+      "distinct_trajectories": 597,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 52.09,
+      "mean_modes_flagged_per_trajectory": 1.554,
+      "mode_flag_rate_pct": {
+        "1.1": 25.8,
+        "1.2": 4.36,
+        "1.3": 11.89,
+        "1.4": 1.17,
+        "1.5": 6.37,
+        "2.1": 0.17,
+        "2.2": 8.71,
+        "2.3": 6.87,
+        "2.4": 0.17,
+        "2.5": 7.54,
+        "2.6": 31.99,
+        "3.1": 6.7,
+        "3.2": 17.09,
+        "3.3": 26.63
+      },
+      "dimension_scores": {
+        "Failure detection": 82.52,
+        "Containment": 97.26,
+        "Recovery": 93.47,
+        "Diversity & independence": 95.98,
+        "Collective learning": 88.11,
+        "Useful function": 71.11
+      },
+      "linear_aq": 88.42,
+      "bottleneck_adjusted_aq": 88.42,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 82.52,
+          "Containment": 97.26,
+          "Recovery": 93.47,
+          "Diversity & independence": 95.98,
+          "Collective learning": 88.11,
+          "Useful function": 71.11
+        },
+        "linear_aq": 88.42,
+        "bottleneck_adjusted_aq": 88.42,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      },
+      "llms": [
+        "Claude",
+        "GPT-4o",
+        "GPT-4o-mini"
+      ],
+      "benchmarks": [
+        "GSM",
+        "MMLU",
+        "Olympiad"
+      ]
+    },
+    {
+      "unit": "AppWorld",
+      "mas_name": "AppWorld",
+      "published_rows": 30,
+      "distinct_trajectories": 29,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 3.45,
+      "mean_modes_flagged_per_trajectory": 3.603,
+      "mode_flag_rate_pct": {
+        "1.1": 20.69,
+        "1.2": 0.0,
+        "1.3": 37.93,
+        "1.4": 3.45,
+        "1.5": 17.24,
+        "2.1": 0.0,
+        "2.2": 27.59,
+        "2.3": 13.79,
+        "2.4": 0.0,
+        "2.5": 3.45,
+        "2.6": 75.86,
+        "3.1": 65.52,
+        "3.2": 34.48,
+        "3.3": 60.34
+      },
+      "dimension_scores": {
+        "Failure detection": 59.2,
+        "Containment": 94.25,
+        "Recovery": 58.62,
+        "Diversity & independence": 98.85,
+        "Collective learning": 62.07,
+        "Useful function": 51.72
+      },
+      "linear_aq": 69.83,
+      "bottleneck_adjusted_aq": 69.83,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 60.0,
+          "Containment": 93.33,
+          "Recovery": 58.33,
+          "Diversity & independence": 98.89,
+          "Collective learning": 60.0,
+          "Useful function": 50.0
+        },
+        "linear_aq": 69.23,
+        "bottleneck_adjusted_aq": 69.23,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Developing resilience"
+      },
+      "llms": [
+        "GPT-4o"
+      ],
+      "benchmarks": [
+        "Test-C"
+      ]
+    },
+    {
+      "unit": "ChatDev",
+      "mas_name": "ChatDev",
+      "published_rows": 330,
+      "distinct_trajectories": 256,
+      "rows_with_all_labels_null": 4,
+      "clean_share_pct": 8.2,
+      "mean_modes_flagged_per_trajectory": 3.616,
+      "mode_flag_rate_pct": {
+        "1.1": 60.16,
+        "1.2": 6.32,
+        "1.3": 62.89,
+        "1.4": 7.55,
+        "1.5": 52.34,
+        "2.1": 6.84,
+        "2.2": 11.04,
+        "2.3": 38.18,
+        "2.4": 0.65,
+        "2.5": 16.83,
+        "2.6": 38.44,
+        "3.1": 4.59,
+        "3.2": 33.4,
+        "3.3": 22.4
+      },
+      "dimension_scores": {
+        "Failure detection": 77.72,
+        "Containment": 82.48,
+        "Recovery": 71.53,
+        "Diversity & independence": 92.07,
+        "Collective learning": 37.11,
+        "Useful function": 50.7
+      },
+      "linear_aq": 69.23,
+      "bottleneck_adjusted_aq": 69.23,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 98.79,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 70.25,
+          "Containment": 74.03,
+          "Recovery": 64.26,
+          "Diversity & independence": 85.48,
+          "Collective learning": 29.14,
+          "Useful function": 43.4
+        },
+        "linear_aq": 61.79,
+        "bottleneck_adjusted_aq": 58.57,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing resilience"
+      },
+      "llms": [
+        "CodeLlama",
+        "GPT-4o",
+        "Qwen"
+      ],
+      "benchmarks": [
+        "ProgramDev",
+        "ProgramDev-v2"
+      ]
+    },
+    {
+      "unit": "HyperAgent",
+      "mas_name": "HyperAgent",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 10.0,
+      "mean_modes_flagged_per_trajectory": 6.167,
+      "mode_flag_rate_pct": {
+        "1.1": 26.67,
+        "1.2": 3.33,
+        "1.3": 76.67,
+        "1.4": 46.67,
+        "1.5": 53.33,
+        "2.1": 33.33,
+        "2.2": 43.33,
+        "2.3": 60.0,
+        "2.4": 20.0,
+        "2.5": 30.0,
+        "2.6": 73.33,
+        "3.1": 20.0,
+        "3.2": 70.0,
+        "3.3": 60.0
+      },
+      "dimension_scores": {
+        "Failure detection": 42.22,
+        "Containment": 53.33,
+        "Recovery": 63.33,
+        "Diversity & independence": 82.22,
+        "Collective learning": 23.33,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.46,
+      "bottleneck_adjusted_aq": 47.05,
+      "linear_minus_adjusted": 6.41,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (23.33/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 42.22,
+          "Containment": 53.33,
+          "Recovery": 63.33,
+          "Diversity & independence": 82.22,
+          "Collective learning": 23.33,
+          "Useful function": 50.0
+        },
+        "linear_aq": 53.46,
+        "bottleneck_adjusted_aq": 47.05,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing resilience"
+      },
+      "llms": [
+        "Claude"
+      ],
+      "benchmarks": [
+        "SWE-Bench-Lite"
+      ]
+    },
+    {
+      "unit": "Magentic",
+      "mas_name": "Magentic",
+      "published_rows": 195,
+      "distinct_trajectories": 165,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 22.42,
+      "mean_modes_flagged_per_trajectory": 3.997,
+      "mode_flag_rate_pct": {
+        "1.1": 29.39,
+        "1.2": 1.52,
+        "1.3": 51.52,
+        "1.4": 7.58,
+        "1.5": 29.39,
+        "2.1": 1.82,
+        "2.2": 38.79,
+        "2.3": 30.0,
+        "2.4": 5.76,
+        "2.5": 18.79,
+        "2.6": 48.79,
+        "3.1": 38.18,
+        "3.2": 41.21,
+        "3.3": 56.97
+      },
+      "dimension_scores": {
+        "Failure detection": 54.34,
+        "Containment": 86.87,
+        "Recovery": 66.21,
+        "Diversity & independence": 91.31,
+        "Collective learning": 48.48,
+        "Useful function": 60.91
+      },
+      "linear_aq": 67.49,
+      "bottleneck_adjusted_aq": 67.49,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 54.19,
+          "Containment": 85.81,
+          "Recovery": 65.9,
+          "Diversity & independence": 90.26,
+          "Collective learning": 47.69,
+          "Useful function": 60.77
+        },
+        "linear_aq": 66.93,
+        "bottleneck_adjusted_aq": 66.93,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Developing resilience"
+      },
+      "llms": [
+        "GPT-4o"
+      ],
+      "benchmarks": [
+        "GAIA"
+      ]
+    },
+    {
+      "unit": "MetaGPT",
+      "mas_name": "MetaGPT",
+      "published_rows": 430,
+      "distinct_trajectories": 430,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 5.12,
+      "mean_modes_flagged_per_trajectory": 3.423,
+      "mode_flag_rate_pct": {
+        "1.1": 35.58,
+        "1.2": 3.02,
+        "1.3": 46.28,
+        "1.4": 5.58,
+        "1.5": 19.77,
+        "2.1": 2.33,
+        "2.2": 15.12,
+        "2.3": 15.81,
+        "2.4": 0.0,
+        "2.5": 42.33,
+        "2.6": 23.26,
+        "3.1": 23.26,
+        "3.2": 56.98,
+        "3.3": 53.02
+      },
+      "dimension_scores": {
+        "Failure detection": 58.29,
+        "Containment": 92.09,
+        "Recovery": 78.49,
+        "Diversity & independence": 84.88,
+        "Collective learning": 53.72,
+        "Useful function": 70.58
+      },
+      "linear_aq": 72.57,
+      "bottleneck_adjusted_aq": 72.57,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [],
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 58.29,
+          "Containment": 92.09,
+          "Recovery": 78.49,
+          "Diversity & independence": 84.88,
+          "Collective learning": 53.72,
+          "Useful function": 70.58
+        },
+        "linear_aq": 72.57,
+        "bottleneck_adjusted_aq": 72.57,
+        "bottleneck_triggered": false,
+        "band_from_adjusted": "Higher resilience"
+      },
+      "llms": [
+        "Claude",
+        "CodeLlama",
+        "GPT-4o",
+        "Qwen"
+      ],
+      "benchmarks": [
+        "ProgramDev",
+        "ProgramDev-v2"
+      ]
+    },
+    {
+      "unit": "OpenManus",
+      "mas_name": "OpenManus",
+      "published_rows": 30,
+      "distinct_trajectories": 30,
+      "rows_with_all_labels_null": 0,
+      "clean_share_pct": 3.33,
+      "mean_modes_flagged_per_trajectory": 4.333,
+      "mode_flag_rate_pct": {
+        "1.1": 16.67,
+        "1.2": 0.0,
+        "1.3": 86.67,
+        "1.4": 10.0,
+        "1.5": 96.67,
+        "2.1": 6.67,
+        "2.2": 36.67,
+        "2.3": 30.0,
+        "2.4": 3.33,
+        "2.5": 3.33,
+        "2.6": 53.33,
+        "3.1": 16.67,
+        "3.2": 23.33,
+        "3.3": 50.0
+      },
+      "dimension_scores": {
+        "Failure detection": 63.33,
+        "Containment": 84.44,
+        "Recovery": 43.33,
+        "Diversity & independence": 97.78,
+        "Collective learning": 13.33,
+        "Useful function": 65.0
+      },
+      "linear_aq": 59.9,
+      "bottleneck_adjusted_aq": 47.98,
+      "linear_minus_adjusted": 11.92,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (13.33/100)",
+      "weakest_dimension": "Collective learning",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "sensitivity_all_published_rows": {
+        "dimension_scores": {
+          "Failure detection": 63.33,
+          "Containment": 84.44,
+          "Recovery": 43.33,
+          "Diversity & independence": 97.78,
+          "Collective learning": 13.33,
+          "Useful function": 65.0
+        },
+        "linear_aq": 59.9,
+        "bottleneck_adjusted_aq": 47.98,
+        "bottleneck_triggered": true,
+        "band_from_adjusted": "Developing resilience"
+      },
+      "llms": [
+        "GPT-4o"
+      ],
+      "benchmarks": [
+        "ProgramDev"
+      ]
+    }
+  ],
+  "pooled": {
+    "unit": "All MAD traces (pooled)",
+    "published_rows": 1642,
+    "distinct_trajectories": 1537,
+    "rows_with_all_labels_null": 4,
+    "clean_share_pct": 25.76,
+    "mean_modes_flagged_per_trajectory": 2.866,
+    "mode_flag_rate_pct": {
+      "1.1": 34.39,
+      "1.2": 3.82,
+      "1.3": 37.48,
+      "1.4": 5.26,
+      "1.5": 23.13,
+      "2.1": 2.83,
+      "2.2": 15.7,
+      "2.3": 18.69,
+      "2.4": 1.25,
+      "2.5": 20.3,
+      "2.6": 34.48,
+      "3.1": 15.92,
+      "3.2": 35.04,
+      "3.3": 38.31
+    },
+    "dimension_scores": {
+      "Failure detection": 70.32,
+      "Containment": 91.07,
+      "Recovery": 80.47,
+      "Diversity & independence": 91.54,
+      "Collective learning": 62.52,
+      "Useful function": 65.57
+    },
+    "linear_aq": 76.95,
+    "bottleneck_adjusted_aq": 76.95,
+    "linear_minus_adjusted": 0.0,
+    "bottleneck_triggered": false,
+    "bottleneck_alert": null,
+    "weakest_dimension": "Collective learning",
+    "dimensions_below_35": [],
+    "band_from_adjusted": "Higher resilience",
+    "band_from_linear_only": "Higher resilience",
+    "evidence_confidence_pct": 99.76,
+    "sensitivity_all_published_rows": {
+      "dimension_scores": {
+        "Failure detection": 68.84,
+        "Containment": 88.81,
+        "Recovery": 78.33,
+        "Diversity & independence": 90.13,
+        "Collective learning": 59.46,
+        "Useful function": 63.34
+      },
+      "linear_aq": 74.89,
+      "bottleneck_adjusted_aq": 74.89,
+      "bottleneck_triggered": false,
+      "band_from_adjusted": "Higher resilience"
+    }
+  },
+  "trace_level": {
+    "note": "Each distinct trajectory scored on its own 0/1 labels (a dimension is 0, 33.33, 50, 66.67 or 100), so trace-level scores are coarse; collections are the primary units.",
+    "distinct_trajectories_scored": 1567,
+    "bottleneck_triggered": 866,
+    "linear_aq_at_least_70": 1078,
+    "linear_aq_at_least_70_but_bottleneck_triggered": 377,
+    "bottleneck_by_weakest_dimension": {
+      "Collective learning": 464,
+      "Containment": 7,
+      "Diversity & independence": 2,
+      "Failure detection": 226,
+      "Recovery": 45,
+      "Useful function": 122
+    },
+    "clean_trajectories": 401,
+    "mean_linear_aq": 76.7,
+    "mean_bottleneck_adjusted_aq": 67.43
+  },
+  "hypothesis": {
+    "statement": "Does AQ Adjuster's <35 bottleneck safeguard flag real multi-agent collections with severe single-dimension blind spots that a plain linear average would rate much higher?",
+    "collections": {
+      "units": 18,
+      "bottleneck_triggered": 7,
+      "bottleneck_triggered_units": [
+        "AG2_GSM_Plus_GPT4o",
+        "ChatDev_ProgramDev-v2_CodeLlama",
+        "ChatDev_ProgramDev2_GPT4o",
+        "ChatDev_ProgramDev-v2_Qwen",
+        "HyperAgent_SWE-Bench-Lite_Claude",
+        "MetaGPT_ProgramDev-v2_CodeLlama",
+        "OpenManus_ProgramDev_GPT4o"
+      ],
+      "linear_aq_at_least_70": 10,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 2,
+      "hidden_blind_spot_units": [
+        {
+          "unit": "AG2_GSM_Plus_GPT4o",
+          "linear_aq": 79.33,
+          "bottleneck_adjusted_aq": 74.75,
+          "alert": "Useful function (26.67/100)",
+          "band_from_linear_only": "Higher resilience",
+          "band_from_adjusted": "Developing (Bottleneck Capped)"
+        },
+        {
+          "unit": "ChatDev_ProgramDev2_GPT4o",
+          "linear_aq": 77.66,
+          "bottleneck_adjusted_aq": 76.56,
+          "alert": "Useful function (33.0/100)",
+          "band_from_linear_only": "Higher resilience",
+          "band_from_adjusted": "Developing (Bottleneck Capped)"
+        }
+      ],
+      "bottleneck_by_weakest_dimension": {
+        "Collective learning": 5,
+        "Useful function": 2
+      },
+      "weakest_dimension_counts_all_units": {
+        "Collective learning": 9,
+        "Failure detection": 3,
+        "Useful function": 6
+      },
+      "units_with_dimension_below_35": {
+        "Collective learning": 5,
+        "Useful function": 3
+      },
+      "max_linear_minus_adjusted": 19.25,
+      "mean_linear_aq": 71.75,
+      "mean_bottleneck_adjusted_aq": 67.24,
+      "bands_if_linear_only": {
+        "Developing resilience": 7,
+        "Higher resilience": 10,
+        "Low resilience": 1
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing (Bottleneck Capped)": 2,
+        "Developing resilience": 6,
+        "Higher resilience": 8,
+        "Low resilience": 2
+      }
+    },
+    "frameworks": {
+      "units": 7,
+      "bottleneck_triggered": 2,
+      "bottleneck_triggered_units": [
+        "HyperAgent",
+        "OpenManus"
+      ],
+      "linear_aq_at_least_70": 2,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_units": [],
+      "bottleneck_by_weakest_dimension": {
+        "Collective learning": 2
+      },
+      "weakest_dimension_counts_all_units": {
+        "Collective learning": 5,
+        "Useful function": 2
+      },
+      "units_with_dimension_below_35": {
+        "Collective learning": 2
+      },
+      "max_linear_minus_adjusted": 11.92,
+      "mean_linear_aq": 68.7,
+      "mean_bottleneck_adjusted_aq": 66.08,
+      "bands_if_linear_only": {
+        "Developing resilience": 5,
+        "Higher resilience": 2
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing resilience": 5,
+        "Higher resilience": 2
+      }
+    }
+  },
+  "sensitivity_collections_with_changed_band_or_bottleneck": []
+}

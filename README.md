@@ -59,6 +59,10 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `aq_alfa_uav_validation.py` | Exploratory retrospective mapping of the real public CMU AirLab ALFA UAV fault dataset (processed CSV telemetry) into the six AQ dimensions. Downloads the SHA-256/MD5-checked `processed.zip`; standard library only. |
 | `examples/real_world_uav_validation.json` | Verified JSON report of the ALFA UAV validation, with per-flight telemetry metrics and file hashes. |
 | `tests/test_uav_validation.py` | Tests for the ALFA parser, deterministic mapping, report schema and edge cases (synthetic flights; real-archive checks run only when cached). |
+| `aq_multiagent_validation.py` | Exploratory retrospective mapping of real public MAD / MAST multi-agent AI failure traces (UC Berkeley) into the six AQ dimensions. Downloads the pinned, SHA-256-checked `MAD_full_dataset.json`, or uses the committed compact annotation table offline; standard library only. |
+| `examples/mad_mast_annotations.json` | Compact derived MAST annotation table (no trace text) for offline, reproducible rebuilds. |
+| `examples/real_world_multiagent_validation.json` | Verified JSON report of the multi-agent trace validation. |
+| `tests/test_multiagent_validation.py` | Tests for the multi-agent mapping, duplicate handling, report schema and data integrity (offline, using the committed annotation table). |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
 ## Quickstart
@@ -324,6 +328,49 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 - **Linear AQ ≥ 70 caught by the `<35` safeguard:** 1 flight, `carbonZ_2018-09-11-17-55-30_1_right_aileron_failure`: Linear 73.40 (Higher resilience on a plain average) → Adjusted 69.19, **Developing (Bottleneck Capped)**, alert Failure detection 27.35. Its roll error rose only mildly, so the observability proxy saw a late sustained departure. That alert comes from the detection proxy, not from a loss of control.
 
 Limits: the six proxies are our own design choices, not calibrated; post-fault recordings are short (about 7.9–23.2 s for engine flights, up to 128 s for one aileron flight); 16 of 23 engine flights and 1 aileron flight had an emergency trajectory activated at the fault, which changes the post-fault path; and pitot airspeed reads zero from 2018-09-11 onward, so ground speed is used. This shows how the safeguard behaves on real UAV fault telemetry; it is not a validation of the weights.
+
+## Real-World Public Multi-Agent AI Failure Trace Validation (MAD / MAST, UC Berkeley)
+
+> **Disclaimer:** this is an **exploratory retrospective mapping of public multi-agent traces (not a formal safety or production readiness certification)**, and not a judgement of any framework, model, or vendor.
+
+```bash
+python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
+# offline: python3 aq_multiagent_validation.py --data-dir /path/to/MAD_full_dataset.json
+# offline without the full file: uses the committed examples/mad_mast_annotations.json
+```
+
+**Source:** [MAD: Multi-Agent System Traces Dataset](https://huggingface.co/datasets/mcemri/MAST-Data) (UC Berkeley MAST project), pinned Hugging Face revision `95118ac951421753cf1deb87ddea3b01e693c41b`, file [`MAD_full_dataset.json`](https://huggingface.co/datasets/mcemri/MAST-Data/resolve/95118ac951421753cf1deb87ddea3b01e693c41b/MAD_full_dataset.json) (199,574,367 bytes; SHA-256 `d636ac63dfc1c6af2d312e862f4b7d383b62d3898d431ccd0e7a79d21d85406f`). Code repository: [multi-agent-systems-failure-taxonomy/MAST](https://github.com/multi-agent-systems-failure-taxonomy/MAST) at commit `a70542e541b2104ef8fcd785778179e173fb8d70`. License: CC-BY-4.0. Citation: Cemri, M., et al., "Why Do Multi-Agent LLM Systems Fail?", NeurIPS 2025, arXiv:[2503.13657](https://arxiv.org/abs/2503.13657). The full file is downloaded and hash-checked, not redistributed here. The committed `examples/mad_mast_annotations.json` is a compact derived table (identifiers, SHA-256 of each trajectory, and the 14 MAST labels; no trace text), so the tests rebuild and check the report offline in CI.
+
+**Real traces analysed:** 1,642 published annotated rows = 1,537 distinct trajectories, in 18 trace collections from 7 multi-agent frameworks (AG2, AppWorld, ChatDev, HyperAgent, Magentic-One, MetaGPT, OpenManus), 5 LLMs (GPT-4o, GPT-4o-mini, Claude, Qwen, CodeLlama) and 8 benchmarks. Each trace carries binary LLM-judge labels for the 14 MAST failure modes. Some collections repeat byte-identical trajectories (ChatDev + CodeLlama on ProgramDev-v2: 100 rows, 30 distinct runs), and the 30 `MagenticOne_GAIA_GPT4o` traces are also inside `Magentic_One_GPT4o`; copies are collapsed per collection and their labels averaged.
+
+**Mapping (transparent, see `mapping` in the JSON):** each MAST mode is assigned to exactly one AQ dimension, and a dimension scores `100 * (1 - mean flag rate of its modes)`. Failure detection = 2.2 fail to ask for clarification, 3.2 no/incomplete verification, 3.3 incorrect verification; Containment = 1.4 loss of conversation history, 2.1 conversation reset, 2.3 task derailment; Recovery = 1.5 unaware of termination conditions, 3.1 premature termination; Diversity & independence = 1.2 disobey role specification, 2.4 information withholding, 2.5 ignored other agent's input; Collective learning = 1.3 step repetition (not progressing from earlier steps); Useful function = 1.1 disobey task specification, 2.6 reasoning-action mismatch. MAD has no separate task-success label.
+
+| Trace collection (MAS / LLM / benchmark) | Distinct traces | Linear AQ | Adjusted AQ | Band with safeguard | `<35` bottleneck alert |
+|---|---|---|---|---|---|
+| AG2 / GPT-4o-mini / MMLU | 168 | 97.04 | 97.04 | Higher resilience | none |
+| AG2 / Claude / GSM | 193 | 88.44 | 88.44 | Higher resilience | none |
+| ChatDev / GPT-4o / ProgramDev | 30 | 87.47 | 87.47 | Higher resilience | none |
+| AG2 / GPT-4o / Olympiad | 206 | 82.69 | 82.69 | Higher resilience | none |
+| MetaGPT / GPT-4o / ProgramDev-v2 | 100 | 81.77 | 81.77 | Higher resilience | none |
+| MetaGPT / Qwen / ProgramDev-v2 | 100 | 80.58 | 80.58 | Higher resilience | none |
+| MetaGPT / GPT-4o / ProgramDev | 30 | 79.90 | 79.90 | Higher resilience | none |
+| AG2 / GPT-4o / GSM | 30 | 79.33 | 74.75 | **Developing (Bottleneck Capped)** | Useful function 26.67 |
+| ChatDev / GPT-4o / ProgramDev-v2 | 100 | 77.66 | 76.56 | **Developing (Bottleneck Capped)** | Useful function 33.00 |
+| MetaGPT / Claude / ProgramDev-v2 | 100 | 76.24 | 76.24 | Higher resilience | none |
+| AppWorld / GPT-4o / Test-C | 29 | 69.83 | 69.83 | Developing resilience | none |
+| Magentic-One / GPT-4o / GAIA | 165 | 68.05 | 68.05 | Developing resilience | none |
+| ChatDev / Qwen / ProgramDev-v2 | 96 | 66.20 | 46.95 | Developing resilience | Collective learning 0.00 |
+| Magentic-One / GPT-4o / GAIA (30-trace subset) | 30 | 60.80 | 60.80 | Developing resilience | none |
+| OpenManus / GPT-4o / ProgramDev | 30 | 59.90 | 47.98 | Developing resilience | Collective learning 13.33 |
+| HyperAgent / Claude / SWE-Bench-Lite | 30 | 53.46 | 47.05 | Developing resilience | Collective learning 23.33 |
+| MetaGPT / CodeLlama / ProgramDev-v2 | 100 | 49.48 | 30.78 | Low resilience | Collective learning 1.00 |
+| ChatDev / CodeLlama / ProgramDev-v2 | 30 | 32.62 | 13.37 | Low resilience | Collective learning 0.00 (Useful function 14.31 also < 35) |
+
+**Findings.** 7 of 18 collections trip the `<35` safeguard. **2 collections look "Higher resilience" on the plain linear average but are capped by the safeguard:** AG2 / GPT-4o / GSM (Linear 79.33 → Adjusted 74.75, Useful function 26.67) and ChatDev / GPT-4o / ProgramDev-v2 (Linear 77.66 → Adjusted 76.56, Useful function 33.00). The top bottleneck is **Collective learning** (step repetition), below 35 in 5 collections, all of them OpenManus, HyperAgent, or ChatDev/MetaGPT on ProgramDev-v2; Useful function is below 35 in 3. The largest Linear − Adjusted gap is 19.25 (ChatDev / Qwen and ChatDev / CodeLlama on ProgramDev-v2). Mean over collections: Linear 71.75, Adjusted 67.24. Scored per framework, HyperAgent and OpenManus trip Collective learning; both CodeLlama collections are Low resilience. At trace level (1,567 distinct collection trajectories, coarse 0/1 labels), 866 trip the safeguard, 377 of them with Linear AQ ≥ 70. Re-scoring with every published row (copies not collapsed) changes no collection's band or bottleneck status.
+
+**Cross-domain comparison.** Linear ≥ 70 but capped by the `<35` safeguard: California DMV AV fleets 1 of 4 (Cruise, Containment), ALFA UAV flights 1 of 46 (right aileron, Failure detection), MAD multi-agent collections 2 of 18 (Useful function). The dimension that trips the safeguard differs by domain: Containment for AV fleets, Containment for UAV engine failures, Collective learning and Useful function for multi-agent traces.
+
+Limits: the mode-to-dimension assignment is our own exploratory design choice, not part of MAST and not calibrated; the labels come from an LLM judge, and repeated copies of the same trajectory sometimes carry different labels; collections differ in benchmark, LLM and size (29–206 traces), so they are not a controlled framework ranking. This shows how the safeguard behaves on real multi-agent traces; it is not a validation of the weights.
 
 ## License
 
