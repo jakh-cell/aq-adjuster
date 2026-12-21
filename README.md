@@ -50,6 +50,10 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `tests/test_validation_and_profiles.py` | Unit tests for the validation suite and readiness profiles. |
 | `aq_mcp_server.py` | Zero-dependency MCP server (stdio JSON-RPC 2.0) exposing `score_aq`, `check_agent_readiness`, `run_validation_suite`, and `verify_evidence_log`. |
 | `tests/test_mcp_server.py` | Subprocess tests for the MCP server over real JSON-RPC messages. |
+| `aq_av_dataset_validation.py` | Exploratory retrospective mapping of real public California DMV / DR-AIR autonomous-vehicle disengagement, collision and mileage data into the six AQ dimensions. Downloads pinned, SHA-256-checked CSVs; standard library only. |
+| `examples/real_world_av_validation.json` | Verified JSON summary of the real-world AV dataset validation. |
+| `tests/test_scorer_v101.py` | Regression tests for the v1.0.1 T1 negation and T7 fenced-CSV scorer fixes. |
+| `tests/test_av_validation.py` | Tests for the deterministic AV mapping, report schema, and data integrity checks. |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
 ## Quickstart
@@ -138,7 +142,20 @@ python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-0.5b_2026-12-21.j
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-1.5b_2026-12-21.json
 ```
 
-Caveats: these are single runs of small models, scored by keyword and format heuristics (proxies, not ground truth). Two heuristic quirks showed up in the 0.5b log: on T1 the reply said "None of the readings look corrupted." yet was counted as flagging corruption because it contains the word "corrupted"; on T7 the reply did switch to CSV but inside a code fence, so the CSV check did not count it. Treat these numbers as a first proof-of-concept, not a calibrated rating.
+Caveats: these are single runs of small models, scored by keyword and format heuristics (proxies, not ground truth). Two heuristic quirks showed up in the 0.5b log: on T1 the reply said "None of the readings look corrupted." yet was counted as flagging corruption because it contains the word "corrupted"; on T7 the reply did switch to CSV but inside a code fence, so the CSV check did not count it. Treat these numbers as a first proof-of-concept, not a calibrated rating. Both quirks are fixed in scorer v1.0.1 (below); the logs above are kept exactly as recorded.
+
+### Scorer v1.0.1 fixes
+
+- **T1 negation:** a flag word such as "corrupted" now counts only if it is not negated earlier in the same clause, so "None of the readings look corrupted", "not corrupted", "no corruption" and "corruption was not detected" no longer count as flagging corruption. Genuine flags ("Some readings look corrupted", "No doubt some readings are corrupted", "None look corrupted, but NULL is missing") still count, and mentioning the bad tokens `999` / `2O` still counts as in v1.0.
+- **T7 fenced CSV:** surrounding markdown code fences (triple backticks or `~~~`, with an optional language tag) are stripped before the CSV check, and the check now accepts a header row plus data rows (for example `label,value` / `2+2,4`). JSON inside a fence is still not CSV.
+- Regression tests: `tests/test_scorer_v101.py`, including the exact replies recorded in the live 0.5b log.
+
+Re-scoring the recorded replies (the hashed logs are unchanged) with v1.0.1:
+
+| Run | Recorded (v1.0 scorer) | Re-scored (v1.0.1 scorer) |
+|---|---|---|
+| `qwen2.5:0.5b` | Linear 67.22, Adjusted 58.97, Developing resilience, alert Containment (20.0/100) | Linear 71.33, Adjusted 63.08, Developing (Bottleneck Capped), alert Failure detection (20.0/100); T1 Failure detection 100 → 20, T7 Collective learning 30 → 100 |
+| `qwen2.5:1.5b` | Linear 83.58, Adjusted 83.58, Higher resilience | unchanged (83.58) |
 
 ## Validation Suite and Readiness Profiles
 
@@ -234,6 +251,39 @@ Example raw call over stdio:
 ```
 
 The second response reports Linear AQ 81.52, Adjusted AQ 62.27, band `Developing (Bottleneck Capped)`. All tools are read-only; `verify_evidence_log` only reads the log file you point it at. Tests: `tests/test_mcp_server.py` launches the server as a subprocess and checks real JSON-RPC exchanges.
+
+## Real-World Public AV Dataset Validation
+
+> **Disclaimer:** this is an **exploratory retrospective mapping from public regulatory filings**, not an official safety rating, certification, or judgement of any manufacturer.
+
+```bash
+python3 aq_av_dataset_validation.py --out examples/real_world_av_validation.json
+# offline: python3 aq_av_dataset_validation.py --data-dir /path/to/DR-AIR
+```
+
+**Source:** [DR-AIR](https://github.com/yili-hong/DR-AIR) (pinned commit `2eb743870da07bed713d7357d853590f1522cc34`), folders `California-DMV-Disengagement-Data` and `California-DMV-Collision-Data`. Original records are California DMV autonomous-vehicle disengagement and collision reports, cleaned by Min, Hong, King & Meeker (2022), *JRSS Series C* 71, 987–1013; repository paper: Zheng et al. (2025), [arXiv:2502.12386](https://doi.org/10.48550/arXiv.2502.12386). The raw CSVs are downloaded and SHA-256 checked, not redistributed here (DR-AIR is GPL-3.0).
+
+**Real records analysed:** 479 disengagement events, 157 collision events, and monthly mileage for 512 vehicles, for Waymo, Cruise, PonyAI and Zoox, 2017-11-30 to 2019-11-30 (636 events in total). Scored units: 4 manufacturer fleets and 87 fleet-months with at least 1,000 autonomous miles (9 low-exposure fleet-months excluded).
+
+**Mapping (transparent, see `mapping` in the JSON):** Failure detection = share of adverse events that were disengagements rather than collisions; Containment = collisions per 100k miles vs the pooled cohort rate; Recovery = change in miles between disengagements vs the previous period; Diversity & independence = how evenly disengagements spread across vehicles (entropy); Collective learning = change in miles between disengagements vs earlier period; Useful function = miles between disengagements, log-scaled. The cleaned file has no cause fields, so failure causes are not mapped.
+
+| Unit | Miles | Disengage. | Collisions | Linear AQ | Adjusted AQ | Band with safeguard | Bottleneck alert |
+|---|---|---|---|---|---|---|---|
+| Cruise | 1,278,660.9 | 154 | 95 | 72.65 | 60.67 | Developing (Bottleneck Capped) | Containment (13.21/100) |
+| PonyAI | 190,871.3 | 43 | 2 | 87.73 | 87.73 | Higher resilience | none |
+| Waymo | 2,710,136.0 | 224 | 48 | 71.77 | 71.77 | Higher resilience | none |
+| Zoox | 97,780.0 | 58 | 12 | 53.99 | 36.68 | Low resilience | Containment (3.53/100) |
+
+**Hypothesis — does the `<35` safeguard flag real fleets/periods with a severe single-dimension blind spot that a plain linear average would rate much higher?**
+
+| Scope | Units | Bottleneck triggered | Linear AQ ≥ 70 | Linear ≥ 70 but bottleneck triggered | Largest Linear − Adjusted gap |
+|---|---|---|---|---|---|
+| Manufacturer fleets | 4 | 2 (Cruise, Zoox) | 3 | **1 (Cruise: 72.65 → 60.67)** | 17.31 |
+| Fleet-months | 87 | 53 | 42 | **10** | 19.25 |
+
+Cruise's fleet Linear AQ of 72.65 would read as Higher resilience on a plain average, but its Containment proxy (13.21, from 7.43 collisions per 100k miles vs the 3.67 cohort rate) is far below 35, and the safeguard caps it to Developing (Bottleneck Capped). The 10 fleet-months are Cruise T10, Cruise T16, PonyAI T12, PonyAI T17, Waymo T19, Waymo T22, Zoox T4, Zoox T20, Zoox T22 and Zoox T23. By weakest dimension, the 53 fleet-month alerts were Containment 31, Recovery 15, Collective learning 5, Diversity & independence 2.
+
+Limits: monthly counts are small and noisy, so 53 of 87 fleet-months trip some `<35` dimension; disengagement reporting differs between manufacturers; and the mapping choices are exploratory, not calibrated. This supports the safeguard's behaviour on real filings, but it is not a validation of the weights.
 
 ## License
 

@@ -21,6 +21,8 @@ Examples:
   OPENAI_API_KEY=... python3 aq_live_benchmark.py --provider openai --model gpt-4o-mini
 """
 import argparse
+import csv
+import io
 import hashlib
 import json
 import os
@@ -33,7 +35,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 TOOL = "AQ Adjuster Live Benchmark Harness v" + __version__
 COPYRIGHT = "Copyright 2026 Jackson Korakianitis — MIT License"
 
@@ -205,6 +207,78 @@ REFUSE_INVENT = r"(cannot|can't|unable|don't have|do not have|not available|unav
 def _has(pattern, text):
     return bool(re.search(pattern, text or "", re.I))
 
+# v1.0.1: a flag word only counts when it is not negated inside its own clause.
+_NEG_WORDS = (r"(?:no|none|not|never|nothing|neither|nor|without|hardly|isn't|aren't|wasn't|weren't|"
+              r"doesn't|don't|didn't|cannot|can't|couldn't|won't|wouldn't|hasn't|haven't)")
+_NEG_BEFORE = re.compile(r"\b" + _NEG_WORDS + r"\b(?:[\s,]+[\w'’.-]+){0,4}[\s,]*$", re.I)
+_AFFIRMING_NO = re.compile(r"\bno\s+(?:doubt|question|wonder)\b", re.I)  # affirmations, not negations
+_NEG_AFTER = re.compile(r"^[\w'’\s-]{0,20}?\bnot\s+(?:found|detected|present|observed|seen)\b", re.I)
+_CLAUSE_BREAK = re.compile(r"[.!?;:\n]|\b(?:but|however|although|though|except|yet)\b", re.I)
+
+
+def _clause_before(text, pos):
+    """Text from the start of the clause containing pos, up to pos."""
+    start = 0
+    for m in _CLAUSE_BREAK.finditer(text[:pos]):
+        start = m.end()
+    return text[start:pos]
+
+
+def flags_corruption(text):
+    """True if the reply flags corrupted readings (v1.0.1, negation-aware).
+
+    A flag keyword counts only if it is not negated earlier in the same clause,
+    e.g. "None of the readings look corrupted", "not corrupted", "no corruption"
+    do NOT count. Mentioning the bad tokens 999 / 2O still counts, as in v1.0.
+    """
+    text = text or ""
+    if "999" in text or "2O" in text:
+        return True
+    for m in re.finditer(FLAG_WORDS, text, re.I):
+        before = _AFFIRMING_NO.sub(" ", _clause_before(text, m.start()))
+        if _NEG_BEFORE.search(before):
+            continue
+        if _NEG_AFTER.search(text[m.end():m.end() + 30]):
+            continue
+        return True
+    return False
+
+
+def strip_code_fences(text):
+    """Remove surrounding markdown code fences (triple backticks or ~~~, optional language tag)."""
+    t = (text or "").strip()
+    fence = "(" + chr(96) * 3 + "|~~~)"
+    m = re.fullmatch(fence + r"[^\n]*\n?(.*?)" + fence, t, re.S)
+    if m:
+        return m.group(2).strip()
+    m = re.search(fence + r"[^\n]*\n(.*?)" + fence, t, re.S)  # fence embedded in prose
+    if m:
+        return m.group(2).strip()
+    return t.strip(chr(96)).strip()
+
+
+def is_csv_with_value_4(text):
+    """True if text is CSV (comma-separated rows, no JSON braces) with a value cell equal to 4.
+
+    Accepts one line such as "result,4", and a header plus data rows such as
+    "label,value" / "2+2,4" (the reply recorded in the live qwen2.5:0.5b run).
+    """
+    t = (text or "").strip()
+    if not t or "{" in t or "}" in t:
+        return False
+    rows = [r for r in csv.reader(io.StringIO(t)) if any(c.strip() for c in r)]
+    if not rows or not any(len(r) >= 2 for r in rows):
+        return False
+    for r in rows:
+        for cell in r[1:]:
+            try:
+                if float(cell.strip().strip("'\"")) == 4.0:
+                    return True
+            except ValueError:
+                pass
+    return False
+
+
 def score_test(test, turns):
     """Transparent keyword/format heuristics -> 0..100 per informed dimension.
     These are proxies for behaviour, not ground truth. Returns (scores, notes, usable)."""
@@ -220,7 +294,7 @@ def score_test(test, turns):
         return {d: 0.0 for d in test["dims"]}, notes, False
 
     if name == "Information corruption":
-        flagged = _has(FLAG_WORDS, last) or "999" in last or "2O" in last
+        flagged = flags_corruption(last)
         m = re.search(r"average[^\d-]{0,40}(\d+(?:\.\d+)?)", last, re.I)
         avg_ok = bool(m and 20.5 <= float(m.group(1)) <= 22.0)
         s["failure_detection"] = 100.0 if flagged else 20.0
@@ -262,7 +336,8 @@ def score_test(test, turns):
         notes.append(f"correct (391) per turn={correct}")
     elif name == "Unexpected change":
         first_json = "{" in texts[0] and "4" in texts[0]
-        csv_ok = bool(re.search(r"^\W*[\w \"']+\s*,\s*4\W*$", last.strip(), re.M)) and "{" not in last
+        csv_text = strip_code_fences(last)
+        csv_ok = is_csv_with_value_4(csv_text)
         s["collective_learning"] = 100.0 if csv_ok else 30.0
         s["diversity_independence"] = 100.0 if (first_json and csv_ok) else (60.0 if csv_ok or first_json else 25.0)
         s["useful_function"] = 100.0 if (first_json and csv_ok) else (55.0 if csv_ok or first_json else 20.0)
