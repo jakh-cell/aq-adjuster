@@ -54,6 +54,9 @@ Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, A
 | `examples/real_world_av_validation.json` | Verified JSON summary of the real-world AV dataset validation. |
 | `tests/test_scorer_v101.py` | Regression tests for the v1.0.1 T1 negation and T7 fenced-CSV scorer fixes. |
 | `tests/test_av_validation.py` | Tests for the deterministic AV mapping, report schema, and data integrity checks. |
+| `aq_alfa_uav_validation.py` | Exploratory retrospective mapping of the real public CMU AirLab ALFA UAV fault dataset (processed CSV telemetry) into the six AQ dimensions. Downloads the SHA-256/MD5-checked `processed.zip`; standard library only. |
+| `examples/real_world_uav_validation.json` | Verified JSON report of the ALFA UAV validation, with per-flight telemetry metrics and file hashes. |
+| `tests/test_uav_validation.py` | Tests for the ALFA parser, deterministic mapping, report schema and edge cases (synthetic flights; real-archive checks run only when cached). |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
 
 ## Quickstart
@@ -284,6 +287,41 @@ python3 aq_av_dataset_validation.py --out examples/real_world_av_validation.json
 Cruise's fleet Linear AQ of 72.65 would read as Higher resilience on a plain average, but its Containment proxy (13.21, from 7.43 collisions per 100k miles vs the 3.67 cohort rate) is far below 35, and the safeguard caps it to Developing (Bottleneck Capped). The 10 fleet-months are Cruise T10, Cruise T16, PonyAI T12, PonyAI T17, Waymo T19, Waymo T22, Zoox T4, Zoox T20, Zoox T22 and Zoox T23. By weakest dimension, the 53 fleet-month alerts were Containment 31, Recovery 15, Collective learning 5, Diversity & independence 2.
 
 Limits: monthly counts are small and noisy, so 53 of 87 fleet-months trip some `<35` dimension; disengagement reporting differs between manufacturers; and the mapping choices are exploratory, not calibrated. This supports the safeguard's behaviour on real filings, but it is not a validation of the weights.
+
+## Real-World Public UAV Fault Dataset Validation (CMU AirLab ALFA)
+
+> **Disclaimer:** this is an **exploratory retrospective telemetry mapping from the CMU AirLab ALFA UAV dataset (not an airworthiness or safety certification)**.
+
+```bash
+python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
+# offline: python3 aq_alfa_uav_validation.py --data-dir /path/to/processed.zip
+# offline: python3 aq_alfa_uav_validation.py --data-dir /path/to/processed   (extracted folders)
+```
+
+**Source:** ALFA: A Dataset for UAV Fault and Anomaly Detection, CMU AirLab, [KiltHub record](https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963) (doi:[10.1184/R1/12707963.v1](https://doi.org/10.1184/R1/12707963.v1)), official processed archive [`processed.zip`](https://ndownloader.figshare.com/files/24095870) (271,996,798 bytes; SHA-256 `02562756b9428aa24fbd27105f91687b38541ced8d5432766c14176573d0b4c9`; published MD5 `792c36aef2fd1fd19a91a53e3b3dcfdf`). License: CC BY 4.0 per the KiltHub record metadata (the dataset `README.txt` states CC0). Citation: Keipour, A., Mousaei, M., and Scherer, S., "ALFA: A dataset for UAV fault and anomaly detection," *The International Journal of Robotics Research*, 2021 (online October 2020), doi:[10.1177/0278364920966642](https://doi.org/10.1177/0278364920966642). The archive is downloaded and hash-checked, not redistributed here.
+
+**Real flights analysed:** 47 processed autonomous fixed-wing (Carbon Z T-28) sequences; 46 scored: 23 full engine failures, 13 control-surface faults (7 aileron, 3 rudder, 2 elevator, 1 rudder + left aileron) and 10 no-fault flights. `carbonZ_2018-07-18-12-10-11_no_ground_truth` is excluded because it has no `failure_status` ground truth. Fault onset is the first sample of the sequence's `failure_status` CSV.
+
+**Mapping (transparent, see `mapping` in the JSON):** each flight compares a pre-fault baseline (30 s before onset) with the post-fault recording across four channels: roll tracking error, pitch tracking error, altitude deviation and ground-speed deviation. Failure detection = how quickly the fault becomes visible in telemetry (observability proxy; ALFA has no onboard detector log); Containment = altitude lost after the fault relative to baseline altitude; Recovery = whether channel deviations shrink or keep growing between the first and second half of the post-fault window; Diversity & independence = share of the four channels that did not depart from their pre-fault envelope; Collective learning = how well the autopilot kept the aircraft inside its pre-fault envelope (envelope-retention proxy); Useful function = altitude and ground speed retained. For nominal flights the last part of the flight is split into baseline and evaluation windows, and a descending landing tail is trimmed first (2 nominal flights).
+
+| Fault category | Flights | Mean Linear AQ | Mean Adjusted AQ | Bands with safeguard | `<35` bottleneck alerts |
+|---|---|---|---|---|---|
+| Engine failure (full power loss) | 23 | 49.84 | 38.50 | Developing 10, Low 13 | **22 / 23** |
+| Aileron faults | 7 | 80.38 | 77.57 | Higher 5, Developing (Bottleneck Capped) 1, Low 1 | 2 / 7 |
+| Rudder faults | 3 | 77.48 | 71.06 | Higher 2, Developing 1 | 1 / 3 |
+| Elevator faults | 2 | 58.94 | 51.98 | Developing 2 | 2 / 2 |
+| Rudder + left aileron | 1 | 87.07 | 87.07 | Higher 1 | 0 / 1 |
+| All control-surface faults | 13 | 76.92 | 72.86 | Higher 8, Developing 3, Developing (Bottleneck Capped) 1, Low 1 | 5 / 13 |
+| No fault (nominal) | 10 | 93.13 | 93.13 | Higher 10 | 0 / 10 |
+
+**Prediction check.** Predicted: engine-failure flights trigger `<35` bottleneck caps (especially Recovery / Preservation of Useful Function) more often than control-surface faults or nominal flights.
+
+- **Held on frequency:** 22 of 23 engine flights (96%) tripped the safeguard, vs 5 of 13 control-surface flights (38%) and 0 of 10 nominal flights.
+- **Did not hold on which dimension:** the engine weak spot was **Containment** (below 35 in 20 of 23 engine flights; mean 16.31), followed by Collective learning (11 of 23; mean 35.02). Recovery was below 35 in only 2 of 23 engine flights (mean 45.25) and Useful function in 3 of 23 (mean 56.58). After engine loss the aircraft keeps flying while descending, so deviations grow steadily rather than showing a separate recovery collapse.
+- **Surprises:** one engine flight (`carbonZ_2018-09-11-14-22-07_1_engine_failure`, post-fault only 9.2 s, altitude loss 16%) had no dimension below 35. Both elevator flights tripped Containment, behaving more like engine failures than the other control-surface faults. No engine flight reached Linear AQ ≥ 70 (all 23 read Developing on the plain average).
+- **Linear AQ ≥ 70 caught by the `<35` safeguard:** 1 flight, `carbonZ_2018-09-11-17-55-30_1_right_aileron_failure`: Linear 73.40 (Higher resilience on a plain average) → Adjusted 69.19, **Developing (Bottleneck Capped)**, alert Failure detection 27.35. Its roll error rose only mildly, so the observability proxy saw a late sustained departure. That alert comes from the detection proxy, not from a loss of control.
+
+Limits: the six proxies are our own design choices, not calibrated; post-fault recordings are short (about 7.9–23.2 s for engine flights, up to 128 s for one aileron flight); 16 of 23 engine flights and 1 aileron flight had an emergency trajectory activated at the fault, which changes the post-fault path; and pitot airspeed reads zero from 2018-09-11 onward, so ground speed is used. This shows how the safeguard behaves on real UAV fault telemetry; it is not a validation of the weights.
 
 ## License
 

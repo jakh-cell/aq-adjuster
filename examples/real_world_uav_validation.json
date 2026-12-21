@@ -1,0 +1,4513 @@
+{
+  "report": "AQ Adjuster v1.0 real-world public UAV fault dataset validation (CMU AirLab ALFA)",
+  "script_version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective telemetry mapping from the CMU AirLab ALFA UAV dataset (not an airworthiness or safety certification).",
+  "source": {
+    "dataset": "ALFA: A Dataset for UAV Fault and Anomaly Detection (CMU AirLab)",
+    "dataset_page": "https://theairlab.org/alfa-dataset",
+    "repository_record": "https://kilthub.cmu.edu/articles/dataset/ALFA_A_Dataset_for_UAV_Fault_and_Anomaly_Detection/12707963",
+    "doi": "10.1184/R1/12707963.v1",
+    "archive": "processed.zip",
+    "archive_url": "https://ndownloader.figshare.com/files/24095870",
+    "archive_bytes": 271996798,
+    "archive_sha256": "02562756b9428aa24fbd27105f91687b38541ced8d5432766c14176573d0b4c9",
+    "archive_md5_published": "792c36aef2fd1fd19a91a53e3b3dcfdf",
+    "loaded_from": {
+      "kind": "zip",
+      "path_basename": "processed.zip"
+    },
+    "license": "CC BY 4.0 (KiltHub record metadata); the dataset README.txt states CC0",
+    "citation": "Keipour, A., Mousaei, M., and Scherer, S. ALFA: A dataset for UAV fault and anomaly detection. The International Journal of Robotics Research, 2021. doi:10.1177/0278364920966642. Dataset: Keipour, Mousaei, Scherer (2020), Carnegie Mellon University, doi:10.1184/R1/12707963.v1.",
+    "note": "Raw data are downloaded and hash-checked, not redistributed in this repository."
+  },
+  "records": {
+    "sequences_in_archive": 47,
+    "flights_scored": 46,
+    "excluded": [
+      {
+        "sequence": "carbonZ_2018-07-18-12-10-11_no_ground_truth",
+        "category": "no_ground_truth",
+        "reason": "no failure_status ground truth in the dataset"
+      }
+    ],
+    "sequences_by_category": {
+      "aileron": 7,
+      "elevator": 2,
+      "engine_failure": 23,
+      "no_fault": 10,
+      "no_ground_truth": 1,
+      "rudder": 3,
+      "rudder_and_aileron": 1
+    },
+    "fault_types_scored": [
+      "aileron",
+      "elevator",
+      "engine_failure",
+      "rudder",
+      "rudder_and_aileron"
+    ]
+  },
+  "mapping": {
+    "channels": {
+      "roll": "|commanded - measured| roll (mavros/nav_info/roll), degrees",
+      "pitch": "|commanded - measured| pitch (mavros/nav_info/pitch), degrees",
+      "altitude": "|relative altitude - baseline median altitude| (global_position/rel_alt), metres",
+      "speed": "|horizontal ground speed - baseline median ground speed| (local_position/velocity), m/s"
+    },
+    "windows": {
+      "fault_flights": "baseline = the 30 s before fault onset (onset = first sample of any failure_status CSV); evaluation = fault onset to the end of the recording",
+      "nominal_flights": "the flight is split into two equal windows at its end (each at most 30 s): baseline then evaluation. If the recording ends in a descent (final altitude more than 5 m below the mid-flight median), the descending tail is trimmed first so that a normal landing is not scored as a loss of containment."
+    },
+    "channel_departure": "A channel has 'departed' in the evaluation window when its mean deviation exceeds thr = max(baseline 95th percentile, baseline median + floor/2, floor). Departure latency = seconds from the start of the evaluation window until a 1 s moving average first exceeds thr and stays above it for 2 s (brief spikes do not count). Exceedance = mean over the evaluation window of max(0, deviation - thr) / max(baseline mean deviation, floor).",
+    "failure_detection": {
+      "weight": 18,
+      "proxy": "Fault flights: how quickly the induced fault becomes visible in the aircraft's own telemetry (earliest departure latency across the four channels), as a share of the post-fault recording. ALFA logs no onboard detector output, so this is a telemetry observability proxy, not measured detector performance. Nominal flights: absence of unexplained departures.",
+      "formula": "fault: 0 if no channel departs, else 100 * (1 - earliest_latency / evaluation_duration); nominal: 100 * exp(-sum of channel exceedances)"
+    },
+    "containment": {
+      "weight": 12,
+      "proxy": "Loss of altitude containment: how far the minimum altitude in the evaluation window falls below the baseline 5th-percentile altitude, as a fraction of the baseline median altitude.",
+      "formula": "100 * exp(-altitude_loss_fraction / 0.25); loss = max(0, baseline_p05_alt - min_eval_alt) / baseline_median_alt"
+    },
+    "recovery": {
+      "weight": 22,
+      "proxy": "Whether deviations shrink or keep growing: mean normalised deviation of the four channels in the first half vs the second half of the evaluation window.",
+      "formula": "100 * min(1, max(h1, 0.25) / max(h2, 0.25)), h = mean over channels of (mean deviation / scale)"
+    },
+    "diversity_independence": {
+      "weight": 18,
+      "proxy": "How far the fault spreads across independent flight channels (roll, pitch, altitude, speed). A fault contained to one axis leaves the others intact.",
+      "formula": "100 * (channels that did not depart) / 4"
+    },
+    "collective_learning": {
+      "weight": 16,
+      "proxy": "How well the autopilot's existing control keeps the aircraft inside its own pre-fault envelope after the fault (mean channel exceedance). ALFA has no cross-flight learning, so this is an envelope-retention proxy.",
+      "formula": "100 * exp(-mean channel exceedance)"
+    },
+    "useful_function": {
+      "weight": 14,
+      "proxy": "Preservation of useful flight: altitude retained and horizontal ground speed retained.",
+      "formula": "100 * sqrt(max(0, 1 - altitude_loss_fraction) * min(1, median_eval_speed / median_baseline_speed))"
+    },
+    "notes": [
+      "Airspeed from the pitot tube reads 0.0 for every flight from 2018-09-11 onward, so ground speed derived from local velocity is used instead of airspeed.",
+      "nav_info altitude error is not used because several flights show large offsets before any fault.",
+      "The sequence carbonZ_2018-07-18-12-10-11_no_ground_truth is listed by ALFA as a full power loss but has no failure_status ground truth, so it is inventoried and not scored.",
+      "Sequences named *_with_emr_traj had an emergency trajectory activated when the failure happened; they are scored like the others and flagged in the per-flight records.",
+      "Evidence Confidence is reported separately (share of expected telemetry samples present and length of the evaluation window) and never multiplied into AQ."
+    ]
+  },
+  "formula": "AQ Adjuster v1.0 (aq_formula.py): Linear AQ = weighted sum; if min dimension < 35, Adjusted AQ = max(0, Linear AQ - (35 - min) * 0.55).",
+  "category_summary": {
+    "engine_failure": {
+      "flights": 23,
+      "mean_linear_aq": 49.84,
+      "mean_bottleneck_adjusted_aq": 38.5,
+      "bottleneck_triggered": 22,
+      "bottleneck_rate": 0.9565,
+      "linear_aq_at_least_70": 0,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_flights": [],
+      "flights_with_dimension_below_35": {
+        "Collective learning": 11,
+        "Containment": 20,
+        "Diversity & independence": 6,
+        "Recovery": 2,
+        "Useful function": 3
+      },
+      "mean_dimension_scores": {
+        "Failure detection": 85.55,
+        "Containment": 16.31,
+        "Recovery": 45.25,
+        "Diversity & independence": 50.0,
+        "Collective learning": 35.02,
+        "Useful function": 56.58
+      },
+      "bands_if_linear_only": {
+        "Developing resilience": 23
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing resilience": 10,
+        "Low resilience": 13
+      },
+      "mean_evidence_confidence_pct": 99.37
+    },
+    "aileron": {
+      "flights": 7,
+      "mean_linear_aq": 80.38,
+      "mean_bottleneck_adjusted_aq": 77.57,
+      "bottleneck_triggered": 2,
+      "bottleneck_rate": 0.2857,
+      "linear_aq_at_least_70": 6,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 1,
+      "hidden_blind_spot_flights": [
+        {
+          "sequence": "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure",
+          "linear_aq": 73.4,
+          "bottleneck_adjusted_aq": 69.19,
+          "alert": "Failure detection (27.35/100)",
+          "band_from_linear_only": "Higher resilience",
+          "band_from_adjusted": "Developing (Bottleneck Capped)"
+        }
+      ],
+      "flights_with_dimension_below_35": {
+        "Collective learning": 1,
+        "Containment": 1,
+        "Failure detection": 1
+      },
+      "mean_dimension_scores": {
+        "Failure detection": 77.92,
+        "Containment": 77.87,
+        "Recovery": 71.33,
+        "Diversity & independence": 92.86,
+        "Collective learning": 72.81,
+        "Useful function": 92.51
+      },
+      "bands_if_linear_only": {
+        "Developing resilience": 1,
+        "Higher resilience": 6
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing (Bottleneck Capped)": 1,
+        "Higher resilience": 5,
+        "Low resilience": 1
+      },
+      "mean_evidence_confidence_pct": 99.88
+    },
+    "rudder": {
+      "flights": 3,
+      "mean_linear_aq": 77.48,
+      "mean_bottleneck_adjusted_aq": 71.06,
+      "bottleneck_triggered": 1,
+      "bottleneck_rate": 0.3333,
+      "linear_aq_at_least_70": 2,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_flights": [],
+      "flights_with_dimension_below_35": {
+        "Diversity & independence": 1
+      },
+      "mean_dimension_scores": {
+        "Failure detection": 98.6,
+        "Containment": 73.35,
+        "Recovery": 81.85,
+        "Diversity & independence": 58.33,
+        "Collective learning": 57.3,
+        "Useful function": 94.65
+      },
+      "bands_if_linear_only": {
+        "Developing resilience": 1,
+        "Higher resilience": 2
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing resilience": 1,
+        "Higher resilience": 2
+      },
+      "mean_evidence_confidence_pct": 98.52
+    },
+    "elevator": {
+      "flights": 2,
+      "mean_linear_aq": 58.94,
+      "mean_bottleneck_adjusted_aq": 51.98,
+      "bottleneck_triggered": 2,
+      "bottleneck_rate": 1.0,
+      "linear_aq_at_least_70": 0,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_flights": [],
+      "flights_with_dimension_below_35": {
+        "Collective learning": 1,
+        "Containment": 2,
+        "Diversity & independence": 1,
+        "Recovery": 1
+      },
+      "mean_dimension_scores": {
+        "Failure detection": 79.71,
+        "Containment": 30.65,
+        "Recovery": 66.53,
+        "Diversity & independence": 50.0,
+        "Collective learning": 39.91,
+        "Useful function": 77.79
+      },
+      "bands_if_linear_only": {
+        "Developing resilience": 2
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing resilience": 2
+      },
+      "mean_evidence_confidence_pct": 100.0
+    },
+    "rudder_and_aileron": {
+      "flights": 1,
+      "mean_linear_aq": 87.07,
+      "mean_bottleneck_adjusted_aq": 87.07,
+      "bottleneck_triggered": 0,
+      "bottleneck_rate": 0.0,
+      "linear_aq_at_least_70": 1,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_flights": [],
+      "flights_with_dimension_below_35": {},
+      "mean_dimension_scores": {
+        "Failure detection": 66.32,
+        "Containment": 94.32,
+        "Recovery": 89.38,
+        "Diversity & independence": 100.0,
+        "Collective learning": 76.59,
+        "Useful function": 99.27
+      },
+      "bands_if_linear_only": {
+        "Higher resilience": 1
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Higher resilience": 1
+      },
+      "mean_evidence_confidence_pct": 100.0
+    },
+    "control_surface_all": {
+      "flights": 13,
+      "mean_linear_aq": 76.92,
+      "mean_bottleneck_adjusted_aq": 72.86,
+      "bottleneck_triggered": 5,
+      "bottleneck_rate": 0.3846,
+      "linear_aq_at_least_70": 9,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 1,
+      "hidden_blind_spot_flights": [
+        {
+          "sequence": "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure",
+          "linear_aq": 73.4,
+          "bottleneck_adjusted_aq": 69.19,
+          "alert": "Failure detection (27.35/100)",
+          "band_from_linear_only": "Higher resilience",
+          "band_from_adjusted": "Developing (Bottleneck Capped)"
+        }
+      ],
+      "flights_with_dimension_below_35": {
+        "Collective learning": 2,
+        "Containment": 3,
+        "Diversity & independence": 2,
+        "Failure detection": 1,
+        "Recovery": 1
+      },
+      "mean_dimension_scores": {
+        "Failure detection": 82.07,
+        "Containment": 70.83,
+        "Recovery": 74.41,
+        "Diversity & independence": 78.85,
+        "Collective learning": 64.46,
+        "Useful function": 91.26
+      },
+      "bands_if_linear_only": {
+        "Developing resilience": 4,
+        "Higher resilience": 9
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Developing (Bottleneck Capped)": 1,
+        "Developing resilience": 3,
+        "Higher resilience": 8,
+        "Low resilience": 1
+      },
+      "mean_evidence_confidence_pct": 99.59
+    },
+    "no_fault": {
+      "flights": 10,
+      "mean_linear_aq": 93.13,
+      "mean_bottleneck_adjusted_aq": 93.13,
+      "bottleneck_triggered": 0,
+      "bottleneck_rate": 0.0,
+      "linear_aq_at_least_70": 10,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_flights": [],
+      "flights_with_dimension_below_35": {},
+      "mean_dimension_scores": {
+        "Failure detection": 88.32,
+        "Containment": 94.84,
+        "Recovery": 85.88,
+        "Diversity & independence": 100.0,
+        "Collective learning": 96.76,
+        "Useful function": 96.28
+      },
+      "bands_if_linear_only": {
+        "Higher resilience": 10
+      },
+      "bands_with_bottleneck_safeguard": {
+        "Higher resilience": 10
+      },
+      "mean_evidence_confidence_pct": 100.0
+    }
+  },
+  "flights": [
+    {
+      "sequence": "carbonZ_2018-07-18-15-53-31_1_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 116.2595,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 116.2595,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 132.1148,
+      "post_fault_duration_s": 15.8554,
+      "baseline_window_s": [
+        86.2595,
+        116.2595
+      ],
+      "evaluation_window_s": [
+        116.2595,
+        132.1148
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.0995,
+        "min_evaluation_altitude_m": 28.329,
+        "altitude_loss_fraction": 0.3694,
+        "ground_speed_retention": 0.729,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.3484,
+            "evaluation_mean_deviation": 11.4288,
+            "departure_threshold": 23.2418,
+            "exceedance": 0.0477,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.0237,
+            "evaluation_mean_deviation": 8.489,
+            "departure_threshold": 8.1815,
+            "exceedance": 0.4457,
+            "departure_latency_s": 9.4242,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.2088,
+            "evaluation_mean_deviation": 9.8667,
+            "departure_threshold": 3.2619,
+            "exceedance": 2.2381,
+            "departure_latency_s": 0.88,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.93,
+            "evaluation_mean_deviation": 4.696,
+            "departure_threshold": 3.6349,
+            "exceedance": 0.7911,
+            "departure_latency_s": 3.2591,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 94.45,
+        "Containment": 22.82,
+        "Recovery": 56.28,
+        "Diversity & independence": 25.0,
+        "Collective learning": 41.45,
+        "Useful function": 67.8
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence"
+      ],
+      "linear_aq": 52.74,
+      "bottleneck_adjusted_aq": 46.05,
+      "linear_minus_adjusted": 6.69,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (22.82/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-18-15-53-31_1_engine_failure-failure_status-engines.csv": "375d1f2f70f4199b549abe6e25718158f771044e19813e0e67d66417a9c25c6b",
+        "carbonZ_2018-07-18-15-53-31_1_engine_failure-mavros-global_position-rel_alt.csv": "8437e9b357b3b0eb271657e35dcae3f34f6379092a6f043a71c8ff56eff747e5",
+        "carbonZ_2018-07-18-15-53-31_1_engine_failure-mavros-local_position-velocity.csv": "63a4923656e6d04a078fdbea49b88cbbc43967568e80d9e9a61910f4a6c26bb6",
+        "carbonZ_2018-07-18-15-53-31_1_engine_failure-mavros-nav_info-pitch.csv": "6f35633749ecd3aba9b3c4b2825ba186719c9c8fb7659bea3a057b01cf5dca2b",
+        "carbonZ_2018-07-18-15-53-31_1_engine_failure-mavros-nav_info-roll.csv": "299d9de3155d84643de98053e39771af75244e9b5596122c68e4079ff468d39d"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-18-15-53-31_2_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 73.4114,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 73.4114,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 88.6928,
+      "post_fault_duration_s": 15.2814,
+      "baseline_window_s": [
+        43.4114,
+        73.4114
+      ],
+      "evaluation_window_s": [
+        73.4114,
+        88.6928
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.088,
+        "min_evaluation_altitude_m": 29.695,
+        "altitude_loss_fraction": 0.3539,
+        "ground_speed_retention": 0.6982,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.1184,
+            "evaluation_mean_deviation": 10.6797,
+            "departure_threshold": 20.0547,
+            "exceedance": 0.0909,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.2596,
+            "evaluation_mean_deviation": 8.4227,
+            "departure_threshold": 6.3011,
+            "exceedance": 0.6425,
+            "departure_latency_s": 3.7568,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9233,
+            "evaluation_mean_deviation": 8.3239,
+            "departure_threshold": 3.0,
+            "exceedance": 1.9182,
+            "departure_latency_s": 3.4398,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.1446,
+            "evaluation_mean_deviation": 4.2272,
+            "departure_threshold": 2.7605,
+            "exceedance": 1.0763,
+            "departure_latency_s": 6.163,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 77.49,
+        "Containment": 24.28,
+        "Recovery": 36.46,
+        "Diversity & independence": 25.0,
+        "Collective learning": 39.38,
+        "Useful function": 67.16
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence"
+      ],
+      "linear_aq": 45.09,
+      "bottleneck_adjusted_aq": 39.19,
+      "linear_minus_adjusted": 5.9,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (24.28/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-18-15-53-31_2_engine_failure-failure_status-engines.csv": "24e4b9b69e32919fb67338daa501df5c0cdb7ddaf30a9114ae1da5c34fed3380",
+        "carbonZ_2018-07-18-15-53-31_2_engine_failure-mavros-global_position-rel_alt.csv": "89ecef1ac16227be6ec42c3113f954220104da5b5458aa56e4ce60fc6c3e152a",
+        "carbonZ_2018-07-18-15-53-31_2_engine_failure-mavros-local_position-velocity.csv": "69839e7b4a5f5c451c1497e5efccfcac63a3172ef1cea44a9061a3922b37dda6",
+        "carbonZ_2018-07-18-15-53-31_2_engine_failure-mavros-nav_info-pitch.csv": "58f45fad0dfcb2bb132fc4f6353e8c2a5a8a50bded92d800d85edb144ee3c567",
+        "carbonZ_2018-07-18-15-53-31_2_engine_failure-mavros-nav_info-roll.csv": "b5568285b9d00c0024bebd5a9ca20e953797fdefee742e0e8142616a764927c7"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-18-16-22-01_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 116.6255,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 116.6255,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 132.2947,
+      "post_fault_duration_s": 15.6692,
+      "baseline_window_s": [
+        86.6255,
+        116.6255
+      ],
+      "evaluation_window_s": [
+        116.6255,
+        132.2947
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.856,
+        "min_evaluation_altitude_m": 5.804,
+        "altitude_loss_fraction": 0.7908,
+        "ground_speed_retention": 1.0123,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.1458,
+            "evaluation_mean_deviation": 11.3259,
+            "departure_threshold": 21.7385,
+            "exceedance": 0.1395,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.5631,
+            "evaluation_mean_deviation": 9.1442,
+            "departure_threshold": 6.228,
+            "exceedance": 0.775,
+            "departure_latency_s": 1.2833,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 2.181,
+            "evaluation_mean_deviation": 23.4911,
+            "departure_threshold": 4.6272,
+            "exceedance": 6.4446,
+            "departure_latency_s": 1.7675,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9395,
+            "evaluation_mean_deviation": 1.4189,
+            "departure_threshold": 2.8512,
+            "exceedance": 0.0425,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 91.81,
+        "Containment": 4.23,
+        "Recovery": 57.46,
+        "Diversity & independence": 50.0,
+        "Collective learning": 15.72,
+        "Useful function": 45.74
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 47.59,
+      "bottleneck_adjusted_aq": 30.67,
+      "linear_minus_adjusted": 16.92,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (4.23/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-18-16-22-01_engine_failure_with_emr_traj-failure_status-engines.csv": "7aa02b6be1614f97d8af20383e1c62d745b5fe38f70fe2d355a5aa2b2f74aa06",
+        "carbonZ_2018-07-18-16-22-01_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "9dfd605a816e284d989e47dc7eb235172148ba7a28bbd0c874ec9b80e4d8ec51",
+        "carbonZ_2018-07-18-16-22-01_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "45da05b248f5e0334986767d0dcc89b1df496c707c110f8ebb1697712e5d30a0",
+        "carbonZ_2018-07-18-16-22-01_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "ef6bc46fc8e93119abff816219e3c51602c99bf116067c51b4d31a15942c0fe5",
+        "carbonZ_2018-07-18-16-22-01_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "ba5a3ca9b7329c66b974860e388e499ddad41e98f3ed36595477b9d68f83025f"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-18-16-37-39_1_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 30.3028,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        0.0,
+        15.1514
+      ],
+      "evaluation_window_s": [
+        15.1514,
+        30.3028
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 51.833,
+        "min_evaluation_altitude_m": 46.457,
+        "altitude_loss_fraction": 0.04,
+        "ground_speed_retention": 0.7854,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 11.0279,
+            "evaluation_mean_deviation": 5.5411,
+            "departure_threshold": 25.7484,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 5.3348,
+            "evaluation_mean_deviation": 3.5087,
+            "departure_threshold": 9.3734,
+            "exceedance": 0.0107,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.6589,
+            "evaluation_mean_deviation": 2.068,
+            "departure_threshold": 3.3051,
+            "exceedance": 0.0899,
+            "departure_latency_s": 1.568,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3652,
+            "evaluation_mean_deviation": 2.742,
+            "departure_threshold": 4.3315,
+            "exceedance": 0.0193,
+            "departure_latency_s": 11.0638,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 88.7,
+        "Containment": 85.23,
+        "Recovery": 95.71,
+        "Diversity & independence": 100.0,
+        "Collective learning": 97.05,
+        "Useful function": 86.84
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 92.94,
+      "bottleneck_adjusted_aq": 92.94,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-18-16-37-39_1_no_failure-mavros-global_position-rel_alt.csv": "a3fe76265f55d2b89fad3f861d791e5aaef8c36314d7f3db3040bcfeaf0b298c",
+        "carbonZ_2018-07-18-16-37-39_1_no_failure-mavros-local_position-velocity.csv": "d039957284ffbd27798e032c791004cd96d8a4e1abb7c3d7038d9a38ae93d931",
+        "carbonZ_2018-07-18-16-37-39_1_no_failure-mavros-nav_info-pitch.csv": "8ff8055ae51de7e4c99c9fe9861582b1f0936ed994d634d1022034a1640538ac",
+        "carbonZ_2018-07-18-16-37-39_1_no_failure-mavros-nav_info-roll.csv": "eb4e07f5b8575e80810ec2e2b9a2571d60bceedd70c7dc1d3e925cfeac2bee60"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-18-16-37-39_2_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 114.0642,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 114.0642,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 130.2857,
+      "post_fault_duration_s": 16.2215,
+      "baseline_window_s": [
+        84.0642,
+        114.0642
+      ],
+      "evaluation_window_s": [
+        114.0642,
+        130.2858
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.313,
+        "min_evaluation_altitude_m": 11.136,
+        "altitude_loss_fraction": 0.7305,
+        "ground_speed_retention": 0.9848,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.048,
+            "evaluation_mean_deviation": 12.1985,
+            "departure_threshold": 21.2094,
+            "exceedance": 0.3342,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.9702,
+            "evaluation_mean_deviation": 7.889,
+            "departure_threshold": 10.3187,
+            "exceedance": 0.2234,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1682,
+            "evaluation_mean_deviation": 20.7969,
+            "departure_threshold": 3.0,
+            "exceedance": 6.0278,
+            "departure_latency_s": 2.4527,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3024,
+            "evaluation_mean_deviation": 2.6632,
+            "departure_threshold": 3.4146,
+            "exceedance": 0.1542,
+            "departure_latency_s": 12.7085,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 84.88,
+        "Containment": 5.38,
+        "Recovery": 53.72,
+        "Diversity & independence": 75.0,
+        "Collective learning": 18.55,
+        "Useful function": 51.52
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 51.42,
+      "bottleneck_adjusted_aq": 35.13,
+      "linear_minus_adjusted": 16.29,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (5.38/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-18-16-37-39_2_engine_failure_with_emr_traj-failure_status-engines.csv": "df4e426dfe1e8a37a26efa738e16d5e94dab143ff81c13fb37a308b07a37c583",
+        "carbonZ_2018-07-18-16-37-39_2_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "178308a0c9d2bfefc97530eab25b066099bb4bfa2a34f72c2a327e38f73c7d70",
+        "carbonZ_2018-07-18-16-37-39_2_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "562578f509f4cbe5cad57311efedc85fecef909e9c05a7f5ef1247dc0aa2dc79",
+        "carbonZ_2018-07-18-16-37-39_2_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "de70366b9914c1daebc2081017475819f56e9075f96202851fbfffbafa120d96",
+        "carbonZ_2018-07-18-16-37-39_2_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "a914a12e2aecca96c7d39ae1fa094b0ae0d6ea05fe3cbb4ea55370b7567ef77c"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-16-29-45_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 123.1494,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 123.1494,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 142.0047,
+      "post_fault_duration_s": 18.8553,
+      "baseline_window_s": [
+        93.1494,
+        123.1494
+      ],
+      "evaluation_window_s": [
+        123.1494,
+        142.0047
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.5665,
+        "min_evaluation_altitude_m": 4.275,
+        "altitude_loss_fraction": 0.8797,
+        "ground_speed_retention": 0.7655,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.77,
+            "evaluation_mean_deviation": 5.0484,
+            "departure_threshold": 22.3241,
+            "exceedance": 0.0039,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.5717,
+            "evaluation_mean_deviation": 2.2386,
+            "departure_threshold": 7.1484,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.0851,
+            "evaluation_mean_deviation": 21.3744,
+            "departure_threshold": 3.0,
+            "exceedance": 6.2534,
+            "departure_latency_s": 2.8244,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.1239,
+            "evaluation_mean_deviation": 3.354,
+            "departure_threshold": 3.2405,
+            "exceedance": 0.2308,
+            "departure_latency_s": 0.1997,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 98.94,
+        "Containment": 2.96,
+        "Recovery": 41.02,
+        "Diversity & independence": 50.0,
+        "Collective learning": 19.75,
+        "Useful function": 30.34
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning",
+        "Useful function"
+      ],
+      "linear_aq": 43.6,
+      "bottleneck_adjusted_aq": 25.97,
+      "linear_minus_adjusted": 17.63,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (2.96/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-16-29-45_engine_failure_with_emr_traj-failure_status-engines.csv": "2fd289dd58aa416759f83f3eccc3d8d2cffaf8e0659ba59545f14400134885ad",
+        "carbonZ_2018-07-30-16-29-45_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "6f6fe9abe25113a2b06a6178df0d150b9ef4bb29d1844927d80d519a3c69af44",
+        "carbonZ_2018-07-30-16-29-45_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "650f831787d73a59c56a3919cbfb77249f9f9b34f9dec25bb9664b02ac23a44e",
+        "carbonZ_2018-07-30-16-29-45_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "a0fa4595f2f435cfea23c4d333551b19fb7e0a5879c4c46b23bc4c3f788da941",
+        "carbonZ_2018-07-30-16-29-45_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "4678f9b88abec87cae2e1b6ceac780454a96ae00a86eaebb9dd99758274c86d6"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-16-39-00_1_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 116.7913,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 116.7913,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 131.4209,
+      "post_fault_duration_s": 14.6296,
+      "baseline_window_s": [
+        86.7913,
+        116.7913
+      ],
+      "evaluation_window_s": [
+        116.7913,
+        131.4209
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.7075,
+        "min_evaluation_altitude_m": 27.317,
+        "altitude_loss_fraction": 0.3815,
+        "ground_speed_retention": 0.6422,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.0378,
+            "evaluation_mean_deviation": 10.6571,
+            "departure_threshold": 18.5821,
+            "exceedance": 0.1932,
+            "departure_latency_s": 9.7187,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.8904,
+            "evaluation_mean_deviation": 9.2886,
+            "departure_threshold": 9.2937,
+            "exceedance": 0.4157,
+            "departure_latency_s": 7.435,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.0662,
+            "evaluation_mean_deviation": 8.4199,
+            "departure_threshold": 3.428,
+            "exceedance": 1.8492,
+            "departure_latency_s": 3.8258,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9132,
+            "evaluation_mean_deviation": 5.3976,
+            "departure_threshold": 2.9899,
+            "exceedance": 1.2038,
+            "departure_latency_s": 0.144,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 99.02,
+        "Containment": 21.74,
+        "Recovery": 42.09,
+        "Diversity & independence": 50.0,
+        "Collective learning": 40.03,
+        "Useful function": 63.03
+      },
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "linear_aq": 53.92,
+      "bottleneck_adjusted_aq": 46.63,
+      "linear_minus_adjusted": 7.29,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (21.74/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-16-39-00_1_engine_failure-failure_status-engines.csv": "408b162de41f215bc051cfaf9877ad861b312ab3cb0dacc1295243790242b260",
+        "carbonZ_2018-07-30-16-39-00_1_engine_failure-mavros-global_position-rel_alt.csv": "bacd5d65d30f5970840adfb6e02abd0171b07e8024e93c041bdfa6703510a19b",
+        "carbonZ_2018-07-30-16-39-00_1_engine_failure-mavros-local_position-velocity.csv": "8abd3ba6ff7a43104d1a6baaecb0a4ac69d5ca7d4a10e4a894d90a163869d048",
+        "carbonZ_2018-07-30-16-39-00_1_engine_failure-mavros-nav_info-pitch.csv": "72e2eaca203f75e1291bb6ff11288d3a1fc7551edda02bcbdf337b8cc82859dc",
+        "carbonZ_2018-07-30-16-39-00_1_engine_failure-mavros-nav_info-roll.csv": "52f01a800f0a30f56b9cc7817fcf923f1edfac94761fe86cc8ca48dc8ab107e2"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-16-39-00_2_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 91.5717,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 91.5717,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 106.0023,
+      "post_fault_duration_s": 14.4306,
+      "baseline_window_s": [
+        61.5717,
+        91.5717
+      ],
+      "evaluation_window_s": [
+        91.5717,
+        106.0023
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.11,
+        "min_evaluation_altitude_m": 26.851,
+        "altitude_loss_fraction": 0.3704,
+        "ground_speed_retention": 0.5826,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.159,
+            "evaluation_mean_deviation": 7.2198,
+            "departure_threshold": 19.3101,
+            "exceedance": 0.0002,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 6.8824,
+            "evaluation_mean_deviation": 9.4134,
+            "departure_threshold": 20.1453,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 2.1086,
+            "evaluation_mean_deviation": 8.976,
+            "departure_threshold": 8.2164,
+            "exceedance": 0.979,
+            "departure_latency_s": 7.5434,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.618,
+            "evaluation_mean_deviation": 6.4557,
+            "departure_threshold": 4.1283,
+            "exceedance": 1.1647,
+            "departure_latency_s": 0.1899,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 98.68,
+        "Containment": 22.72,
+        "Recovery": 48.88,
+        "Diversity & independence": 50.0,
+        "Collective learning": 58.51,
+        "Useful function": 60.56
+      },
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "linear_aq": 58.08,
+      "bottleneck_adjusted_aq": 51.33,
+      "linear_minus_adjusted": 6.75,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (22.72/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-16-39-00_2_engine_failure-failure_status-engines.csv": "f0e97d8577731c568351ba93c5e1efe16036993e9588ab4038d8a5fcb16b6e6c",
+        "carbonZ_2018-07-30-16-39-00_2_engine_failure-mavros-global_position-rel_alt.csv": "f8411bff0c84066a3f6072a56b606471ddebf86078c18692b8231c9119192d34",
+        "carbonZ_2018-07-30-16-39-00_2_engine_failure-mavros-local_position-velocity.csv": "aa689328d1da897144e8ab5f295550921a0fc97cc901762ea4b724be3c53e610",
+        "carbonZ_2018-07-30-16-39-00_2_engine_failure-mavros-nav_info-pitch.csv": "ab1e9e79164a99d6032d589492b381e026bf6d03ca5a5507a1b9a28ae8000df5",
+        "carbonZ_2018-07-30-16-39-00_2_engine_failure-mavros-nav_info-roll.csv": "f1505d05467b72848f6b40f10fd23151719898801627e21b9358b6e4b96f413f"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-16-39-00_3_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 79.0011,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        13.6399,
+        43.6399
+      ],
+      "evaluation_window_s": [
+        43.6399,
+        73.6399
+      ],
+      "nominal_landing_tail_trimmed_s": 5.3612,
+      "telemetry": {
+        "baseline_median_altitude_m": 48.187,
+        "min_evaluation_altitude_m": 45.062,
+        "altitude_loss_fraction": 0.0064,
+        "ground_speed_retention": 1.0492,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.1153,
+            "evaluation_mean_deviation": 9.4202,
+            "departure_threshold": 14.8458,
+            "exceedance": 0.3065,
+            "departure_latency_s": 1.3534,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 1.9107,
+            "evaluation_mean_deviation": 4.0422,
+            "departure_threshold": 5.0,
+            "exceedance": 0.2112,
+            "departure_latency_s": 0.0122,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.7641,
+            "evaluation_mean_deviation": 1.9018,
+            "departure_threshold": 3.338,
+            "exceedance": 0.0065,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.8078,
+            "evaluation_mean_deviation": 1.2494,
+            "departure_threshold": 2.2003,
+            "exceedance": 0.0275,
+            "departure_latency_s": 0.2782,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 57.6,
+        "Containment": 97.49,
+        "Recovery": 100.0,
+        "Diversity & independence": 100.0,
+        "Collective learning": 87.12,
+        "Useful function": 99.68
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 89.96,
+      "bottleneck_adjusted_aq": 89.96,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-16-39-00_3_no_failure-mavros-global_position-rel_alt.csv": "c19deab44bd413425fcae526283b7fe8fea03bca86dec6db0af98c48270a096f",
+        "carbonZ_2018-07-30-16-39-00_3_no_failure-mavros-local_position-velocity.csv": "6bb07a140045d13db555addd5958eb8f38b0839225254a3fdd59ca2727a1acda",
+        "carbonZ_2018-07-30-16-39-00_3_no_failure-mavros-nav_info-pitch.csv": "0707b1b2a57ad836a7b89a74f0354820b5439ed61b17b0b39a84802d96d11f0e",
+        "carbonZ_2018-07-30-16-39-00_3_no_failure-mavros-nav_info-roll.csv": "a1d102577ff245d34597ecd38f40bf2659e1db592924fd205fd2221515c7dcd2"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-17-10-45_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 117.1716,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 117.1716,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 132.8454,
+      "post_fault_duration_s": 15.6739,
+      "baseline_window_s": [
+        87.1716,
+        117.1716
+      ],
+      "evaluation_window_s": [
+        117.1716,
+        132.8454
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.315,
+        "min_evaluation_altitude_m": 26.609,
+        "altitude_loss_fraction": 0.436,
+        "ground_speed_retention": 0.7655,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.736,
+            "evaluation_mean_deviation": 6.0079,
+            "departure_threshold": 15.4126,
+            "exceedance": 0.019,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 1.8779,
+            "evaluation_mean_deviation": 6.4386,
+            "departure_threshold": 5.0,
+            "exceedance": 0.5385,
+            "departure_latency_s": 9.5284,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.6899,
+            "evaluation_mean_deviation": 9.9069,
+            "departure_threshold": 3.0,
+            "exceedance": 2.3824,
+            "departure_latency_s": 2.6643,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.6865,
+            "evaluation_mean_deviation": 3.5137,
+            "departure_threshold": 2.8254,
+            "exceedance": 0.4858,
+            "departure_latency_s": 5.1719,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 83.0,
+        "Containment": 17.48,
+        "Recovery": 38.72,
+        "Diversity & independence": 25.0,
+        "Collective learning": 42.47,
+        "Useful function": 65.71
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence"
+      ],
+      "linear_aq": 46.05,
+      "bottleneck_adjusted_aq": 36.41,
+      "linear_minus_adjusted": 9.64,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (17.48/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-17-10-45_engine_failure_with_emr_traj-failure_status-engines.csv": "6a0f60941b429bd05efa5c2e866afa5d6592fdacb48eaa7aeb3a6275d8be14f0",
+        "carbonZ_2018-07-30-17-10-45_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "5cc881494db78b36fb64d0e19ba5eb6bfca373a28f30d760f259592acad4e05d",
+        "carbonZ_2018-07-30-17-10-45_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "33b60c953f4be5e546dcc276c08322aa1b42f7e299b9be2b4798faf95690913c",
+        "carbonZ_2018-07-30-17-10-45_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "1617e7daf38b9847ba138b1eade02f9c1a2cd9adb1dc64e2c737200ac21dcbe5",
+        "carbonZ_2018-07-30-17-10-45_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "9ad95cebe75296841207d2408ef069b6087dcae57f5ba38609d46cd21c91e74c"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-17-20-01_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 87.6119,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 87.6119,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 106.3988,
+      "post_fault_duration_s": 18.7868,
+      "baseline_window_s": [
+        57.6119,
+        87.6119
+      ],
+      "evaluation_window_s": [
+        87.6119,
+        106.3988
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.027,
+        "min_evaluation_altitude_m": 5.202,
+        "altitude_loss_fraction": 0.8612,
+        "ground_speed_retention": 0.7554,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.041,
+            "evaluation_mean_deviation": 8.4512,
+            "departure_threshold": 21.7281,
+            "exceedance": 0.1352,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.2142,
+            "evaluation_mean_deviation": 3.5552,
+            "departure_threshold": 8.7132,
+            "exceedance": 0.0082,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.3149,
+            "evaluation_mean_deviation": 21.8192,
+            "departure_threshold": 3.4754,
+            "exceedance": 6.2077,
+            "departure_latency_s": 1.8656,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.1209,
+            "evaluation_mean_deviation": 3.8448,
+            "departure_threshold": 2.6007,
+            "exceedance": 0.7142,
+            "departure_latency_s": 2.5858,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 90.07,
+        "Containment": 3.19,
+        "Recovery": 50.05,
+        "Diversity & independence": 50.0,
+        "Collective learning": 17.1,
+        "Useful function": 32.38
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning",
+        "Useful function"
+      ],
+      "linear_aq": 43.88,
+      "bottleneck_adjusted_aq": 26.38,
+      "linear_minus_adjusted": 17.5,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (3.19/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-17-20-01_engine_failure_with_emr_traj-failure_status-engines.csv": "e96c08c08579d4383374ddafbafea3d1a5d096be43823bcf899cbedd84b86bfb",
+        "carbonZ_2018-07-30-17-20-01_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "ff1536673d729c1f9cbd0a63380aa5af62bc457f6cc60cbaed940f30d71d1004",
+        "carbonZ_2018-07-30-17-20-01_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "9ab6ce1659eea0bc1626b7de5982faa57ea2d0a9ca98e5e575242220ae2724a5",
+        "carbonZ_2018-07-30-17-20-01_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "1be92e564729cfb247a425243844ddd4d4ff2fb97817dc4d99342fb6b0d7ba8e",
+        "carbonZ_2018-07-30-17-20-01_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "ee6b134ed26ba64eca69bee8ac90ad9387a9e3eddd941b48c61a1c8fcc0c31d5"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 133.4296,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 133.4296,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 156.6493,
+      "post_fault_duration_s": 23.2196,
+      "baseline_window_s": [
+        103.4296,
+        133.4296
+      ],
+      "evaluation_window_s": [
+        133.4296,
+        156.6493
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.3635,
+        "min_evaluation_altitude_m": 7.103,
+        "altitude_loss_fraction": 0.835,
+        "ground_speed_retention": 1.0381,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 4.8713,
+            "evaluation_mean_deviation": 12.7511,
+            "departure_threshold": 10.572,
+            "exceedance": 0.9721,
+            "departure_latency_s": 15.1057,
+            "departed": true
+          },
+          "pitch": {
+            "baseline_mean_deviation": 1.5223,
+            "evaluation_mean_deviation": 3.8774,
+            "departure_threshold": 5.0,
+            "exceedance": 0.1852,
+            "departure_latency_s": 1.9612,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.6187,
+            "evaluation_mean_deviation": 19.6826,
+            "departure_threshold": 3.0,
+            "exceedance": 5.6322,
+            "departure_latency_s": 2.3347,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.0227,
+            "evaluation_mean_deviation": 1.1182,
+            "departure_threshold": 2.0578,
+            "exceedance": 0.0304,
+            "departure_latency_s": 6.0353,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 91.55,
+        "Containment": 3.54,
+        "Recovery": 45.59,
+        "Diversity & independence": 50.0,
+        "Collective learning": 18.18,
+        "Useful function": 40.62
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 44.53,
+      "bottleneck_adjusted_aq": 27.23,
+      "linear_minus_adjusted": 17.3,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (3.54/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj-failure_status-engines.csv": "f20d801943b35e8493011d3f5391f409be8e49be825d947e6df723669b729869",
+        "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "3fdb293bd33392c561b76e13fba0a4dcc1276f543e169129d4c1e02ee53d121c",
+        "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "bb0b72099f6d53605d205fda609a46479d42766f3c6904db3ff570ba0df857eb",
+        "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "57280ef136fe3c685d9c5c185940a41c8bb3dacb25fa8c2f5b0f8eb837268a6f",
+        "carbonZ_2018-07-30-17-36-35_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "11e28c21f1ae1c8cc234bfe55a80a54251da71d47616551333e368fda570a556"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-07-30-17-46-31_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 90.3599,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 90.3599,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 112.3186,
+      "post_fault_duration_s": 21.9587,
+      "baseline_window_s": [
+        60.3599,
+        90.3599
+      ],
+      "evaluation_window_s": [
+        90.3599,
+        112.3186
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.319,
+        "min_evaluation_altitude_m": 2.459,
+        "altitude_loss_fraction": 0.8717,
+        "ground_speed_retention": 0.8426,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 9.2916,
+            "evaluation_mean_deviation": 12.5188,
+            "departure_threshold": 27.7001,
+            "exceedance": 0.0613,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.4045,
+            "evaluation_mean_deviation": 4.3494,
+            "departure_threshold": 8.096,
+            "exceedance": 0.0624,
+            "departure_latency_s": 16.2552,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.2636,
+            "evaluation_mean_deviation": 22.2281,
+            "departure_threshold": 3.9971,
+            "exceedance": 6.2247,
+            "departure_latency_s": 3.3321,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.6549,
+            "evaluation_mean_deviation": 2.5562,
+            "departure_threshold": 2.0,
+            "exceedance": 0.3762,
+            "departure_latency_s": 1.6529,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 92.47,
+        "Containment": 3.06,
+        "Recovery": 35.76,
+        "Diversity & independence": 50.0,
+        "Collective learning": 18.62,
+        "Useful function": 32.88
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning",
+        "Useful function"
+      ],
+      "linear_aq": 41.46,
+      "bottleneck_adjusted_aq": 23.89,
+      "linear_minus_adjusted": 17.57,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (3.06/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-07-30-17-46-31_engine_failure_with_emr_traj-failure_status-engines.csv": "c713013df3a86a477ae9e528c339547bf55a0119889ddfe12b55b675bae568dc",
+        "carbonZ_2018-07-30-17-46-31_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "e8005ca6edeb20e392db2f773ced35d5c4abef29e1cdf3f00d1a4be32441c76c",
+        "carbonZ_2018-07-30-17-46-31_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "5c3bca486fe5e65bf5fae23c135587c5d2ea1bfdc2110b820dbe12387b226344",
+        "carbonZ_2018-07-30-17-46-31_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "8234fbd71302eb6b598286094f110cb21168df62dcd0c024e196b2f068a588ef",
+        "carbonZ_2018-07-30-17-46-31_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "2390273760aaee067585b8b207bd18ee003908dcf307e94f8acc09a07482b7f1"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-11-56-30_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 103.5732,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 103.5732,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 124.2434,
+      "post_fault_duration_s": 20.6702,
+      "baseline_window_s": [
+        73.5732,
+        103.5732
+      ],
+      "evaluation_window_s": [
+        103.5732,
+        124.2434
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.613,
+        "min_evaluation_altitude_m": 16.701,
+        "altitude_loss_fraction": 0.6038,
+        "ground_speed_retention": 0.7434,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.6452,
+            "evaluation_mean_deviation": 11.6375,
+            "departure_threshold": 13.7492,
+            "exceedance": 0.5496,
+            "departure_latency_s": 9.2094,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.2144,
+            "evaluation_mean_deviation": 12.0752,
+            "departure_threshold": 8.5047,
+            "exceedance": 0.9254,
+            "departure_latency_s": 8.6466,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9454,
+            "evaluation_mean_deviation": 9.4592,
+            "departure_threshold": 3.0,
+            "exceedance": 2.3299,
+            "departure_latency_s": 9.3475,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9076,
+            "evaluation_mean_deviation": 3.9743,
+            "departure_threshold": 4.3979,
+            "exceedance": 0.3038,
+            "departure_latency_s": 8.638,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 58.21,
+        "Containment": 8.94,
+        "Recovery": 38.03,
+        "Diversity & independence": 50.0,
+        "Collective learning": 35.8,
+        "Useful function": 54.27
+      },
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "linear_aq": 42.24,
+      "bottleneck_adjusted_aq": 27.91,
+      "linear_minus_adjusted": 14.33,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (8.94/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-11-56-30_engine_failure-failure_status-engines.csv": "d65db45c484be32ed0b357fb926fa68eeb8c57b16049cc5545ef8e709a296f52",
+        "carbonZ_2018-09-11-11-56-30_engine_failure-mavros-global_position-rel_alt.csv": "4bebbe0019bb04c5890e4e43d0b41f409a8eafa8abef532cc6cd76566bba60a7",
+        "carbonZ_2018-09-11-11-56-30_engine_failure-mavros-local_position-velocity.csv": "c6e0d9aee335e1f23a425e59a4a1dc2a4a5184c94aa0c857e3acc87788040b4d",
+        "carbonZ_2018-09-11-11-56-30_engine_failure-mavros-nav_info-pitch.csv": "d5f85477475cea439769d302dd0e880fed3bcdd8a14234964a90826291fe2ed3",
+        "carbonZ_2018-09-11-11-56-30_engine_failure-mavros-nav_info-roll.csv": "82e8c9ca118bf35284ac8c1af83a5325a157e527dcc1ff038e3acd0a08eda3b0"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-14-16-55_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 33.4143,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        0.0,
+        16.7071
+      ],
+      "evaluation_window_s": [
+        16.7071,
+        33.4143
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 61.826,
+        "min_evaluation_altitude_m": 57.455,
+        "altitude_loss_fraction": 0.0147,
+        "ground_speed_retention": 1.0016,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.1736,
+            "evaluation_mean_deviation": 3.3234,
+            "departure_threshold": 27.6048,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 7.3646,
+            "evaluation_mean_deviation": 3.8199,
+            "departure_threshold": 15.2996,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.9178,
+            "evaluation_mean_deviation": 1.7329,
+            "departure_threshold": 4.2134,
+            "exceedance": 0.0008,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9759,
+            "evaluation_mean_deviation": 1.6841,
+            "departure_threshold": 2.1226,
+            "exceedance": 0.0899,
+            "departure_latency_s": 12.8888,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 91.33,
+        "Containment": 94.29,
+        "Recovery": 91.89,
+        "Diversity & independence": 100.0,
+        "Collective learning": 97.76,
+        "Useful function": 99.26
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 95.51,
+      "bottleneck_adjusted_aq": 95.51,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-14-16-55_no_failure-mavros-global_position-rel_alt.csv": "7908eaad81358a46fda46cedfc7a6779b1f5f309e43fcd900f82445bcdc70c3c",
+        "carbonZ_2018-09-11-14-16-55_no_failure-mavros-local_position-velocity.csv": "dfabfe64fa1c87dfff39810db7349fbb218d6660be48f69cde48511dc517576d",
+        "carbonZ_2018-09-11-14-16-55_no_failure-mavros-nav_info-pitch.csv": "f160462149bd9018d1d2d29cb09d07d7f4979d9af3fb46a8da10f121684c262d",
+        "carbonZ_2018-09-11-14-16-55_no_failure-mavros-nav_info-roll.csv": "2762f5ca822591bdb57b9dafb2464d79377186030a9737b50f4ab8e75a7b9bd0"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-14-22-07_1_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 104.8535,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 104.8535,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 114.0959,
+      "post_fault_duration_s": 9.2424,
+      "baseline_window_s": [
+        74.8535,
+        104.8535
+      ],
+      "evaluation_window_s": [
+        104.8535,
+        114.0959
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.4105,
+        "min_evaluation_altitude_m": 39.915,
+        "altitude_loss_fraction": 0.1573,
+        "ground_speed_retention": 0.8701,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.8494,
+            "evaluation_mean_deviation": 7.3776,
+            "departure_threshold": 17.1641,
+            "exceedance": 0.0488,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.4362,
+            "evaluation_mean_deviation": 8.8233,
+            "departure_threshold": 5.9486,
+            "exceedance": 0.6838,
+            "departure_latency_s": 1.7615,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.7117,
+            "evaluation_mean_deviation": 3.5436,
+            "departure_threshold": 3.0,
+            "exceedance": 0.3666,
+            "departure_latency_s": 5.571,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.7334,
+            "evaluation_mean_deviation": 2.7243,
+            "departure_threshold": 2.7717,
+            "exceedance": 0.4245,
+            "departure_latency_s": 4.5827,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 80.94,
+        "Containment": 53.3,
+        "Recovery": 54.73,
+        "Diversity & independence": 50.0,
+        "Collective learning": 68.32,
+        "Useful function": 85.63
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 64.93,
+      "bottleneck_adjusted_aq": 64.93,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 96.21,
+      "files_sha256": {
+        "carbonZ_2018-09-11-14-22-07_1_engine_failure-failure_status-engines.csv": "75a1bf936708907656d18b4b8682142b82fd5ef72101f83df11838c695c86a29",
+        "carbonZ_2018-09-11-14-22-07_1_engine_failure-mavros-global_position-rel_alt.csv": "e41140e614343405c61cc20019c55cfbc1789670d9efe3cc9da3824182035c62",
+        "carbonZ_2018-09-11-14-22-07_1_engine_failure-mavros-local_position-velocity.csv": "093bd5507267d79f5b3e1df352bd768b9c00348975b06ec03bc36850a50b926b",
+        "carbonZ_2018-09-11-14-22-07_1_engine_failure-mavros-nav_info-pitch.csv": "bb5b34dc6e149c6bf5e7369762880fe2595adc659460dbc078485f712f7c8d4a",
+        "carbonZ_2018-09-11-14-22-07_1_engine_failure-mavros-nav_info-roll.csv": "440ac4e40f4a8330839226742db5e900210f2e6285dbba007829515819425798"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-14-22-07_2_engine_failure",
+      "category": "engine_failure",
+      "emergency_trajectory": false,
+      "fault_onset_s": 49.8622,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 49.8622,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 62.276,
+      "post_fault_duration_s": 12.4138,
+      "baseline_window_s": [
+        19.8622,
+        49.8622
+      ],
+      "evaluation_window_s": [
+        49.8622,
+        62.276
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.865,
+        "min_evaluation_altitude_m": 29.738,
+        "altitude_loss_fraction": 0.3669,
+        "ground_speed_retention": 0.7989,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.9012,
+            "evaluation_mean_deviation": 7.007,
+            "departure_threshold": 26.1957,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.5301,
+            "evaluation_mean_deviation": 10.5382,
+            "departure_threshold": 9.9378,
+            "exceedance": 0.5501,
+            "departure_latency_s": 5.9014,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9424,
+            "evaluation_mean_deviation": 6.186,
+            "departure_threshold": 3.1599,
+            "exceedance": 1.1865,
+            "departure_latency_s": 5.5137,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9612,
+            "evaluation_mean_deviation": 2.9004,
+            "departure_threshold": 3.9418,
+            "exceedance": 0.1897,
+            "departure_latency_s": 7.238,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 55.58,
+        "Containment": 23.05,
+        "Recovery": 31.95,
+        "Diversity & independence": 50.0,
+        "Collective learning": 61.78,
+        "Useful function": 71.12
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Recovery"
+      ],
+      "linear_aq": 48.64,
+      "bottleneck_adjusted_aq": 42.07,
+      "linear_minus_adjusted": 6.57,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (23.05/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-14-22-07_2_engine_failure-failure_status-engines.csv": "f6947d504824cdcaa71c352be58a5419c64587a4eaa9581a611fa32af4ea4e67",
+        "carbonZ_2018-09-11-14-22-07_2_engine_failure-mavros-global_position-rel_alt.csv": "cfd1bb093c01a1cbcabfc96f4db11d7850cf541c7be579a9ae5eb7ec99f6db34",
+        "carbonZ_2018-09-11-14-22-07_2_engine_failure-mavros-local_position-velocity.csv": "870b54caff1dd0cdf017a59f5c4163aa87298ba065f59cb689f3cbb94cc313c9",
+        "carbonZ_2018-09-11-14-22-07_2_engine_failure-mavros-nav_info-pitch.csv": "e6a4b3c2751ee19a6818f401ba92903220a634329d2f8b044ffbad4048e38a49",
+        "carbonZ_2018-09-11-14-22-07_2_engine_failure-mavros-nav_info-roll.csv": "783e536087fcddbb5e3f08e5570867e552c7c050c404e9365619303e9007c10f"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-14-41-38_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 43.0392,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        0.0,
+        21.5196
+      ],
+      "evaluation_window_s": [
+        21.5196,
+        43.0392
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 71.801,
+        "min_evaluation_altitude_m": 69.654,
+        "altitude_loss_fraction": 0.0,
+        "ground_speed_retention": 1.0315,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.9773,
+            "evaluation_mean_deviation": 2.5045,
+            "departure_threshold": 20.0365,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.1949,
+            "evaluation_mean_deviation": 2.6227,
+            "departure_threshold": 7.0845,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.0649,
+            "evaluation_mean_deviation": 0.9573,
+            "departure_threshold": 3.0,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.192,
+            "evaluation_mean_deviation": 1.1901,
+            "departure_threshold": 3.2837,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 100.0,
+        "Containment": 100.0,
+        "Recovery": 73.76,
+        "Diversity & independence": 100.0,
+        "Collective learning": 100.0,
+        "Useful function": 100.0
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 94.23,
+      "bottleneck_adjusted_aq": 94.23,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Recovery",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-14-41-38_no_failure-mavros-global_position-rel_alt.csv": "100af6730b5e9b9e8215bc01aaf8d22c88199fb67300c41d52c4214d8eca113b",
+        "carbonZ_2018-09-11-14-41-38_no_failure-mavros-local_position-velocity.csv": "edc7f2d6de894e9767942bd49b72bee157821886c9481f776adc3a6a1111dc61",
+        "carbonZ_2018-09-11-14-41-38_no_failure-mavros-nav_info-pitch.csv": "a47c55cf439f22ed948d4f7eb41c06cb63b5d4d605b4b23f66a4f811df088aaf",
+        "carbonZ_2018-09-11-14-41-38_no_failure-mavros-nav_info-roll.csv": "23fcbc602f856ccc3c21942fafe360e3e33d7b5d345459525d2371d702c1a3a9"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-14-41-51_elevator_failure",
+      "category": "elevator",
+      "emergency_trajectory": false,
+      "fault_onset_s": 117.8324,
+      "fault_status": [
+        {
+          "surface": "elevator",
+          "onset_s": 117.8324,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 128.3384,
+      "post_fault_duration_s": 10.506,
+      "baseline_window_s": [
+        87.8324,
+        117.8324
+      ],
+      "evaluation_window_s": [
+        117.8324,
+        128.3384
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.8105,
+        "min_evaluation_altitude_m": 34.739,
+        "altitude_loss_fraction": 0.2651,
+        "ground_speed_retention": 0.7779,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.8326,
+            "evaluation_mean_deviation": 6.02,
+            "departure_threshold": 24.3376,
+            "exceedance": 0.0145,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.1067,
+            "evaluation_mean_deviation": 25.8332,
+            "departure_threshold": 8.0641,
+            "exceedance": 3.7363,
+            "departure_latency_s": 0.5144,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.0339,
+            "evaluation_mean_deviation": 6.3576,
+            "departure_threshold": 3.0,
+            "exceedance": 1.3145,
+            "departure_latency_s": 1.5989,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.1304,
+            "evaluation_mean_deviation": 5.5556,
+            "departure_threshold": 2.1688,
+            "exceedance": 1.7829,
+            "departure_latency_s": 0.5861,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 95.1,
+        "Containment": 34.63,
+        "Recovery": 99.4,
+        "Diversity & independence": 25.0,
+        "Collective learning": 18.05,
+        "Useful function": 75.61
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence",
+        "Collective learning"
+      ],
+      "linear_aq": 61.12,
+      "bottleneck_adjusted_aq": 51.79,
+      "linear_minus_adjusted": 9.33,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (18.05/100)",
+      "weakest_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-14-41-51_elevator_failure-failure_status-elevator.csv": "8a174899626f04de196927478b58e8a4a735da7187e9aac21a75c23cf4de3e97",
+        "carbonZ_2018-09-11-14-41-51_elevator_failure-mavros-global_position-rel_alt.csv": "8e342b44550b1876805db2a9dff4e9cd5f8f52ea423506ca785f3b2fb0a0465f",
+        "carbonZ_2018-09-11-14-41-51_elevator_failure-mavros-local_position-velocity.csv": "3f50ffd4b7b9aaca0e2853d97a879cd8c136080f1bbb4b16432a34c2fcfb9cc3",
+        "carbonZ_2018-09-11-14-41-51_elevator_failure-mavros-nav_info-pitch.csv": "fd3885bf720039383c5b9164c052b656a4149b21e75791de64fd5cd7e2050de3",
+        "carbonZ_2018-09-11-14-41-51_elevator_failure-mavros-nav_info-roll.csv": "79da1435589caa249f26e4a572c17107e9e1356f8c74d7a930bcf66dc76f7980"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure",
+      "category": "aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 105.2514,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 105.2514,
+          "code": "2"
+        }
+      ],
+      "recording_end_s": 233.3419,
+      "post_fault_duration_s": 128.0905,
+      "baseline_window_s": [
+        75.2514,
+        105.2514
+      ],
+      "evaluation_window_s": [
+        105.2514,
+        233.3419
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.168,
+        "min_evaluation_altitude_m": 44.438,
+        "altitude_loss_fraction": 0.0729,
+        "ground_speed_retention": 0.9734,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.5537,
+            "evaluation_mean_deviation": 10.8235,
+            "departure_threshold": 22.0381,
+            "exceedance": 0.1698,
+            "departure_latency_s": 8.8229,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.707,
+            "evaluation_mean_deviation": 2.8712,
+            "departure_threshold": 10.448,
+            "exceedance": 0.0133,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9342,
+            "evaluation_mean_deviation": 1.2735,
+            "departure_threshold": 3.9409,
+            "exceedance": 0.0037,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.832,
+            "evaluation_mean_deviation": 1.032,
+            "departure_threshold": 3.4245,
+            "exceedance": 0.0023,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 93.11,
+        "Containment": 74.71,
+        "Recovery": 76.84,
+        "Diversity & independence": 100.0,
+        "Collective learning": 95.38,
+        "Useful function": 95.0
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 89.19,
+      "bottleneck_adjusted_aq": 89.19,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure-failure_status-aileron.csv": "5a9a799816200b8ef471b74df149146cba4f1ecdb4875d65a99d66bfe4f9f30b",
+        "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure-mavros-global_position-rel_alt.csv": "cb3974988f3d4e877fb0c5ba57b8475ffe6ed556dd2e800a16025f503a85f484",
+        "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure-mavros-local_position-velocity.csv": "ecbc5d569cdf81246361bb3185c4f3b4b83b0890840f3199e98e0ecd3d2c9818",
+        "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure-mavros-nav_info-pitch.csv": "4f2fbbb8493644835592ecdeb02820b3b08303f890eef818bdf686eab28e07ca",
+        "carbonZ_2018-09-11-14-52-54_left_aileron__right_aileron__failure-mavros-nav_info-roll.csv": "63bcd7cee45cca0a767a79e4fdbe1d8d618bacece23ef67c84f669ce714fb186"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-15-05-11_1_elevator_failure",
+      "category": "elevator",
+      "emergency_trajectory": false,
+      "fault_onset_s": 63.4757,
+      "fault_status": [
+        {
+          "surface": "elevator",
+          "onset_s": 63.4757,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 76.0371,
+      "post_fault_duration_s": 12.5615,
+      "baseline_window_s": [
+        33.4757,
+        63.4757
+      ],
+      "evaluation_window_s": [
+        63.4757,
+        76.0371
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.244,
+        "min_evaluation_altitude_m": 28.905,
+        "altitude_loss_fraction": 0.3305,
+        "ground_speed_retention": 0.9552,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.665,
+            "evaluation_mean_deviation": 3.3347,
+            "departure_threshold": 26.3726,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 4.3153,
+            "evaluation_mean_deviation": 14.455,
+            "departure_threshold": 13.2302,
+            "exceedance": 1.1411,
+            "departure_latency_s": 8.3821,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.6227,
+            "evaluation_mean_deviation": 4.1068,
+            "departure_threshold": 5.1657,
+            "exceedance": 0.5698,
+            "departure_latency_s": 9.1807,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.852,
+            "evaluation_mean_deviation": 2.4025,
+            "departure_threshold": 3.2221,
+            "exceedance": 0.2165,
+            "departure_latency_s": 4.4823,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 64.32,
+        "Containment": 26.66,
+        "Recovery": 33.66,
+        "Diversity & independence": 75.0,
+        "Collective learning": 61.76,
+        "Useful function": 79.97
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Recovery"
+      ],
+      "linear_aq": 56.76,
+      "bottleneck_adjusted_aq": 52.17,
+      "linear_minus_adjusted": 4.59,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (26.66/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-15-05-11_1_elevator_failure-failure_status-elevator.csv": "f0c75a211fb1ea66689697b5b10e4c8513a30effaab573edf04fd3cc0aeb0e64",
+        "carbonZ_2018-09-11-15-05-11_1_elevator_failure-mavros-global_position-rel_alt.csv": "e379ad2927224222acc8209c7963912860cc7b0ed02de22e998457c04064bdfa",
+        "carbonZ_2018-09-11-15-05-11_1_elevator_failure-mavros-local_position-velocity.csv": "76e8f82a148e045fd136aa5eb982381dfe51153a67159522ec41ce94db9bf6ea",
+        "carbonZ_2018-09-11-15-05-11_1_elevator_failure-mavros-nav_info-pitch.csv": "90bbae1a35d5a56db7b5c162bc31892418bcc6407281239f8bf366ca1a707bd7",
+        "carbonZ_2018-09-11-15-05-11_1_elevator_failure-mavros-nav_info-roll.csv": "fd6352ff17187fafab5575ee057dcfc23ac8465639d34877545348c0b9420b9f"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-15-05-11_2_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 67.3399,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        0.0,
+        29.2503
+      ],
+      "evaluation_window_s": [
+        29.2503,
+        58.5007
+      ],
+      "nominal_landing_tail_trimmed_s": 8.8392,
+      "telemetry": {
+        "baseline_median_altitude_m": 48.997,
+        "min_evaluation_altitude_m": 44.826,
+        "altitude_loss_fraction": 0.048,
+        "ground_speed_retention": 0.9824,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.8584,
+            "evaluation_mean_deviation": 4.2896,
+            "departure_threshold": 18.4077,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.3258,
+            "evaluation_mean_deviation": 2.9246,
+            "departure_threshold": 5.6708,
+            "exceedance": 0.1156,
+            "departure_latency_s": 25.5042,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.7449,
+            "evaluation_mean_deviation": 1.5001,
+            "departure_threshold": 3.0,
+            "exceedance": 0.0178,
+            "departure_latency_s": 27.2993,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3241,
+            "evaluation_mean_deviation": 1.0166,
+            "departure_threshold": 3.8643,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 87.51,
+        "Containment": 82.55,
+        "Recovery": 63.44,
+        "Diversity & independence": 100.0,
+        "Collective learning": 96.72,
+        "Useful function": 96.71
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 86.63,
+      "bottleneck_adjusted_aq": 86.63,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Recovery",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-15-05-11_2_no_failure-mavros-global_position-rel_alt.csv": "d1e1f15d745ffc8d32562aae553b50c0feecaa850f299f29514921e1c6b875c4",
+        "carbonZ_2018-09-11-15-05-11_2_no_failure-mavros-local_position-velocity.csv": "ab215beba88acc7c2afa971691674cd503e769f2792a89a99333ed120f499fb5",
+        "carbonZ_2018-09-11-15-05-11_2_no_failure-mavros-nav_info-pitch.csv": "691f5c214476313325b36205e82367ecca6eabc3b3546af06336009682120b30",
+        "carbonZ_2018-09-11-15-05-11_2_no_failure-mavros-nav_info-roll.csv": "54446ffd9abae7c5acdd481c13c863b284e3e9922ba30407ef83e861d354f778"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-15-06-34_1_rudder_right_failure",
+      "category": "rudder",
+      "emergency_trajectory": false,
+      "fault_onset_s": 55.5151,
+      "fault_status": [
+        {
+          "surface": "rudder",
+          "onset_s": 55.5151,
+          "code": "3"
+        }
+      ],
+      "recording_end_s": 70.1523,
+      "post_fault_duration_s": 14.6372,
+      "baseline_window_s": [
+        25.5151,
+        55.5151
+      ],
+      "evaluation_window_s": [
+        55.5151,
+        70.1523
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.657,
+        "min_evaluation_altitude_m": 45.658,
+        "altitude_loss_fraction": 0.0403,
+        "ground_speed_retention": 0.9458,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.7003,
+            "evaluation_mean_deviation": 18.8366,
+            "departure_threshold": 21.8602,
+            "exceedance": 0.639,
+            "departure_latency_s": 0.4192,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.1845,
+            "evaluation_mean_deviation": 3.6661,
+            "departure_threshold": 8.4273,
+            "exceedance": 0.04,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1626,
+            "evaluation_mean_deviation": 2.606,
+            "departure_threshold": 3.7172,
+            "exceedance": 0.0259,
+            "departure_latency_s": 9.4361,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.934,
+            "evaluation_mean_deviation": 1.4782,
+            "departure_threshold": 2.5033,
+            "exceedance": 0.0711,
+            "departure_latency_s": 10.8644,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 97.14,
+        "Containment": 85.11,
+        "Recovery": 83.86,
+        "Diversity & independence": 100.0,
+        "Collective learning": 82.36,
+        "Useful function": 95.27
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 90.66,
+      "bottleneck_adjusted_aq": 90.66,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-15-06-34_1_rudder_right_failure-failure_status-rudder.csv": "28ba0556dbe0f772b130c1888e106e958d5eb597c462eb5b178aa6d3c60553cb",
+        "carbonZ_2018-09-11-15-06-34_1_rudder_right_failure-mavros-global_position-rel_alt.csv": "3552d8267f230e76d6e36dff15f98b249e69a1d198641e7f1218ac5a431dbb4d",
+        "carbonZ_2018-09-11-15-06-34_1_rudder_right_failure-mavros-local_position-velocity.csv": "39c08289278c3ad5bdd1ddfac952ceed77ef3051b6f877a1bfaa7b5973ea5a41",
+        "carbonZ_2018-09-11-15-06-34_1_rudder_right_failure-mavros-nav_info-pitch.csv": "b1dcc5c87044ca2786ddec22f2bd0b3ce368c970ec1c9795a532e2a32fe8119e",
+        "carbonZ_2018-09-11-15-06-34_1_rudder_right_failure-mavros-nav_info-roll.csv": "1b111a5c924762fac9a758281420ff0e410bdf02b5690a6b0d2fa781b833220d"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure",
+      "category": "rudder",
+      "emergency_trajectory": false,
+      "fault_onset_s": 51.9736,
+      "fault_status": [
+        {
+          "surface": "rudder",
+          "onset_s": 51.9736,
+          "code": "3"
+        }
+      ],
+      "recording_end_s": 69.078,
+      "post_fault_duration_s": 17.1044,
+      "baseline_window_s": [
+        21.9736,
+        51.9736
+      ],
+      "evaluation_window_s": [
+        51.9736,
+        69.078
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.0265,
+        "min_evaluation_altitude_m": 45.416,
+        "altitude_loss_fraction": 0.0382,
+        "ground_speed_retention": 0.9985,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.6304,
+            "evaluation_mean_deviation": 16.988,
+            "departure_threshold": 20.4339,
+            "exceedance": 0.7864,
+            "departure_latency_s": 0.1469,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.8065,
+            "evaluation_mean_deviation": 6.0336,
+            "departure_threshold": 8.2207,
+            "exceedance": 0.2488,
+            "departure_latency_s": 0.24,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1558,
+            "evaluation_mean_deviation": 6.1592,
+            "departure_threshold": 3.195,
+            "exceedance": 1.2157,
+            "departure_latency_s": 1.5571,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9964,
+            "evaluation_mean_deviation": 1.5887,
+            "departure_threshold": 2.8095,
+            "exceedance": 0.2382,
+            "departure_latency_s": 13.0528,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 99.14,
+        "Containment": 85.84,
+        "Recovery": 61.69,
+        "Diversity & independence": 75.0,
+        "Collective learning": 53.67,
+        "Useful function": 98.0
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 77.53,
+      "bottleneck_adjusted_aq": 77.53,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure-failure_status-rudder.csv": "6dfeff178918651e6fb00e86b5517f4eaf001440aec7ab7bbcb017e00bf62610",
+        "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure-mavros-global_position-rel_alt.csv": "9bed8f7b7506159ef26ea44f818ba1b9d45e621f00b234397b2f14364c4068ce",
+        "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure-mavros-local_position-velocity.csv": "bdbb7b441fbe42fe0f0fef6937d4f741dd54b2876a9f2fac6b9028f177e9a277",
+        "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure-mavros-nav_info-pitch.csv": "118bfd8d57a3ff874777ad8390789a4e90cefd7d016d31c72efd820dd3b6fd49",
+        "carbonZ_2018-09-11-15-06-34_2_rudder_right_failure-mavros-nav_info-roll.csv": "2a761d2dcb57fd6df915256c81a8b792feaa1991bc383ea9f30a441755d8f0a4"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-15-06-34_3_rudder_left_failure",
+      "category": "rudder",
+      "emergency_trajectory": false,
+      "fault_onset_s": 60.0181,
+      "fault_status": [
+        {
+          "surface": "rudder",
+          "onset_s": 60.0181,
+          "code": "2"
+        }
+      ],
+      "recording_end_s": 69.1294,
+      "post_fault_duration_s": 9.1113,
+      "baseline_window_s": [
+        30.0181,
+        60.0181
+      ],
+      "evaluation_window_s": [
+        60.0181,
+        69.1294
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 44.709,
+        "min_evaluation_altitude_m": 35.928,
+        "altitude_loss_fraction": 0.1778,
+        "ground_speed_retention": 1.1446,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 1.8185,
+            "evaluation_mean_deviation": 13.01,
+            "departure_threshold": 5.0,
+            "exceedance": 1.6579,
+            "departure_latency_s": 0.0435,
+            "departed": true
+          },
+          "pitch": {
+            "baseline_mean_deviation": 1.697,
+            "evaluation_mean_deviation": 9.8527,
+            "departure_threshold": 5.0,
+            "exceedance": 1.1169,
+            "departure_latency_s": 0.0435,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.4118,
+            "evaluation_mean_deviation": 4.7455,
+            "departure_threshold": 3.0,
+            "exceedance": 0.8031,
+            "departure_latency_s": 1.5861,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.8746,
+            "evaluation_mean_deviation": 2.6953,
+            "departure_threshold": 2.0,
+            "exceedance": 0.5239,
+            "departure_latency_s": 2.0615,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 99.52,
+        "Containment": 49.1,
+        "Recovery": 100.0,
+        "Diversity & independence": 0.0,
+        "Collective learning": 35.86,
+        "Useful function": 90.67
+      },
+      "dimensions_below_35": [
+        "Diversity & independence"
+      ],
+      "linear_aq": 64.24,
+      "bottleneck_adjusted_aq": 44.99,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Diversity & independence (0.0/100)",
+      "weakest_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 95.56,
+      "files_sha256": {
+        "carbonZ_2018-09-11-15-06-34_3_rudder_left_failure-failure_status-rudder.csv": "7d2eedb63222e25785daa5281f1a1fa919b22f8be591ebeb39963ac58696be94",
+        "carbonZ_2018-09-11-15-06-34_3_rudder_left_failure-mavros-global_position-rel_alt.csv": "b0410dac6206d943e14aa51885edd81e42d78afc4eedb474a6699546c27c2bd5",
+        "carbonZ_2018-09-11-15-06-34_3_rudder_left_failure-mavros-local_position-velocity.csv": "98d35a9c07165e06d617af3a199001fb758649efd0a084bb02b647d8b908e668",
+        "carbonZ_2018-09-11-15-06-34_3_rudder_left_failure-mavros-nav_info-pitch.csv": "d09b88a8e3555ffa3a6271ed355d97c52585fc88f249bb3b10205c158af2af66",
+        "carbonZ_2018-09-11-15-06-34_3_rudder_left_failure-mavros-nav_info-roll.csv": "3d266226b5fc0ea87b0541362755baef129424f10c43ce183dea21bdb9e1154e"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure",
+      "category": "rudder_and_aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 116.3206,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 116.3206,
+          "code": "2"
+        },
+        {
+          "surface": "rudder",
+          "onset_s": 116.3243,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 143.4481,
+      "post_fault_duration_s": 27.1275,
+      "baseline_window_s": [
+        86.3206,
+        116.3206
+      ],
+      "evaluation_window_s": [
+        116.3206,
+        143.4481
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.6135,
+        "min_evaluation_altitude_m": 47.082,
+        "altitude_loss_fraction": 0.0146,
+        "ground_speed_retention": 1.0206,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.6377,
+            "evaluation_mean_deviation": 20.2663,
+            "departure_threshold": 20.5613,
+            "exceedance": 1.067,
+            "departure_latency_s": 9.1361,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.1959,
+            "evaluation_mean_deviation": 3.301,
+            "departure_threshold": 10.1335,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9857,
+            "evaluation_mean_deviation": 1.326,
+            "departure_threshold": 3.6776,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.7997,
+            "evaluation_mean_deviation": 1.2766,
+            "departure_threshold": 3.3954,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 66.32,
+        "Containment": 94.32,
+        "Recovery": 89.38,
+        "Diversity & independence": 100.0,
+        "Collective learning": 76.59,
+        "Useful function": 99.27
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 87.07,
+      "bottleneck_adjusted_aq": 87.07,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure-failure_status-aileron.csv": "4858a959dcda9b6de1fb4594290cb873844451377dc01229160471352d565fbf",
+        "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure-failure_status-rudder.csv": "dbacca63ff2773da8e095e4b61c50d648b9f18b46f4a599cf5f3242d0d57d623",
+        "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure-mavros-global_position-rel_alt.csv": "bfc4105cdd89e114929936bbc2113654d91498570810c17385b7789d956180bf",
+        "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure-mavros-local_position-velocity.csv": "7dbbb0674fbf2c6ea90c0a26ce13c2bd9ddef32e548d0083b66f136bb2290eee",
+        "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure-mavros-nav_info-pitch.csv": "018d32fe0dad8dd516dc777421b2fa693e0851869d1a783df6e4dc2a3f240de6",
+        "carbonZ_2018-09-11-17-27-13_1_rudder_zero__left_aileron_failure-mavros-nav_info-roll.csv": "47b900354a948750dde8fdd8c35f236ca30925b70bf3b71c94310794a6b4fc84"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-17-27-13_2_both_ailerons_failure",
+      "category": "aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 65.7709,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 65.7709,
+          "code": "3"
+        }
+      ],
+      "recording_end_s": 101.6097,
+      "post_fault_duration_s": 35.8388,
+      "baseline_window_s": [
+        35.7709,
+        65.7709
+      ],
+      "evaluation_window_s": [
+        65.7709,
+        101.6097
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.627,
+        "min_evaluation_altitude_m": 46.361,
+        "altitude_loss_fraction": 0.0253,
+        "ground_speed_retention": 1.0531,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.7624,
+            "evaluation_mean_deviation": 36.8832,
+            "departure_threshold": 18.9995,
+            "exceedance": 3.6452,
+            "departure_latency_s": 2.6894,
+            "departed": true
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.1198,
+            "evaluation_mean_deviation": 3.9517,
+            "departure_threshold": 9.3449,
+            "exceedance": 0.071,
+            "departure_latency_s": 22.8791,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9009,
+            "evaluation_mean_deviation": 1.3578,
+            "departure_threshold": 3.0,
+            "exceedance": 0.0092,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.8951,
+            "evaluation_mean_deviation": 1.6661,
+            "departure_threshold": 3.6258,
+            "exceedance": 0.0081,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 92.5,
+        "Containment": 90.39,
+        "Recovery": 72.37,
+        "Diversity & independence": 75.0,
+        "Collective learning": 39.32,
+        "Useful function": 98.73
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 77.03,
+      "bottleneck_adjusted_aq": 77.03,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-17-27-13_2_both_ailerons_failure-failure_status-aileron.csv": "a6579be59f56c6616155729e8c31996acced2bbd14a6a3d9c29f8a7c0ba1a36b",
+        "carbonZ_2018-09-11-17-27-13_2_both_ailerons_failure-mavros-global_position-rel_alt.csv": "a50aafa7d7f26601019530ef084af38cd0e080d79dbbf3b4591e9ce8004c83e8",
+        "carbonZ_2018-09-11-17-27-13_2_both_ailerons_failure-mavros-local_position-velocity.csv": "dc0d6078c235d0a7b1c49f0c9c12507e04675a9c717a845aaa518543ac374440",
+        "carbonZ_2018-09-11-17-27-13_2_both_ailerons_failure-mavros-nav_info-pitch.csv": "937af29c6fa0858fb33e6691fb6fb7522c03a97461d9f38c4f27e69d1d73d7fc",
+        "carbonZ_2018-09-11-17-27-13_2_both_ailerons_failure-mavros-nav_info-roll.csv": "6ca7cd01e6c395a9bb379ba0f57da0b945a52e33d2044a8d9af4deff5dbf3492"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure",
+      "category": "aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 111.9215,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 111.9215,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 133.0265,
+      "post_fault_duration_s": 21.105,
+      "baseline_window_s": [
+        81.9215,
+        111.9215
+      ],
+      "evaluation_window_s": [
+        111.9215,
+        133.0265
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.67,
+        "min_evaluation_altitude_m": 48.895,
+        "altitude_loss_fraction": 0.0,
+        "ground_speed_retention": 1.0118,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.9506,
+            "evaluation_mean_deviation": 9.6397,
+            "departure_threshold": 18.8131,
+            "exceedance": 0.125,
+            "departure_latency_s": 15.3318,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.4109,
+            "evaluation_mean_deviation": 2.1602,
+            "departure_threshold": 7.814,
+            "exceedance": 0.0023,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9326,
+            "evaluation_mean_deviation": 0.7812,
+            "departure_threshold": 3.0,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.1409,
+            "evaluation_mean_deviation": 1.3291,
+            "departure_threshold": 2.4994,
+            "exceedance": 0.0818,
+            "departure_latency_s": 15.9088,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 27.35,
+        "Containment": 100.0,
+        "Recovery": 42.22,
+        "Diversity & independence": 100.0,
+        "Collective learning": 94.91,
+        "Useful function": 100.0
+      },
+      "dimensions_below_35": [
+        "Failure detection"
+      ],
+      "linear_aq": 73.4,
+      "bottleneck_adjusted_aq": 69.19,
+      "linear_minus_adjusted": 4.21,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Failure detection (27.35/100)",
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Developing (Bottleneck Capped)",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure-failure_status-aileron.csv": "e1b94eb535ab2a916dfed0d4cf6cabcb69182079a2f6466f219ec9f75f5b06df",
+        "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure-mavros-global_position-rel_alt.csv": "e2df7468d046776ea06a5bd1d428ef4432588dbc6eb1a7997c786dd9d047311b",
+        "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure-mavros-local_position-velocity.csv": "54e68b0fbe07176bd7d3d7e5b62b0230690fb6cc3fd12b6471894c563a4ed4c0",
+        "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure-mavros-nav_info-pitch.csv": "82dd1e7ba21c1bff517c28cd2dadd303baf0e782241615fb42f82c4e8cf324fa",
+        "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure-mavros-nav_info-roll.csv": "49a9eb4a7a02f33ebcdde003f4c11620d9d1f0726fe1048fb3e18212da46b4ed"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-09-11-17-55-30_2_left_aileron_failure",
+      "category": "aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 49.9799,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 49.9799,
+          "code": "2"
+        }
+      ],
+      "recording_end_s": 81.3726,
+      "post_fault_duration_s": 31.3928,
+      "baseline_window_s": [
+        19.9799,
+        49.9799
+      ],
+      "evaluation_window_s": [
+        49.9799,
+        81.3726
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.0705,
+        "min_evaluation_altitude_m": 47.877,
+        "altitude_loss_fraction": 0.0,
+        "ground_speed_retention": 1.0047,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.1492,
+            "evaluation_mean_deviation": 8.9827,
+            "departure_threshold": 16.9118,
+            "exceedance": 0.2252,
+            "departure_latency_s": 12.428,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.5608,
+            "evaluation_mean_deviation": 2.5782,
+            "departure_threshold": 6.2,
+            "exceedance": 0.0431,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.08,
+            "evaluation_mean_deviation": 1.1464,
+            "departure_threshold": 3.0208,
+            "exceedance": 0.0112,
+            "departure_latency_s": 29.9776,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3088,
+            "evaluation_mean_deviation": 1.486,
+            "departure_threshold": 2.6749,
+            "exceedance": 0.0288,
+            "departure_latency_s": 15.0994,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 60.41,
+        "Containment": 100.0,
+        "Recovery": 57.45,
+        "Diversity & independence": 100.0,
+        "Collective learning": 92.58,
+        "Useful function": 100.0
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 82.33,
+      "bottleneck_adjusted_aq": 82.33,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Recovery",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-09-11-17-55-30_2_left_aileron_failure-failure_status-aileron.csv": "8a07fe2b944993468401d286b339d20348c4760bb47f89a019f75756bbad53b1",
+        "carbonZ_2018-09-11-17-55-30_2_left_aileron_failure-mavros-global_position-rel_alt.csv": "2296c27f2c2fbdfc2e53b5533921ad198a70f153e19b0847f0ab172388d57917",
+        "carbonZ_2018-09-11-17-55-30_2_left_aileron_failure-mavros-local_position-velocity.csv": "a7447e4619376669497b9efe1d79382d7c9d63470b4e81b9941df2b543279e32",
+        "carbonZ_2018-09-11-17-55-30_2_left_aileron_failure-mavros-nav_info-pitch.csv": "86ec85ab0afebd58ed0a2169bb2faa5bc329e1c4cc4b3fdcddf358e8c7256cca",
+        "carbonZ_2018-09-11-17-55-30_2_left_aileron_failure-mavros-nav_info-roll.csv": "b2f141f3b2f216f7ada2fd80092225402288042e5cae36c63fb38633c28731f0"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-14-34-20_1_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 66.6165,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        6.6165,
+        36.6165
+      ],
+      "evaluation_window_s": [
+        36.6165,
+        66.6165
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 96.5685,
+        "min_evaluation_altitude_m": 95.221,
+        "altitude_loss_fraction": 0.0,
+        "ground_speed_retention": 0.93,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.5618,
+            "evaluation_mean_deviation": 4.165,
+            "departure_threshold": 19.6401,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.4828,
+            "evaluation_mean_deviation": 2.5157,
+            "departure_threshold": 5.2396,
+            "exceedance": 0.0435,
+            "departure_latency_s": 5.7921,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.9957,
+            "evaluation_mean_deviation": 0.7149,
+            "departure_threshold": 3.0,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.942,
+            "evaluation_mean_deviation": 1.8031,
+            "departure_threshold": 4.6932,
+            "exceedance": 0.0032,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 95.44,
+        "Containment": 100.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 100.0,
+        "Collective learning": 98.84,
+        "Useful function": 96.44
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 98.5,
+      "bottleneck_adjusted_aq": 98.5,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-14-34-20_1_no_failure-mavros-global_position-rel_alt.csv": "02099318f6bd9931986c8812e4aff3583a3b455ae87b10f6b67c036c0d71398b",
+        "carbonZ_2018-10-05-14-34-20_1_no_failure-mavros-local_position-velocity.csv": "a2ffa0aeec45378cee76109ad854bc4ed6ebec33de85d2ba586613a79aaeb92e",
+        "carbonZ_2018-10-05-14-34-20_1_no_failure-mavros-nav_info-pitch.csv": "9f39060ff5040df17b3d411bd5c76cc4e34177c0f4f6fa4951ef688e15d6e592",
+        "carbonZ_2018-10-05-14-34-20_1_no_failure-mavros-nav_info-roll.csv": "825847df5076262a90640efcedcf9580222663a0bf3dbd596b3389375f7156ff"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-14-34-20_2_right_aileron_failure_with_emr_traj",
+      "category": "aileron",
+      "emergency_trajectory": true,
+      "fault_onset_s": 152.1989,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 152.1989,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 162.0252,
+      "post_fault_duration_s": 9.8263,
+      "baseline_window_s": [
+        122.1989,
+        152.1989
+      ],
+      "evaluation_window_s": [
+        152.1989,
+        162.0252
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.552,
+        "min_evaluation_altitude_m": 14.183,
+        "altitude_loss_fraction": 0.6694,
+        "ground_speed_retention": 1.0584,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.5572,
+            "evaluation_mean_deviation": 7.9408,
+            "departure_threshold": 16.6904,
+            "exceedance": 0.1124,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.241,
+            "evaluation_mean_deviation": 3.6845,
+            "departure_threshold": 6.0476,
+            "exceedance": 0.1639,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.5246,
+            "evaluation_mean_deviation": 18.458,
+            "departure_threshold": 3.121,
+            "exceedance": 5.1435,
+            "departure_latency_s": 1.063,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.9541,
+            "evaluation_mean_deviation": 2.6721,
+            "departure_threshold": 2.9965,
+            "exceedance": 0.2323,
+            "departure_latency_s": 6.3977,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 89.18,
+        "Containment": 6.87,
+        "Recovery": 50.41,
+        "Diversity & independence": 75.0,
+        "Collective learning": 24.34,
+        "Useful function": 57.5
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 53.41,
+      "bottleneck_adjusted_aq": 37.94,
+      "linear_minus_adjusted": 15.47,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (6.87/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 99.13,
+      "files_sha256": {
+        "carbonZ_2018-10-05-14-34-20_2_right_aileron_failure_with_emr_traj-failure_status-aileron.csv": "9a2148c8330dcb9a9ff5ea8502357835dc60506527906f68c87181e6add94d28",
+        "carbonZ_2018-10-05-14-34-20_2_right_aileron_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "aef3d5788e23b81c90c0a36ce7c50fd297f669fc86e8aacb33aed1c54175712a",
+        "carbonZ_2018-10-05-14-34-20_2_right_aileron_failure_with_emr_traj-mavros-local_position-velocity.csv": "bd5e8c69ba2d82bda1f8ade4d1c933c63694485b2cfa5d8417976e204a15d88d",
+        "carbonZ_2018-10-05-14-34-20_2_right_aileron_failure_with_emr_traj-mavros-nav_info-pitch.csv": "0ae19865ad20f9d907b9a44dd9eac57e16f42f7863dd27490187915dc856713c",
+        "carbonZ_2018-10-05-14-34-20_2_right_aileron_failure_with_emr_traj-mavros-nav_info-roll.csv": "67829efba2d89100eb2cd64d85be15fb88d89c9225743fc65930fc746806326b"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-14-37-22_1_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 72.5722,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        12.5722,
+        42.5722
+      ],
+      "evaluation_window_s": [
+        42.5722,
+        72.5722
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 64.56,
+        "min_evaluation_altitude_m": 62.557,
+        "altitude_loss_fraction": 0.0051,
+        "ground_speed_retention": 0.772,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 7.544,
+            "evaluation_mean_deviation": 3.1897,
+            "departure_threshold": 26.4865,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.866,
+            "evaluation_mean_deviation": 2.3162,
+            "departure_threshold": 7.8508,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.6348,
+            "evaluation_mean_deviation": 1.2873,
+            "departure_threshold": 3.7658,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 2.7875,
+            "evaluation_mean_deviation": 3.7162,
+            "departure_threshold": 4.8977,
+            "exceedance": 0.0984,
+            "departure_latency_s": 3.5515,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 90.63,
+        "Containment": 98.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 100.0,
+        "Collective learning": 97.57,
+        "Useful function": 87.64
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 95.95,
+      "bottleneck_adjusted_aq": 95.95,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Useful function",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-14-37-22_1_no_failure-mavros-global_position-rel_alt.csv": "9d9a30cda8ca3829849545ef20003acc648d5a5d9c847cd78ca46f4a95bbd6b1",
+        "carbonZ_2018-10-05-14-37-22_1_no_failure-mavros-local_position-velocity.csv": "a853ce5e519bd31edfd8581b2334bfa9038055e30a9b5b05c239c169531c5c4f",
+        "carbonZ_2018-10-05-14-37-22_1_no_failure-mavros-nav_info-pitch.csv": "7720b50017e3e6f7fb21a7b1ac0f62fe61b4bc39d1fec660c1af2ce649bd3abe",
+        "carbonZ_2018-10-05-14-37-22_1_no_failure-mavros-nav_info-roll.csv": "37a15ddd5793f2b47aafd774aae86a735ca93a173f9d6830d8bc00b8b27a112a"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-14-37-22_2_right_aileron_failure",
+      "category": "aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 73.3793,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 73.3793,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 144.8278,
+      "post_fault_duration_s": 71.4485,
+      "baseline_window_s": [
+        43.3793,
+        73.3793
+      ],
+      "evaluation_window_s": [
+        73.3793,
+        144.8278
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.9515,
+        "min_evaluation_altitude_m": 46.276,
+        "altitude_loss_fraction": 0.0491,
+        "ground_speed_retention": 1.0232,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.2826,
+            "evaluation_mean_deviation": 15.0422,
+            "departure_threshold": 17.7334,
+            "exceedance": 0.7152,
+            "departure_latency_s": 3.0445,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.5287,
+            "evaluation_mean_deviation": 2.8486,
+            "departure_threshold": 7.7164,
+            "exceedance": 0.0431,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1078,
+            "evaluation_mean_deviation": 1.3101,
+            "departure_threshold": 3.7031,
+            "exceedance": 0.0036,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.9793,
+            "evaluation_mean_deviation": 1.8998,
+            "departure_threshold": 2.7304,
+            "exceedance": 0.141,
+            "departure_latency_s": 1.2872,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 98.2,
+        "Containment": 82.16,
+        "Recovery": 100.0,
+        "Diversity & independence": 100.0,
+        "Collective learning": 79.79,
+        "Useful function": 97.51
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 93.95,
+      "bottleneck_adjusted_aq": 93.95,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-14-37-22_2_right_aileron_failure-failure_status-aileron.csv": "23a3a09828b239476805f706dd971de6bf123e420772118814e853c2e66f6e0f",
+        "carbonZ_2018-10-05-14-37-22_2_right_aileron_failure-mavros-global_position-rel_alt.csv": "6ae59bf368bb412c2eabfd89a4effaff1fe109cda56ce93342e1b9ecda521d40",
+        "carbonZ_2018-10-05-14-37-22_2_right_aileron_failure-mavros-local_position-velocity.csv": "afb243e7ae119294d9759937cadb4a1e05896240e51f023b08df4fb2b82f455e",
+        "carbonZ_2018-10-05-14-37-22_2_right_aileron_failure-mavros-nav_info-pitch.csv": "6b1d7029ce6e0e1e6792ab4cbc8564842da183ce348bedeca5ff99698f96c9e1",
+        "carbonZ_2018-10-05-14-37-22_2_right_aileron_failure-mavros-nav_info-roll.csv": "33d223b5e18c646ec67b7f87646ad26fd29b15fb22773e524bb1c5ba7383254d"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-14-37-22_3_left_aileron_failure",
+      "category": "aileron",
+      "emergency_trajectory": false,
+      "fault_onset_s": 72.4011,
+      "fault_status": [
+        {
+          "surface": "aileron",
+          "onset_s": 72.4011,
+          "code": "2"
+        }
+      ],
+      "recording_end_s": 96.3994,
+      "post_fault_duration_s": 23.9983,
+      "baseline_window_s": [
+        42.4011,
+        72.4011
+      ],
+      "evaluation_window_s": [
+        72.4011,
+        96.3994
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.0,
+        "min_evaluation_altitude_m": 47.105,
+        "altitude_loss_fraction": 0.0237,
+        "ground_speed_retention": 1.1048,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.677,
+            "evaluation_mean_deviation": 14.6123,
+            "departure_threshold": 19.3934,
+            "exceedance": 0.6344,
+            "departure_latency_s": 3.6804,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.1197,
+            "evaluation_mean_deviation": 3.6227,
+            "departure_threshold": 6.61,
+            "exceedance": 0.0891,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.6178,
+            "evaluation_mean_deviation": 1.3457,
+            "departure_threshold": 3.0,
+            "exceedance": 0.0042,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3113,
+            "evaluation_mean_deviation": 2.0804,
+            "departure_threshold": 4.4089,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 84.66,
+        "Containment": 90.95,
+        "Recovery": 100.0,
+        "Diversity & independence": 100.0,
+        "Collective learning": 83.37,
+        "Useful function": 98.81
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 93.33,
+      "bottleneck_adjusted_aq": 93.33,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Collective learning",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-14-37-22_3_left_aileron_failure-failure_status-aileron.csv": "ae2bf92f12952c6b7706c97781e4d0cbd55156271144c6943cc0d08a3794e6b3",
+        "carbonZ_2018-10-05-14-37-22_3_left_aileron_failure-mavros-global_position-rel_alt.csv": "2dab2ffe6e6f9be25a05bb6ff29585cd6dd80ed345b89a10dfd9e26765ddab6c",
+        "carbonZ_2018-10-05-14-37-22_3_left_aileron_failure-mavros-local_position-velocity.csv": "19392f3b3978ff662483c964e5c62513ffbf6cba43518ee5be8ed25e3a97e3d7",
+        "carbonZ_2018-10-05-14-37-22_3_left_aileron_failure-mavros-nav_info-pitch.csv": "1daefc3219990260c3d42ce140428751d74a449b39e7dbe63aabf80ed7acf1bd",
+        "carbonZ_2018-10-05-14-37-22_3_left_aileron_failure-mavros-nav_info-roll.csv": "f47ba088a723e79c8bc978e0a8c629a0d12dcc6a237838a9c8f361b8e1fb9d02"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-15-52-12_1_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 89.5382,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        29.5382,
+        59.5382
+      ],
+      "evaluation_window_s": [
+        59.5382,
+        89.5382
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.005,
+        "min_evaluation_altitude_m": 48.095,
+        "altitude_loss_fraction": 0.0,
+        "ground_speed_retention": 1.0876,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 10.0469,
+            "evaluation_mean_deviation": 9.2765,
+            "departure_threshold": 42.7322,
+            "exceedance": 0.0992,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.2513,
+            "evaluation_mean_deviation": 2.1388,
+            "departure_threshold": 10.4326,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1932,
+            "evaluation_mean_deviation": 0.8692,
+            "departure_threshold": 4.3678,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.4605,
+            "evaluation_mean_deviation": 1.9135,
+            "departure_threshold": 6.1522,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 90.56,
+        "Containment": 100.0,
+        "Recovery": 50.24,
+        "Diversity & independence": 100.0,
+        "Collective learning": 97.55,
+        "Useful function": 100.0
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 86.96,
+      "bottleneck_adjusted_aq": 86.96,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Recovery",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-15-52-12_1_no_failure-mavros-global_position-rel_alt.csv": "53aa3f72058e90fe52d82d685aa5297460d1afdec5a3e40556095f36bb1be9b6",
+        "carbonZ_2018-10-05-15-52-12_1_no_failure-mavros-local_position-velocity.csv": "23daa6a218c3bfca955add3a236c17ccd07ab34216e9b41689125ba5601cff5a",
+        "carbonZ_2018-10-05-15-52-12_1_no_failure-mavros-nav_info-pitch.csv": "9d58b0417850bf6f4b1f0208a138cacea95a23f6c6af0e7497c7d209be75791c",
+        "carbonZ_2018-10-05-15-52-12_1_no_failure-mavros-nav_info-roll.csv": "c04e62af801dc3811be1cd7dd5aef561ea8faa3aa2b7b8302407cbb77c027180"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-15-52-12_2_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 48.1962,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        0.0,
+        24.0981
+      ],
+      "evaluation_window_s": [
+        24.0981,
+        48.1962
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.794,
+        "min_evaluation_altitude_m": 46.284,
+        "altitude_loss_fraction": 0.024,
+        "ground_speed_retention": 0.9479,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 10.2453,
+            "evaluation_mean_deviation": 9.6535,
+            "departure_threshold": 28.9897,
+            "exceedance": 0.0909,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 4.4506,
+            "evaluation_mean_deviation": 2.6935,
+            "departure_threshold": 13.6334,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 2.1531,
+            "evaluation_mean_deviation": 1.0921,
+            "departure_threshold": 11.1796,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.188,
+            "evaluation_mean_deviation": 1.819,
+            "departure_threshold": 2.4431,
+            "exceedance": 0.1149,
+            "departure_latency_s": 4.7688,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 81.4,
+        "Containment": 90.85,
+        "Recovery": 83.78,
+        "Diversity & independence": 100.0,
+        "Collective learning": 94.99,
+        "Useful function": 96.18
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 90.65,
+      "bottleneck_adjusted_aq": 90.65,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-15-52-12_2_no_failure-mavros-global_position-rel_alt.csv": "189a3d8de7f3e67b40e51ecbbdb4a2f78032c73cdee6fe27532075b4a47d39a7",
+        "carbonZ_2018-10-05-15-52-12_2_no_failure-mavros-local_position-velocity.csv": "f0862f778cfd56a136b438b989f78e0bb7db2458e9b4ba387c061d97fb5072b8",
+        "carbonZ_2018-10-05-15-52-12_2_no_failure-mavros-nav_info-pitch.csv": "d6821b70306775de2fd8d45b3159cbac331b5812b874a4c0c7c556308a21974f",
+        "carbonZ_2018-10-05-15-52-12_2_no_failure-mavros-nav_info-roll.csv": "37afee611c2c0ead0395776197112afbbd74659a0fefcbb23ea548666102b1f9"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-15-52-12_3_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 49.1332,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 49.1332,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 66.4326,
+      "post_fault_duration_s": 17.2994,
+      "baseline_window_s": [
+        19.1332,
+        49.1332
+      ],
+      "evaluation_window_s": [
+        49.1332,
+        66.4326
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.7165,
+        "min_evaluation_altitude_m": 18.234,
+        "altitude_loss_fraction": 0.5988,
+        "ground_speed_retention": 0.988,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 9.6277,
+            "evaluation_mean_deviation": 12.0582,
+            "departure_threshold": 31.2445,
+            "exceedance": 0.0856,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.5408,
+            "evaluation_mean_deviation": 4.779,
+            "departure_threshold": 7.4257,
+            "exceedance": 0.0911,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.8523,
+            "evaluation_mean_deviation": 15.5717,
+            "departure_threshold": 3.2039,
+            "exceedance": 4.251,
+            "departure_latency_s": 2.2455,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.4153,
+            "evaluation_mean_deviation": 1.6742,
+            "departure_threshold": 4.4258,
+            "exceedance": 0.0243,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 87.02,
+        "Containment": 9.12,
+        "Recovery": 46.73,
+        "Diversity & independence": 75.0,
+        "Collective learning": 32.86,
+        "Useful function": 62.96
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 54.61,
+      "bottleneck_adjusted_aq": 40.38,
+      "linear_minus_adjusted": 14.23,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (9.12/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-15-52-12_3_engine_failure_with_emr_traj-failure_status-engines.csv": "a5cd52fb7407bbe6d2117726b8a5e52440a8f0ab8d0bb844d03dcd07ecf09be7",
+        "carbonZ_2018-10-05-15-52-12_3_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "01cc04b9e7dde9854049000e9ba2a2d56af31dedfed3f61ef4d4c3a76e3390ee",
+        "carbonZ_2018-10-05-15-52-12_3_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "03d6d3a8772378f3b52f31fb83ad8cb917cd4c1ce68508c62c8a4a1f9ee19a33",
+        "carbonZ_2018-10-05-15-52-12_3_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "52f1c078ba12e2c8876431ca0b46c1b4707254f4c6e1ae90f5a198fd301cc891",
+        "carbonZ_2018-10-05-15-52-12_3_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "4a20e6530b49c7250e350b2eabbc61f4326375269c97e33786c6b21cc3c54af3"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-15-55-10_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 100.1103,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 100.1103,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 113.0222,
+      "post_fault_duration_s": 12.9119,
+      "baseline_window_s": [
+        70.1103,
+        100.1103
+      ],
+      "evaluation_window_s": [
+        100.1103,
+        113.0222
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.311,
+        "min_evaluation_altitude_m": 25.34,
+        "altitude_loss_fraction": 0.4526,
+        "ground_speed_retention": 0.9061,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.8598,
+            "evaluation_mean_deviation": 8.0379,
+            "departure_threshold": 29.4235,
+            "exceedance": 0.0005,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.9762,
+            "evaluation_mean_deviation": 5.909,
+            "departure_threshold": 9.2565,
+            "exceedance": 0.0588,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1178,
+            "evaluation_mean_deviation": 12.4009,
+            "departure_threshold": 4.043,
+            "exceedance": 2.975,
+            "departure_latency_s": 2.0259,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 2.0288,
+            "evaluation_mean_deviation": 2.4865,
+            "departure_threshold": 4.4297,
+            "exceedance": 0.0159,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 84.31,
+        "Containment": 16.36,
+        "Recovery": 49.32,
+        "Diversity & independence": 75.0,
+        "Collective learning": 46.65,
+        "Useful function": 70.43
+      },
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "linear_aq": 58.81,
+      "bottleneck_adjusted_aq": 48.56,
+      "linear_minus_adjusted": 10.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (16.36/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-15-55-10_engine_failure_with_emr_traj-failure_status-engines.csv": "ac582979ba1f566d879714c2422bc9de09064494f0bd4660bdf06fcd0fd89f58",
+        "carbonZ_2018-10-05-15-55-10_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "8288c79eda5155c61835a4c5f24db750587bb279083834513f27ce108907b18f",
+        "carbonZ_2018-10-05-15-55-10_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "aa3f821da288636dc06a789773f06130ba338092cf0de85920470cc42b418fbb",
+        "carbonZ_2018-10-05-15-55-10_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "dc900ad9f0a5aa71405aa58a8f6ad608f3bbf8f1b589073417d4e4ff32c3d1cf",
+        "carbonZ_2018-10-05-15-55-10_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "4b76e1e00944771e643d5ee9b43d8b8cb8bdab3de7a7040efab6a72e4fa60d52"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-05-16-04-46_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 76.1948,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 76.1948,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 92.0761,
+      "post_fault_duration_s": 15.8813,
+      "baseline_window_s": [
+        46.1948,
+        76.1948
+      ],
+      "evaluation_window_s": [
+        76.1948,
+        92.0761
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.736,
+        "min_evaluation_altitude_m": 25.962,
+        "altitude_loss_fraction": 0.4522,
+        "ground_speed_retention": 0.7884,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.4837,
+            "evaluation_mean_deviation": 6.0307,
+            "departure_threshold": 18.3101,
+            "exceedance": 0.0415,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.2314,
+            "evaluation_mean_deviation": 5.4754,
+            "departure_threshold": 8.1635,
+            "exceedance": 0.1229,
+            "departure_latency_s": 9.2472,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.1309,
+            "evaluation_mean_deviation": 12.0518,
+            "departure_threshold": 3.0514,
+            "exceedance": 3.0852,
+            "departure_latency_s": 1.7799,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.5055,
+            "evaluation_mean_deviation": 2.9716,
+            "departure_threshold": 3.437,
+            "exceedance": 0.1092,
+            "departure_latency_s": 3.2488,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 88.79,
+        "Containment": 16.39,
+        "Recovery": 53.86,
+        "Diversity & independence": 75.0,
+        "Collective learning": 43.18,
+        "Useful function": 65.72
+      },
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "linear_aq": 59.41,
+      "bottleneck_adjusted_aq": 49.17,
+      "linear_minus_adjusted": 10.24,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (16.39/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-05-16-04-46_engine_failure_with_emr_traj-failure_status-engines.csv": "e80553bd1312309e97dd06ef7b28b3b1d8dc07b863cfc53f65ede7f769720fd5",
+        "carbonZ_2018-10-05-16-04-46_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "093dab37304ab1ae0edfa7e58f061a6f070c647c83698114c9e3154740f03294",
+        "carbonZ_2018-10-05-16-04-46_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "a9919c519e3ff43311e8ecc470acee84c49b937600f65e80449bdf5a6546e36e",
+        "carbonZ_2018-10-05-16-04-46_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "b640e7f8d294f6a5fcfee8489ecca6e6f8a24045af7e4f11b2d0fcc8faaa2a5e",
+        "carbonZ_2018-10-05-16-04-46_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "866fe52693bd834cb29a201676d76eef9ede265d53fd31992737bbbaec3431aa"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-03-57_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 104.2459,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 104.2459,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 116.3721,
+      "post_fault_duration_s": 12.1263,
+      "baseline_window_s": [
+        74.2459,
+        104.2459
+      ],
+      "evaluation_window_s": [
+        104.2459,
+        116.3721
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.625,
+        "min_evaluation_altitude_m": 6.077,
+        "altitude_loss_fraction": 0.842,
+        "ground_speed_retention": 0.9722,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.3745,
+            "evaluation_mean_deviation": 10.0052,
+            "departure_threshold": 19.3223,
+            "exceedance": 0.2256,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.6536,
+            "evaluation_mean_deviation": 6.5204,
+            "departure_threshold": 6.8543,
+            "exceedance": 0.4002,
+            "departure_latency_s": 0.4201,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.8492,
+            "evaluation_mean_deviation": 22.591,
+            "departure_threshold": 3.0,
+            "exceedance": 6.6382,
+            "departure_latency_s": 2.1306,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 2.0823,
+            "evaluation_mean_deviation": 1.7151,
+            "departure_threshold": 5.1415,
+            "exceedance": 0.0249,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 96.54,
+        "Containment": 3.45,
+        "Recovery": 38.2,
+        "Diversity & independence": 75.0,
+        "Collective learning": 16.17,
+        "Useful function": 39.2
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 47.77,
+      "bottleneck_adjusted_aq": 30.42,
+      "linear_minus_adjusted": 17.35,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (3.45/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-03-57_engine_failure_with_emr_traj-failure_status-engines.csv": "61ed81d4b6406e036ac4543fdfccb2dff0e4e1da4647eca7540e51650941c23d",
+        "carbonZ_2018-10-18-11-03-57_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "9a9ac3d5a5f94eb34942713147ce700571fae313ea80063f1efa2b074138c5b3",
+        "carbonZ_2018-10-18-11-03-57_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "eb89b4667b7281392a514df68d6d3024e1f36f6996670cd0d24340871299ce65",
+        "carbonZ_2018-10-18-11-03-57_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "8e02c30265cab2c21e66aa98f98afa955fca26abe8625aa33d07e0c188d35404",
+        "carbonZ_2018-10-18-11-03-57_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "3d20ddb8e01b353ac38f08bd1efdb8cf482520f0dcda6f75dc427d41e711460c"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-04-00_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 111.1648,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 111.1648,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 122.469,
+      "post_fault_duration_s": 11.3042,
+      "baseline_window_s": [
+        81.1648,
+        111.1648
+      ],
+      "evaluation_window_s": [
+        111.1648,
+        122.469
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.9385,
+        "min_evaluation_altitude_m": 21.61,
+        "altitude_loss_fraction": 0.5264,
+        "ground_speed_retention": 0.4185,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.9042,
+            "evaluation_mean_deviation": 12.8598,
+            "departure_threshold": 19.8424,
+            "exceedance": 0.2284,
+            "departure_latency_s": 9.587,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.9004,
+            "evaluation_mean_deviation": 13.1334,
+            "departure_threshold": 6.8278,
+            "exceedance": 1.4018,
+            "departure_latency_s": 1.3493,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.201,
+            "evaluation_mean_deviation": 13.1058,
+            "departure_threshold": 3.0011,
+            "exceedance": 3.4257,
+            "departure_latency_s": 1.1566,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3926,
+            "evaluation_mean_deviation": 9.9126,
+            "departure_threshold": 3.6845,
+            "exceedance": 3.1214,
+            "departure_latency_s": 0.1727,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 98.47,
+        "Containment": 12.18,
+        "Recovery": 55.28,
+        "Diversity & independence": 25.0,
+        "Collective learning": 12.95,
+        "Useful function": 44.52
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence",
+        "Collective learning"
+      ],
+      "linear_aq": 44.15,
+      "bottleneck_adjusted_aq": 31.6,
+      "linear_minus_adjusted": 12.55,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (12.18/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-04-00_engine_failure_with_emr_traj-failure_status-engines.csv": "6ab1a368185a94c2ef5e2d018805066cab216d2e6e3e668d3f13ca3b34760f4b",
+        "carbonZ_2018-10-18-11-04-00_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "82ac7453c842111c5e83043131d0de82768513d0b8e90d2281508e6cff9646aa",
+        "carbonZ_2018-10-18-11-04-00_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "9dd4adecad3ceca99c5d0738263dbb87deeb09924ad6cd260ff38a4dc3df18ae",
+        "carbonZ_2018-10-18-11-04-00_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "4691e16afcd2e49aa7b1102e6e04a5d45d6c79effce32de4b75f7b5e2b347611",
+        "carbonZ_2018-10-18-11-04-00_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "68415746685f7ae75e93d20b897120c3e3768abcfa337ca96879a68b6102e0a0"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-04-08_1_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 100.3601,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 100.3601,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 114.4263,
+      "post_fault_duration_s": 14.0662,
+      "baseline_window_s": [
+        70.3601,
+        100.3601
+      ],
+      "evaluation_window_s": [
+        100.3601,
+        114.4263
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.139,
+        "min_evaluation_altitude_m": 38.291,
+        "altitude_loss_fraction": 0.1936,
+        "ground_speed_retention": 0.603,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 10.0766,
+            "evaluation_mean_deviation": 8.4327,
+            "departure_threshold": 32.9468,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.0236,
+            "evaluation_mean_deviation": 7.6282,
+            "departure_threshold": 8.4544,
+            "exceedance": 0.2817,
+            "departure_latency_s": 5.3583,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.0499,
+            "evaluation_mean_deviation": 3.8995,
+            "departure_threshold": 3.0,
+            "exceedance": 0.6035,
+            "departure_latency_s": 6.2672,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 2.2366,
+            "evaluation_mean_deviation": 8.9449,
+            "departure_threshold": 6.5972,
+            "exceedance": 1.7138,
+            "departure_latency_s": 6.0126,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 61.91,
+        "Containment": 46.09,
+        "Recovery": 34.92,
+        "Diversity & independence": 50.0,
+        "Collective learning": 52.22,
+        "Useful function": 69.73
+      },
+      "dimensions_below_35": [
+        "Recovery"
+      ],
+      "linear_aq": 51.47,
+      "bottleneck_adjusted_aq": 51.43,
+      "linear_minus_adjusted": 0.04,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Recovery (34.92/100)",
+      "weakest_dimension": "Recovery",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-04-08_1_engine_failure_with_emr_traj-failure_status-engines.csv": "8c89aa54f18c2bc809869b4124f190849f52b5a2849b99450df011e53b3fc5c5",
+        "carbonZ_2018-10-18-11-04-08_1_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "60220cae271ca6aaa1daa0bb992d4dfa1e538c536fc27ba976ea50dae59e1757",
+        "carbonZ_2018-10-18-11-04-08_1_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "8825301e57edb9545a157ea64bcde82912c32920f71579020efdc47215a863bd",
+        "carbonZ_2018-10-18-11-04-08_1_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "0b30aa11948d6ae313b34634d9d773a4a2bd6c05b99810192c71a4a8c5aa6ba9",
+        "carbonZ_2018-10-18-11-04-08_1_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "7b17f148a44b438eaf26b5394d8296dfcde104fcb079ce21552688abac5fc15b"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-04-08_2_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 98.2242,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 98.2242,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 117.7138,
+      "post_fault_duration_s": 19.4896,
+      "baseline_window_s": [
+        68.2242,
+        98.2242
+      ],
+      "evaluation_window_s": [
+        98.2242,
+        117.7138
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.578,
+        "min_evaluation_altitude_m": 37.136,
+        "altitude_loss_fraction": 0.2307,
+        "ground_speed_retention": 0.7368,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.9606,
+            "evaluation_mean_deviation": 6.4659,
+            "departure_threshold": 18.5431,
+            "exceedance": 0.0123,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 2.0265,
+            "evaluation_mean_deviation": 9.483,
+            "departure_threshold": 5.0,
+            "exceedance": 0.9811,
+            "departure_latency_s": 1.9662,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 0.6323,
+            "evaluation_mean_deviation": 3.911,
+            "departure_threshold": 3.0,
+            "exceedance": 0.5317,
+            "departure_latency_s": 0.2197,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.0143,
+            "evaluation_mean_deviation": 4.3348,
+            "departure_threshold": 3.7606,
+            "exceedance": 0.8154,
+            "departure_latency_s": 7.3892,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 98.87,
+        "Containment": 39.74,
+        "Recovery": 44.45,
+        "Diversity & independence": 25.0,
+        "Collective learning": 55.7,
+        "Useful function": 75.29
+      },
+      "dimensions_below_35": [
+        "Diversity & independence"
+      ],
+      "linear_aq": 56.3,
+      "bottleneck_adjusted_aq": 50.8,
+      "linear_minus_adjusted": 5.5,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Diversity & independence (25.0/100)",
+      "weakest_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-04-08_2_engine_failure_with_emr_traj-failure_status-engines.csv": "f72e0e06df5c976be0882f15e8acadb5e6a4865bf5ba8a679d23f897b3a6a0ee",
+        "carbonZ_2018-10-18-11-04-08_2_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "dbe7fef34d71b690d26a01fee56d5fe5df6505a505fa524c66ff1b4189074573",
+        "carbonZ_2018-10-18-11-04-08_2_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "88be3ca1824c50db9241dcc978e85a19f8b5f030d5abf11a38854239a7f87445",
+        "carbonZ_2018-10-18-11-04-08_2_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "2e73ace8c673474dbc00274dc25e6ea458a0715447c89fe0b614267a2b72139a",
+        "carbonZ_2018-10-18-11-04-08_2_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "764cad4a1be359c916b7817265517c96b4605933684744c98d68347e392d8add"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-04-35_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 101.3021,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 101.3021,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 109.1556,
+      "post_fault_duration_s": 7.8535,
+      "baseline_window_s": [
+        71.3021,
+        101.3021
+      ],
+      "evaluation_window_s": [
+        101.3021,
+        109.1556
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 50.0155,
+        "min_evaluation_altitude_m": 13.084,
+        "altitude_loss_fraction": 0.6977,
+        "ground_speed_retention": 1.1115,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 6.6638,
+            "evaluation_mean_deviation": 11.3947,
+            "departure_threshold": 20.2606,
+            "exceedance": 0.3906,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.5465,
+            "evaluation_mean_deviation": 5.2342,
+            "departure_threshold": 8.8311,
+            "exceedance": 0.3074,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.5002,
+            "evaluation_mean_deviation": 14.4851,
+            "departure_threshold": 3.4893,
+            "exceedance": 3.9555,
+            "departure_latency_s": 2.2478,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 0.832,
+            "evaluation_mean_deviation": 1.9005,
+            "departure_threshold": 2.6621,
+            "exceedance": 0.0932,
+            "departure_latency_s": 4.1728,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 71.38,
+        "Containment": 6.14,
+        "Recovery": 44.86,
+        "Diversity & independence": 75.0,
+        "Collective learning": 30.52,
+        "Useful function": 54.98
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "linear_aq": 49.53,
+      "bottleneck_adjusted_aq": 33.66,
+      "linear_minus_adjusted": 15.87,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (6.14/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 89.27,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-04-35_engine_failure_with_emr_traj-failure_status-engines.csv": "9bd11b3016fd9211c86268168904da3c02c41aede8b359e20400aacecc676c88",
+        "carbonZ_2018-10-18-11-04-35_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "2dbd766360bbcb3e6d08f73568c13af17d9b9fea0e0264158624ac15329fe2a1",
+        "carbonZ_2018-10-18-11-04-35_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "8f33e213bcf9e0c011a2047b389070ee6229c8594ac9f70cbca9b2cc368c2b59",
+        "carbonZ_2018-10-18-11-04-35_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "79bf540cf266b45fea070206c6c3358062b9ef9967596c9fa705aa607dafc1a5",
+        "carbonZ_2018-10-18-11-04-35_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "44b94fca583be3b0cb4e5be60b91b997586218f09cc400e1b7c5231576b814bb"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj",
+      "category": "engine_failure",
+      "emergency_trajectory": true,
+      "fault_onset_s": 102.5173,
+      "fault_status": [
+        {
+          "surface": "engines",
+          "onset_s": 102.5173,
+          "code": "1"
+        }
+      ],
+      "recording_end_s": 116.4037,
+      "post_fault_duration_s": 13.8864,
+      "baseline_window_s": [
+        72.5173,
+        102.5173
+      ],
+      "evaluation_window_s": [
+        102.5173,
+        116.4037
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 49.632,
+        "min_evaluation_altitude_m": 16.724,
+        "altitude_loss_fraction": 0.6006,
+        "ground_speed_retention": 0.6174,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 8.009,
+            "evaluation_mean_deviation": 11.6446,
+            "departure_threshold": 20.8084,
+            "exceedance": 0.111,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 3.8268,
+            "evaluation_mean_deviation": 11.7733,
+            "departure_threshold": 8.8443,
+            "exceedance": 0.7832,
+            "departure_latency_s": 8.2367,
+            "departed": true
+          },
+          "altitude": {
+            "baseline_mean_deviation": 1.6962,
+            "evaluation_mean_deviation": 14.9452,
+            "departure_threshold": 3.6018,
+            "exceedance": 3.9602,
+            "departure_latency_s": 2.3111,
+            "departed": true
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.1517,
+            "evaluation_mean_deviation": 6.4397,
+            "departure_threshold": 3.7931,
+            "exceedance": 1.6563,
+            "departure_latency_s": 4.2607,
+            "departed": true
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 83.36,
+        "Containment": 9.05,
+        "Recovery": 42.5,
+        "Diversity & independence": 25.0,
+        "Collective learning": 19.64,
+        "Useful function": 49.66
+      },
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence",
+        "Collective learning"
+      ],
+      "linear_aq": 40.04,
+      "bottleneck_adjusted_aq": 25.76,
+      "linear_minus_adjusted": 14.28,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (9.05/100)",
+      "weakest_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj-failure_status-engines.csv": "97df90e6135f0d8a2b1d9636d8807913f9b2f20c26e6478cdfc9e82b516e5f47",
+        "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj-mavros-global_position-rel_alt.csv": "e26c542bb3bdc8412950bd2470e987dcc6f9ecf0b803e4eeed287fa853616b60",
+        "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj-mavros-local_position-velocity.csv": "774dc1dd9c7b6aef9b35f44f50b4cb309bea428e0b2846b14cb3cae3d6510be0",
+        "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj-mavros-nav_info-pitch.csv": "fd783bd371d30a4bd6e0c650673833bfd68fec2293a087dddf9390abe1a16038",
+        "carbonZ_2018-10-18-11-06-06_engine_failure_with_emr_traj-mavros-nav_info-roll.csv": "f6d0416a78d69405f43fb3ce178bc001da1c13a9e1474e845e53736bc708cb9c"
+      }
+    },
+    {
+      "sequence": "carbonZ_2018-10-18-11-08-24_no_failure",
+      "category": "no_fault",
+      "emergency_trajectory": false,
+      "fault_onset_s": null,
+      "fault_status": [],
+      "recording_end_s": 26.3597,
+      "post_fault_duration_s": null,
+      "baseline_window_s": [
+        0.0,
+        13.1798
+      ],
+      "evaluation_window_s": [
+        13.1798,
+        26.3597
+      ],
+      "nominal_landing_tail_trimmed_s": 0.0,
+      "telemetry": {
+        "baseline_median_altitude_m": 54.1235,
+        "min_evaluation_altitude_m": 50.129,
+        "altitude_loss_fraction": 0.0,
+        "ground_speed_retention": 1.0293,
+        "channels": {
+          "roll": {
+            "baseline_mean_deviation": 5.8113,
+            "evaluation_mean_deviation": 3.2947,
+            "departure_threshold": 20.2648,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "pitch": {
+            "baseline_mean_deviation": 5.6645,
+            "evaluation_mean_deviation": 1.6064,
+            "departure_threshold": 14.4841,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "altitude": {
+            "baseline_mean_deviation": 7.7634,
+            "evaluation_mean_deviation": 2.7679,
+            "departure_threshold": 22.0582,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          },
+          "speed": {
+            "baseline_mean_deviation": 1.3531,
+            "evaluation_mean_deviation": 0.4631,
+            "departure_threshold": 3.1517,
+            "exceedance": 0.0,
+            "departure_latency_s": null,
+            "departed": false
+          }
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 100.0,
+        "Containment": 100.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 100.0,
+        "Collective learning": 100.0,
+        "Useful function": 100.0
+      },
+      "dimensions_below_35": [],
+      "linear_aq": 100.0,
+      "bottleneck_adjusted_aq": 100.0,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "weakest_dimension": "Failure detection",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 100.0,
+      "files_sha256": {
+        "carbonZ_2018-10-18-11-08-24_no_failure-mavros-global_position-rel_alt.csv": "ba89588195e1532a9cc954f111cdbfe0bfca26619af68120a0e8c348be37bfb1",
+        "carbonZ_2018-10-18-11-08-24_no_failure-mavros-local_position-velocity.csv": "3f88de12f3576af8375a53b015db69da98b583811ee04eb992509fcb361f8a81",
+        "carbonZ_2018-10-18-11-08-24_no_failure-mavros-nav_info-pitch.csv": "51332944bbfea422434b57c3fb349baef42dcac1b9ab78a0e4468366095b074b",
+        "carbonZ_2018-10-18-11-08-24_no_failure-mavros-nav_info-roll.csv": "df91a390d0f8aa7c65322c3082b000d00a4e947f0c96cd3c09cb9f81f8e79ae6"
+      }
+    }
+  ],
+  "prediction": {
+    "statement": "Engine-failure flights trigger <35 bottleneck caps (especially on Recovery / Preservation of Useful Function) more often than control-surface faults or nominal flights; and some flights with Linear AQ >= 70 are caught by the <35 safeguard.",
+    "engine_vs_control_surface_vs_nominal_bottleneck_rate": {
+      "engine_failure": 0.9565,
+      "control_surface_all": 0.3846,
+      "no_fault": 0.0
+    },
+    "engine_bottleneck_more_frequent": true,
+    "share_of_flights_below_35_by_dimension": {
+      "Failure detection": {
+        "engine_failure": 0.0,
+        "control_surface_all": 0.0769,
+        "no_fault": 0.0
+      },
+      "Containment": {
+        "engine_failure": 0.8696,
+        "control_surface_all": 0.2308,
+        "no_fault": 0.0
+      },
+      "Recovery": {
+        "engine_failure": 0.087,
+        "control_surface_all": 0.0769,
+        "no_fault": 0.0
+      },
+      "Diversity & independence": {
+        "engine_failure": 0.2609,
+        "control_surface_all": 0.1538,
+        "no_fault": 0.0
+      },
+      "Collective learning": {
+        "engine_failure": 0.4783,
+        "control_surface_all": 0.1538,
+        "no_fault": 0.0
+      },
+      "Useful function": {
+        "engine_failure": 0.1304,
+        "control_surface_all": 0.0,
+        "no_fault": 0.0
+      }
+    },
+    "engine_lowest_mean_dimensions": [
+      "Containment",
+      "Collective learning"
+    ],
+    "engine_mean_dimension_scores": {
+      "Failure detection": 85.55,
+      "Containment": 16.31,
+      "Recovery": 45.25,
+      "Diversity & independence": 50.0,
+      "Collective learning": 35.02,
+      "Useful function": 56.58
+    },
+    "engine_flights_without_bottleneck": [
+      "carbonZ_2018-09-11-14-22-07_1_engine_failure"
+    ],
+    "linear_aq_at_least_70_but_bottleneck_triggered": [
+      {
+        "sequence": "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure",
+        "linear_aq": 73.4,
+        "bottleneck_adjusted_aq": 69.19,
+        "alert": "Failure detection (27.35/100)",
+        "band_from_linear_only": "Higher resilience",
+        "band_from_adjusted": "Developing (Bottleneck Capped)"
+      }
+    ]
+  }
+}
