@@ -1,5 +1,7 @@
 # AQ Adjuster v1.0
 
+[![CI](https://github.com/jakh-cell/aq-adjuster/actions/workflows/ci.yml/badge.svg)](https://github.com/jakh-cell/aq-adjuster/actions/workflows/ci.yml)
+
 An open, experimental framework for scoring how well AI and autonomous systems hold up **under disruption** — outages, corrupted data, and shared-dependency cascades — instead of only how well they perform on a good day.
 
 Created by **Jackson Korakianitis** (Toronto, Canada). Public v1.0 release: [announcement on X](https://x.com/i/status/2134043716557967836).
