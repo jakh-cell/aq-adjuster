@@ -1,0 +1,4044 @@
+{
+  "description": "Compact derived table from the NASA SMAP/MSL telemetry archive: per-channel train envelopes and per-window TEST statistics. No raw telemetry is redistributed.",
+  "derived_from": {
+    "archive_url": "https://www.kaggle.com/api/v1/datasets/download/patrickfleith/nasa-anomaly-detection-dataset-smap-msl",
+    "archive_bytes": 86004011,
+    "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+    "labels_sha256": "057ce2d6c8875982bf4e5404aefea14efdcbce413d80826d2b737c95b59b7539",
+    "telemanom_commit": "2e6c5b6c3558e7835601519b7bdef37c649bdbdc"
+  },
+  "label_rows": 82,
+  "files_sha256": {
+    "data/data/test/A-1.npy": "7509b72cd170003c3135e12d1f4c67b263dc5be58aabedf12ed14e7561fe6dc2",
+    "data/data/test/A-2.npy": "48776d8e71a7d1b24d51adce4e21fc9aca968fea7aa1e06b073c4f219991311a",
+    "data/data/test/A-3.npy": "a0d169d1cdb6b5e6af41782c64d2fedb8d585312069fedd052e3294b4f526c85",
+    "data/data/test/A-4.npy": "311760674bd5dafdd05cc91c39123330e1ad3dcfeeadb93385756d15b2d69592",
+    "data/data/test/A-5.npy": "45290a92c44a1f6e77a7531ed4fdbbb9b98c4516a2f851694429b67cf5d650a8",
+    "data/data/test/A-6.npy": "cd72a62bc1758e487259988a4b93b31086a32ab48d0181a66f1af5cc1ce0e416",
+    "data/data/test/A-7.npy": "ef8212b614006f1c771e630de1778f3037f78b9f860bbf9a9422b8e147790d8c",
+    "data/data/test/A-8.npy": "16f318c276d5cead94e89c37773068511a35f34ea0830e25fdd3eb7f57cd5a71",
+    "data/data/test/A-9.npy": "0672a0de39d40511f289d157d81b9e74f6ebbee1bccf9ce23c704dc1baf69566",
+    "data/data/test/B-1.npy": "4d6b0b3f0e31efd04fafbf6fea70710196095d9f5773ed714d6f4668b423146a",
+    "data/data/test/C-1.npy": "ea8bf028555a09a45b5fd5003958c8500da46b12178c963186293db14e3c8aab",
+    "data/data/test/C-2.npy": "dca3a5cc07ec3899c2b9c6bc28a889d9872a670d08677065d39da1326c14c2b4",
+    "data/data/test/D-1.npy": "49ec824e3f887a59c012599acfc080471702ed3c2d243cc73dd8f8e2e1205711",
+    "data/data/test/D-11.npy": "e5703acb3633dc8285ed755d9b74d2e2a08fc00ebb9e04aba34e37fcf47231ed",
+    "data/data/test/D-12.npy": "5b6eb79d58d5017ff04b8bd0275c8e14915e272352f528646c63d7cef1d6598f",
+    "data/data/test/D-13.npy": "242836dc5c0f6ebe3e1256c66430219e5369e2c525435f4da4f9b7ff10dc24a1",
+    "data/data/test/D-14.npy": "65400342172e5a01f36c389bd85b8bedce410965e155a10cc600c3c3834d8bc7",
+    "data/data/test/D-15.npy": "0c5691a3fc17b87d06eb23548931ffa589a5f4bed608b6db40ac976cd5695acd",
+    "data/data/test/D-16.npy": "85d98f5b6223a10d5ac1c881872cd7c6b93f288236632c282093a41dbba31490",
+    "data/data/test/D-2.npy": "06233a61aabed60cf25a8d983182ef4d5673ee7dd6dd5337df76c9014f8e8080",
+    "data/data/test/D-3.npy": "81c676e4741b4047c4c9e88521ed09c6c5c0323e6ab78a06328323776a5492c3",
+    "data/data/test/D-4.npy": "cfd4a2d02f94983d92ac300cc4d88ce64bb5e497b18468d04cc102572e7f8a09",
+    "data/data/test/D-5.npy": "3840a275b0ac6d50ccb499d7d225a081ab44098c67abed5a91e5ce3534cc2ceb",
+    "data/data/test/D-6.npy": "16b49e76d9e9ee125159b841cde0e7d29b1f8bfe1cd64474cd886e1a5d41593f",
+    "data/data/test/D-7.npy": "3ac8e58d26b2fcd4f276a60ea15d24ad3306a7ea829f719d61752d4e3feae36f",
+    "data/data/test/D-8.npy": "a7e8cd34563f2e0c846afb0a0a87e5b7151c16e44e36376db2fe774f145b183d",
+    "data/data/test/D-9.npy": "ccf6c64b3cc2dd4bfb408d7225b3540f4a68de4be7808c12e642697b61f9bfbd",
+    "data/data/test/E-1.npy": "b3426072dcf0b153bc34acefc827e2a8933d1c3d86ae20674504ad1ad7000f86",
+    "data/data/test/E-10.npy": "d1d28e86edff75219683e0d18c5342fdc240fc17a263bee47065c7e7b03f6d49",
+    "data/data/test/E-11.npy": "7e92f952316e2996e6dad1595eff26fc88be8a37c026f11b6d55e4df27af7a81",
+    "data/data/test/E-12.npy": "d00acd9fb12fb9e97315d266963e8dedb051a29f8fa0bf3f4cdcc5f27c7029d1",
+    "data/data/test/E-13.npy": "e869a18acde867b1aca34a346d6e7158fe391cb46722619ea1e3ed0f3ffa3e65",
+    "data/data/test/E-2.npy": "47f7e5bafc9bbc8f4f3f3547f2e77f794ab24bcaaa9662c7020fd18c2384129b",
+    "data/data/test/E-3.npy": "86865b2a9b95eb854d7a75755d27001dc8337d0f24d45fcf4202b7dcd796f13c",
+    "data/data/test/E-4.npy": "d0e6cc6c43e986b49a1eea5c7b37efc0f15bf73b96b816a11d84b5755e28f750",
+    "data/data/test/E-5.npy": "e1d0d97f898c474cccf04c7ff9cb57e319a215bf2ef51c61302ba944c69d3ceb",
+    "data/data/test/E-6.npy": "cc791f2bb1b9ef88af2702eacf2265c4b9991eb2c224c8faffcdbe8fac53baa2",
+    "data/data/test/E-7.npy": "229a2fa46dc670b911e35fd939f4380eae71fd112c8e7957f0a30c2113afe408",
+    "data/data/test/E-8.npy": "75c44c1016aa13059013cb85bfca05289de9f7b844b9c0a0090a181fa420f713",
+    "data/data/test/E-9.npy": "567a05e4c2bf3b80778f9f2ddb2e310a3b48e48c01eb653b43dda22575dfb759",
+    "data/data/test/F-1.npy": "359a895d7be89c775c7e743a6bba889944bc173faee8d996b9ea3b0cf7a35dad",
+    "data/data/test/F-2.npy": "fad0245c5da022c75d0e8aba2b2dc6d3a7533acb1ec2531696aa2158fd22cb26",
+    "data/data/test/F-3.npy": "89594ed83d720ebb56cd72485eed1fdd64f4f405ad00ea2659f33d828f6fe915",
+    "data/data/test/F-4.npy": "6b9610c11604ecc64ee537533d7392b4337a0d50ef4bf9ae84783e7262fa9612",
+    "data/data/test/F-5.npy": "4ab308e3835547b8144acf8df136c9895ce759b30de0851fb23eca999877036e",
+    "data/data/test/F-7.npy": "8474d57429c8541ad5efd4635c8751e3d90fb1feeba3a4b94958cada77f90665",
+    "data/data/test/F-8.npy": "ebb950663e30ec91e52b6b422528bc4025563506af7fea6303eeabe5b2cd674e",
+    "data/data/test/G-1.npy": "1de5cba1063374e9ab488020d53a380a9a412e24f91b11ffb4361260aa240613",
+    "data/data/test/G-2.npy": "e32d52571233429743f9e30fb68682ece87408f2393c9d36d96e9e8238578cab",
+    "data/data/test/G-3.npy": "b6d8bd083551ae1c720df050f4b96ecba080e885833499fd8f0d20c7b89a74fc",
+    "data/data/test/G-4.npy": "f4ca6997c44f3eb2f407a0fa45dd7c236d4540e36b3ff2cafdd1d73900fa29d0",
+    "data/data/test/G-6.npy": "634a6702fd8132143ec49767774910a75f50e8962cedcce4e1b98e15d0e39579",
+    "data/data/test/G-7.npy": "51c434210b75beedb37304dcce9e68c4bce0cac4e1d52b0f70a13b59ea7b31ef",
+    "data/data/test/M-1.npy": "58e16675dc0bada099130d02bd29279ea20c764bf3415bb5adefd626ef94dd56",
+    "data/data/test/M-2.npy": "1bee2419bc4b5d9a7a71e830c1af5c98837ab31640da553f8f0d3eff9e86af49",
+    "data/data/test/M-3.npy": "3c43c068fddbf661c6e7cbd933f8b10adcef9cd446818a160ef7c62994fb3d3a",
+    "data/data/test/M-4.npy": "bac52a304556631942d5e548a4ecc1cbf3aae3409aeb5c8eaaf3126b1ae83ac2",
+    "data/data/test/M-5.npy": "e4d8cf724bf78d94daae0dc66d5f1a3023545229e15ab9aa3877c267a41b57b5",
+    "data/data/test/M-6.npy": "4138b2b33f919eb0791b0d2f5337f605bcfc533b07ed91015bfbbcda1c08a612",
+    "data/data/test/M-7.npy": "28f065fa569a5073eca60f99dd2d3dc93b449ed61e53e543d36e43392fd27bf1",
+    "data/data/test/P-1.npy": "5dbed44bbd0a643e5e3131578c233e73428c70cc678ea9727dde4f3a2da53ce1",
+    "data/data/test/P-10.npy": "2a34698f41fd1a16324f26d86a9443f3c633e7554f524e53d4773b40ca83a52a",
+    "data/data/test/P-11.npy": "dad84034fd7ad1b2dd4bcbdaefc345719c2fb1b1d3a7713257c612fc995ecc44",
+    "data/data/test/P-14.npy": "2a34698f41fd1a16324f26d86a9443f3c633e7554f524e53d4773b40ca83a52a",
+    "data/data/test/P-15.npy": "2284348ac1fc998b5aa76c5bbfbeff977f36b17f9602b6654dc65552b50954ae",
+    "data/data/test/P-2.npy": "b57b1730a3fea656a8ba9a35e4fc537501744c84c4408a0dbea14efe9375d4c9",
+    "data/data/test/P-3.npy": "e3193c5386eeef89e74f20dfda2125952ef95b621338bceed747a17c7ad334c5",
+    "data/data/test/P-4.npy": "a52c4146fef3a001cf4a878eca3c0738ea228ff23f97880607c1650e1e73a44e",
+    "data/data/test/P-7.npy": "4b253756e2e4d0283a6c83064ed5730558e345b3e6f85d1dc4018a7c1b655786",
+    "data/data/test/R-1.npy": "6bce84dddd243d5b82a7d47c42a3237b550564c28c7dcf92b11c58de1ca0d010",
+    "data/data/test/S-1.npy": "76dbe1a9717b1fc4e6e7119883c4ccdf984764a1e8599b225a4241b67d043652",
+    "data/data/test/S-2.npy": "fb9651f2d378bfceef7d694cbe3cb7eafd36b8113241da247b98da53caefaeea",
+    "data/data/test/T-1.npy": "570153ed8c8368cde8122f87ee1078eaf33ccaa972baf3e7ea81cc3a1ee41004",
+    "data/data/test/T-10.npy": "a016d5a63af0e6da283431bebdc34d92c55e28710ca699c50ebb15dfd46d3217",
+    "data/data/test/T-12.npy": "6848f4f7eec6c086862e0daf766617994935e265f2cd9bf229282609c13986bf",
+    "data/data/test/T-13.npy": "ebdf225ad1b21faf4c0c3013de07f1ab77cefd1329587421cfa424128b9433a6",
+    "data/data/test/T-2.npy": "6245ae92ccb55f3a9cffe6b28b05b1c8644b5ff6033f5f9017c89d485340c445",
+    "data/data/test/T-3.npy": "ee251c98320e7164f233b4a3f9f5e1a0f447ce6d4c70e6d402e9705ae3c06103",
+    "data/data/test/T-4.npy": "330499f248367f9bb3eae4eadc105fa9d44bfee3913a3d4b066f9dd3c43a4156",
+    "data/data/test/T-5.npy": "164cc73b9f82861959f61c54828c3ac70e6ffcc005b38c84a620c125106a6041",
+    "data/data/test/T-8.npy": "5778979c00621904c36f09bc432b462b87623b7ebc0255dcb4829895b2359b34",
+    "data/data/test/T-9.npy": "4746b631cc292906c2cbc3ede7d472268f2c799bca41e13f2b0253bf016617b4",
+    "data/data/train/A-1.npy": "ae426533f9d4c6247a5cc1eab89438fed8bf768b0a41d60d42f3a65a7ebc80b0",
+    "data/data/train/A-2.npy": "c31945b5a6dd5507b9d74862faf9c47ba58aca31bed6636b0e83e935ffbd5d78",
+    "data/data/train/A-3.npy": "eaabc3d4cc6fa14db1fb0b4f621d6b219889305df6a4cf30c20730a881c3b5f0",
+    "data/data/train/A-4.npy": "c48f4ad7a5813794c1a476267a5e4782217c7ec5fef8f95ae255c3db128f4def",
+    "data/data/train/A-5.npy": "86de2a5204c647da7db1921cdee0957c3cd2cc7778ab5424729210624847b178",
+    "data/data/train/A-6.npy": "f47ac31688c05ca59b84648a4885de290c531e035974c313fb74d79f582cd0ba",
+    "data/data/train/A-7.npy": "8ab669b686d13b61027edde2fa674de73952fc0d498b412a1195c70cf20af52e",
+    "data/data/train/A-8.npy": "517840a64e14f8e47081518a7ae8301cd4331b323e690beef3a163298d15b2e2",
+    "data/data/train/A-9.npy": "37e69be31c164c4c190eebeb26f14b1de14ff44beaee0637d1a4d612c1cafd6e",
+    "data/data/train/B-1.npy": "96a10612e976d21bd8301086c35f422a97d55738ee85d7e16a37768d0d6104a1",
+    "data/data/train/C-1.npy": "31fd0a2a44f5beac2c64e1484d5c96ea4adecdd1b52013775e215b01260975ee",
+    "data/data/train/C-2.npy": "5d05b47d790135de8d91ca2918d95892c3f52fbfa567fe5b637d51aaa8b91871",
+    "data/data/train/D-1.npy": "8ef3242bcbe3d3b1b1d4a635b3bf556a1d40281327b91aa5d52604bf3eaac9f6",
+    "data/data/train/D-11.npy": "805fbf974233e01837fbff8f55e43d5ec2ae4278221b49fb65e66db4ee9f448a",
+    "data/data/train/D-12.npy": "950f67a5fba71ce5f1dc1f6560f4c4cbfef88ff1702b6755a6d6677e9959f8c3",
+    "data/data/train/D-13.npy": "c667ac320263fb30d462dbdbd909966d821b9a609a08f2ca2f7fb635f6f6d87b",
+    "data/data/train/D-14.npy": "1021af01d1935e16507c7696275c16cda3056997780baa8d9d72997a157fd65d",
+    "data/data/train/D-15.npy": "18007d3503e9109d2c89e25e37ab4b8c652030d9e03dcde4f19b9a4d0496ab51",
+    "data/data/train/D-16.npy": "24f5d66a9158257c5b2595686f8888e50777427772b05a16f09470bdb7b5b577",
+    "data/data/train/D-2.npy": "5c794ba84fd1304faa79623a1f108549910a846cb17e77700d2f25a0112b8d96",
+    "data/data/train/D-3.npy": "7e6f12c26dfe7706734151e0b6f4e2a446f0aa9df800bc6b894477c7724a006c",
+    "data/data/train/D-4.npy": "c8e8fb80a31fe2fb0d181ba80a4f7590e4e17643dacc8f3adcac08c97d801daa",
+    "data/data/train/D-5.npy": "47622486ea1a1931fabcce70fc83b930e55f64e0872bcd86524bcf3fcefc4631",
+    "data/data/train/D-6.npy": "5219165cfc37c33cd4b7552de3bbe33c52996a42ed8b47e865645aba3e8250e4",
+    "data/data/train/D-7.npy": "4e6ae078370b1307e988a45b87e0b93a1df21b1b07ea1327955b3f5d3bde637a",
+    "data/data/train/D-8.npy": "57aa44aa6b07db647f074bbf56b2c67e5f7a6e4f4305787dd1b39ac2224ccd87",
+    "data/data/train/D-9.npy": "8e88aa864b0de99b9b04d19d5c2db07d9f8aebd0595076f8be7f98b7487ec942",
+    "data/data/train/E-1.npy": "adef4d2a83660467f41fdb1d586b63ced4ff59e5516f07e2efae824d9129a023",
+    "data/data/train/E-10.npy": "df543a47b41d33c52eefb7c320c3b03f0979d89ba2be29730601886d2b7cbf2d",
+    "data/data/train/E-11.npy": "34c59f1e07a46a971e0546014c248b03ecf7f6a38cdc81d34481165164aaa27c",
+    "data/data/train/E-12.npy": "8eaefcc79039f9c781bc66b2cc2933f97599d63dfdcad4fe4fb9b8170f28d27d",
+    "data/data/train/E-13.npy": "8544a2e2b737b6962d86daeb1046f7d864ec9221b7d3ec6d6bdcc2444c9deef7",
+    "data/data/train/E-2.npy": "8709cde1ac1d574fb0c85b2eb5c02c58dabed541aa3f90053adedd42c5ebaafb",
+    "data/data/train/E-3.npy": "611bed41517fcdc3ad6648f36d22026cf4877d3be542b498a96a42a9c34a08c6",
+    "data/data/train/E-4.npy": "d1046979a23e31d3da6563332c3e5eaa106d73d50729e3be04b7ef53ecbe139b",
+    "data/data/train/E-5.npy": "bc1b6ed3f1e939bb29899088ecc328cb7516487752a1c8668434de50932e8ee3",
+    "data/data/train/E-6.npy": "810daf92496572d7f2046e70a23109836e6b23bc0df1c9236dcc61015849376b",
+    "data/data/train/E-7.npy": "ae811efa8fce18d8bb99770929d3782e62cb0bd96bbbe37bb73f00e1c9104afc",
+    "data/data/train/E-8.npy": "b84fe984f4aa107444094cd3e1b6f10401420cdda1cd1e7dcf3bce65498b322d",
+    "data/data/train/E-9.npy": "91b75853f36b902e8b933682f031dd0552c365e5b9f2048d867c987a0b3206d0",
+    "data/data/train/F-1.npy": "9a769de4be510d19f39570c36a7ebf348da354d8d3a5bd014c0a37a26dfad00d",
+    "data/data/train/F-2.npy": "9a49936dd5450e6eca94e3f8652959d1d3cc106b877d315a2ec669c6fbc8b842",
+    "data/data/train/F-3.npy": "be15ed5bb3773df3eacb98e29b98bfa32b5b6f455da6a32b693176c1d6faf021",
+    "data/data/train/F-4.npy": "7dcf1bdd8a8b59a119b7b080a8b63a77a0a738723714402f20d9021bd4618bcb",
+    "data/data/train/F-5.npy": "3c79ee702010f82388b73bd537a84383d4dc22848b4c7aa4a2a3e0d6ac94102c",
+    "data/data/train/F-7.npy": "f1c908cad80a8bf6cb7117d736d1a22927522572ca7987128bc4f8419c886411",
+    "data/data/train/F-8.npy": "213ce7f2d28150b2df0e600b88f0574f9aaafafbe33449fae98470b99b0a9d8b",
+    "data/data/train/G-1.npy": "41ddb9a1a0615cb86803e147a612fcd5e8502d3e114096b3fd689e8be32f8cdf",
+    "data/data/train/G-2.npy": "8b44fdda45871023ee3b7a6eac9422f0727ccc2bd2c38bb42c89f62aaa018d42",
+    "data/data/train/G-3.npy": "98c574aca9cbfece2ff9b9fc23d58fe499c3df8ae91f51cacdb98608a31df4bf",
+    "data/data/train/G-4.npy": "416e2602798d4193b095f0f9432d446a4fcc655640994d98fc8c69fe23ffb57b",
+    "data/data/train/G-6.npy": "9e645aaf5e8e14d747265e838cc62b0d1f5ed2be830b6732c1e3d3f7c717d288",
+    "data/data/train/G-7.npy": "f11ec2989110630857b54a30750eca5a94a72e4e91c63671f16d61f04c85f455",
+    "data/data/train/M-1.npy": "453bfb0edbbdfd3654098a652fad3a49f07fde9242993078dbe8f1bae1751612",
+    "data/data/train/M-2.npy": "61b50d819aaa87f57ba8a90163c3fabf815e8c6a1f242ab60d410d5edd8f42fa",
+    "data/data/train/M-3.npy": "c48a3f877d939f604cad977aa259595726cbf34f0193e423285545f512c2b3f3",
+    "data/data/train/M-4.npy": "a21e75cebb452724be26f5ca5f463c2b86588bcac25217c4cae27d563a81b0d1",
+    "data/data/train/M-5.npy": "a8512b5b0edc1515539539fe93eb731bf7e2528d9322b39782bf1781f5ca66a6",
+    "data/data/train/M-6.npy": "681fab71a4c910ceddc519b96e00adbc31e53f485284a62cfae8de2eb5358f26",
+    "data/data/train/M-7.npy": "2d66222bfe39372470209a8d3e6f4aecd4e755fd18831cceb497c35e2a403405",
+    "data/data/train/P-1.npy": "78b6eec2b3cb1e6711d07ce994c7375de94b036d839c0f06fe258f446dff667a",
+    "data/data/train/P-10.npy": "b537ea82e001d9eaaa611ee41e79fdcc4d5a8387fd27392e65678cc4c808a692",
+    "data/data/train/P-11.npy": "f21060190cc1a10a9aa4f58b37b2a1b9af660622c4e488194afb16d7b56d08b9",
+    "data/data/train/P-14.npy": "183f77aa16a596485f05bf2f79b8f40fcd707d42a640eb37306a65f4c7672aa4",
+    "data/data/train/P-15.npy": "4a325d0b70aaa431f0c452472b5a30c3720b6881cd1c0bf4e7e73e821dc4c824",
+    "data/data/train/P-2.npy": "b4adeb290a095a1985d29dd6add5cf66952844168331ee8c94643079e05fbe9d",
+    "data/data/train/P-3.npy": "0046a883736324dcc63f91c942f7bc68a2c388168548ef9e9f57fc360a78ede1",
+    "data/data/train/P-4.npy": "3633cc3488ccabd80319c12f4abdf4e9190455fdf92c57980e9e2ed5ff0004a6",
+    "data/data/train/P-7.npy": "2aa7a74edcbde2d51383e401a726062ae1015ba51276c792ae26a6a2a0df1bda",
+    "data/data/train/R-1.npy": "116213e95e68274c79c9e5d2d69c27e4f42c566a105494d425080a1e00bef580",
+    "data/data/train/S-1.npy": "196c8413ba0319ea6366273b1d558c07d87c286425e1611768fcb95df37fb309",
+    "data/data/train/S-2.npy": "48844faca56f15e5a698f1c0eee114b544f3b87dcaa134b8f0327e025eeac131",
+    "data/data/train/T-1.npy": "cc96f9cb762742131748e009a58640887c6dac69032798e3f3a01447e10111b6",
+    "data/data/train/T-10.npy": "fcf468de5f0741543be2059087af77f4c7a0519d08f2de3121e31e3c0b3d373c",
+    "data/data/train/T-12.npy": "cd598282ee16a9f7cbed2ae6bfbfce489cabc2ea44ddd3391dc768d7276145d0",
+    "data/data/train/T-13.npy": "9f3d78fa06ddf72f26fc190e11d38a253c1e2b59a4fc0bd06633b98a010a4f86",
+    "data/data/train/T-2.npy": "2cb8f5405401e35f152569b434b73ab820fb70ccc2241b92e9bcac3e23d7cf12",
+    "data/data/train/T-3.npy": "a1cf66e4d13dfcf22e3ae14be5b5561ea534cff6f7761880a63b11753de0c855",
+    "data/data/train/T-4.npy": "d137cceeedfd2c0759b9217ccb15cb29d7c8c0458d2d2515f84f54d5f0655c4c",
+    "data/data/train/T-5.npy": "dee9cf73d88fedd63896b51c627880a5693645ba641806bbcfbae294e3e30376",
+    "data/data/train/T-8.npy": "ce4c1d993e283f4b4d9c85922fa4e384e2aa65091a9dc74739e9c733e374c465",
+    "data/data/train/T-9.npy": "11052bf6842a5d8b097a30cdcba1d14ad5a2d3a4ffac4864853eef6cb7206738",
+    "labeled_anomalies.csv": "057ce2d6c8875982bf4e5404aefea14efdcbce413d80826d2b737c95b59b7539"
+  },
+  "channels": [
+    {
+      "channel": "A-1",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        15
+      ],
+      "train_samples": 2880,
+      "test_samples": 8640,
+      "train_min": 0.999,
+      "train_max": 0.999,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 1.0,
+      "labeled_anomaly_samples": 85,
+      "anomaly_windows": [
+        {
+          "label_row": 15,
+          "start": 4690,
+          "end": 4774,
+          "class": "point",
+          "length": 85,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 0.490118,
+          "max_normalized_excess": 39.98,
+          "post_samples": 85,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 85,
+            "shortened": false,
+            "outside_fraction": 1.0,
+            "mean_normalized_excess": 0.02,
+            "max_normalized_excess": 0.02,
+            "post_samples": 85,
+            "post_outside_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-2",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        22
+      ],
+      "train_samples": 2648,
+      "test_samples": 7914,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 28,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 111,
+      "anomaly_windows": [
+        {
+          "label_row": 22,
+          "start": 4450,
+          "end": 4560,
+          "class": "contextual",
+          "length": 111,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 111,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 111,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 111,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-3",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        23
+      ],
+      "train_samples": 2736,
+      "test_samples": 8205,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 43,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 186,
+      "anomaly_windows": [
+        {
+          "label_row": 23,
+          "start": 4575,
+          "end": 4760,
+          "class": "contextual",
+          "length": 186,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 186,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 186,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 186,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-4",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        24
+      ],
+      "train_samples": 2690,
+      "test_samples": 8080,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 65,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 111,
+      "anomaly_windows": [
+        {
+          "label_row": 24,
+          "start": 4550,
+          "end": 4660,
+          "class": "contextual",
+          "length": 111,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 111,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 111,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 111,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-5",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        47
+      ],
+      "train_samples": 705,
+      "test_samples": 4693,
+      "train_min": -1.0,
+      "train_max": -0.999,
+      "scale": 0.05,
+      "train_distinct_values": 19,
+      "test_outside_fraction": 0.415939,
+      "labeled_anomaly_samples": 51,
+      "anomaly_windows": [
+        {
+          "label_row": 47,
+          "start": 2750,
+          "end": 2800,
+          "class": "point",
+          "length": 51,
+          "outside_fraction": 0.862745,
+          "mean_normalized_excess": 28.110528,
+          "max_normalized_excess": 39.98,
+          "post_samples": 51,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.313725,
+            "mean_normalized_excess": 0.00285,
+            "max_normalized_excess": 0.020465,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-6",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        48
+      ],
+      "train_samples": 682,
+      "test_samples": 4453,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 11,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 41,
+      "anomaly_windows": [
+        {
+          "label_row": 48,
+          "start": 1890,
+          "end": 1930,
+          "class": "point",
+          "length": 41,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 41,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 41,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 41,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-7",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        49
+      ],
+      "train_samples": 2879,
+      "test_samples": 8631,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 64,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 2401,
+      "anomaly_windows": [
+        {
+          "label_row": 49,
+          "start": 6200,
+          "end": 8600,
+          "class": "contextual",
+          "length": 2401,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 30,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 2401,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 2401,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-8",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        52
+      ],
+      "train_samples": 762,
+      "test_samples": 8375,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 34,
+      "test_outside_fraction": 0.000119,
+      "labeled_anomaly_samples": 3806,
+      "anomaly_windows": [
+        {
+          "label_row": 52,
+          "start": 4569,
+          "end": 8374,
+          "class": "contextual",
+          "length": 3806,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 3806,
+            "shortened": false,
+            "outside_fraction": 0.000263,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 763,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "A-9",
+      "spacecraft": "SMAP",
+      "channel_type": "A",
+      "labeled": true,
+      "label_rows": [
+        53
+      ],
+      "train_samples": 762,
+      "test_samples": 8434,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 289,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 3865,
+      "anomaly_windows": [
+        {
+          "label_row": 53,
+          "start": 4569,
+          "end": 8433,
+          "class": "contextual",
+          "length": 3865,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 3865,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 704,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "B-1",
+      "spacecraft": "SMAP",
+      "channel_type": "B",
+      "labeled": true,
+      "label_rows": [
+        42
+      ],
+      "train_samples": 2435,
+      "test_samples": 8044,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.368846,
+      "labeled_anomaly_samples": 71,
+      "anomaly_windows": [
+        {
+          "label_row": 42,
+          "start": 5060,
+          "end": 5130,
+          "class": "point",
+          "length": 71,
+          "outside_fraction": 0.760563,
+          "mean_normalized_excess": 30.422535,
+          "max_normalized_excess": 40.0,
+          "post_samples": 71,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 71,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 71,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "C-1",
+      "spacecraft": "MSL",
+      "channel_type": "C",
+      "labeled": true,
+      "label_rows": [
+        67
+      ],
+      "train_samples": 2158,
+      "test_samples": 2264,
+      "train_min": -1.0,
+      "train_max": 2.193448,
+      "scale": 3.193448,
+      "train_distinct_values": 630,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 312,
+      "anomaly_windows": [
+        {
+          "label_row": 67,
+          "start": 550,
+          "end": 750,
+          "class": "point",
+          "length": 201,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 201,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 201,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 201,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 67,
+          "start": 2100,
+          "end": 2210,
+          "class": "contextual",
+          "length": 111,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 53,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 111,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 111,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "C-2",
+      "spacecraft": "MSL",
+      "channel_type": "C",
+      "labeled": true,
+      "label_rows": [
+        68
+      ],
+      "train_samples": 764,
+      "test_samples": 2051,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.771819,
+      "labeled_anomaly_samples": 137,
+      "anomaly_windows": [
+        {
+          "label_row": 68,
+          "start": 290,
+          "end": 390,
+          "class": "point",
+          "length": 101,
+          "outside_fraction": 0.930693,
+          "mean_normalized_excess": 18.772403,
+          "max_normalized_excess": 36.918189,
+          "post_samples": 101,
+          "post_outside_fraction": 0.930693,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 68,
+          "start": 1540,
+          "end": 1575,
+          "class": "contextual",
+          "length": 36,
+          "outside_fraction": 0.916667,
+          "mean_normalized_excess": 3.950225,
+          "max_normalized_excess": 14.583002,
+          "post_samples": 36,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 36,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 36,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-1",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        16
+      ],
+      "train_samples": 2849,
+      "test_samples": 8509,
+      "train_min": -1.0,
+      "train_max": -0.579,
+      "scale": 0.421,
+      "train_distinct_values": 9,
+      "test_outside_fraction": 0.346104,
+      "labeled_anomaly_samples": 3259,
+      "anomaly_windows": [
+        {
+          "label_row": 16,
+          "start": 5250,
+          "end": 8508,
+          "class": "point",
+          "length": 3259,
+          "outside_fraction": 0.894139,
+          "mean_normalized_excess": 2.231482,
+          "max_normalized_excess": 3.750594,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 3259,
+            "shortened": false,
+            "outside_fraction": 0.006444,
+            "mean_normalized_excess": 0.000154,
+            "max_normalized_excess": 0.125141,
+            "post_samples": 1991,
+            "post_outside_fraction": 0.005023
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-11",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        40
+      ],
+      "train_samples": 2611,
+      "test_samples": 7431,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 15,
+      "test_outside_fraction": 0.009958,
+      "labeled_anomaly_samples": 61,
+      "anomaly_windows": [
+        {
+          "label_row": 40,
+          "start": 4270,
+          "end": 4330,
+          "class": "point",
+          "length": 61,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 61,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 61,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 61,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-12",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        41
+      ],
+      "train_samples": 312,
+      "test_samples": 7918,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 1.0,
+      "labeled_anomaly_samples": 2740,
+      "anomaly_windows": [
+        {
+          "label_row": 41,
+          "start": 5178,
+          "end": 7917,
+          "class": "point",
+          "length": 2740,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 18.25211,
+          "max_normalized_excess": 40.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 2740,
+            "shortened": false,
+            "outside_fraction": 1.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 2438,
+            "post_outside_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-13",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        50
+      ],
+      "train_samples": 1490,
+      "test_samples": 7663,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.335508,
+      "labeled_anomaly_samples": 161,
+      "anomaly_windows": [
+        {
+          "label_row": 50,
+          "start": 5070,
+          "end": 5230,
+          "class": "point",
+          "length": 161,
+          "outside_fraction": 0.863354,
+          "mean_normalized_excess": 23.354037,
+          "max_normalized_excess": 40.0,
+          "post_samples": 161,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 161,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 161,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-14",
+      "spacecraft": "MSL",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        73
+      ],
+      "train_samples": 3675,
+      "test_samples": 2625,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.070857,
+      "labeled_anomaly_samples": 222,
+      "anomaly_windows": [
+        {
+          "label_row": 73,
+          "start": 1630,
+          "end": 1650,
+          "class": "point",
+          "length": 21,
+          "outside_fraction": 0.52381,
+          "mean_normalized_excess": 17.959184,
+          "max_normalized_excess": 34.285714,
+          "post_samples": 21,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 21,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 21,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 73,
+          "start": 1800,
+          "end": 2000,
+          "class": "point",
+          "length": 201,
+          "outside_fraction": 0.870647,
+          "mean_normalized_excess": 34.825871,
+          "max_normalized_excess": 40.0,
+          "post_samples": 201,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 201,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 201,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-15",
+      "spacecraft": "MSL",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        78
+      ],
+      "train_samples": 2074,
+      "test_samples": 2158,
+      "train_min": -1.0,
+      "train_max": 1.191578,
+      "scale": 2.191578,
+      "train_distinct_values": 363,
+      "test_outside_fraction": 0.171455,
+      "labeled_anomaly_samples": 641,
+      "anomaly_windows": [
+        {
+          "label_row": 78,
+          "start": 1500,
+          "end": 2140,
+          "class": "point",
+          "length": 641,
+          "outside_fraction": 0.556942,
+          "mean_normalized_excess": 0.021845,
+          "max_normalized_excess": 0.084037,
+          "post_samples": 17,
+          "post_outside_fraction": 0.764706,
+          "matched_normal": {
+            "start": 0,
+            "length": 641,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 641,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-16",
+      "spacecraft": "MSL",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        79
+      ],
+      "train_samples": 1451,
+      "test_samples": 2191,
+      "train_min": -1.0,
+      "train_max": 1.00888,
+      "scale": 2.00888,
+      "train_distinct_values": 164,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 651,
+      "anomaly_windows": [
+        {
+          "label_row": 79,
+          "start": 600,
+          "end": 1250,
+          "class": "contextual",
+          "length": 651,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 651,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 1251,
+            "length": 651,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 289,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-2",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        19
+      ],
+      "train_samples": 2880,
+      "test_samples": 8595,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.442699,
+      "labeled_anomaly_samples": 4218,
+      "anomaly_windows": [
+        {
+          "label_row": 19,
+          "start": 4319,
+          "end": 8536,
+          "class": "point",
+          "length": 4218,
+          "outside_fraction": 0.902086,
+          "mean_normalized_excess": 36.083452,
+          "max_normalized_excess": 40.0,
+          "post_samples": 58,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 4218,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-3",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        20
+      ],
+      "train_samples": 2880,
+      "test_samples": 8640,
+      "train_min": -1.0,
+      "train_max": -0.97,
+      "scale": 0.05,
+      "train_distinct_values": 445,
+      "test_outside_fraction": 0.419444,
+      "labeled_anomaly_samples": 3276,
+      "anomaly_windows": [
+        {
+          "label_row": 20,
+          "start": 5225,
+          "end": 8500,
+          "class": "point",
+          "length": 3276,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 20.413415,
+          "max_normalized_excess": 38.10254,
+          "post_samples": 139,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 3276,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1949,
+            "post_outside_fraction": 0.107234
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-4",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        21
+      ],
+      "train_samples": 2833,
+      "test_samples": 8473,
+      "train_min": -1.0,
+      "train_max": -0.97,
+      "scale": 0.05,
+      "train_distinct_values": 8,
+      "test_outside_fraction": 0.384279,
+      "labeled_anomaly_samples": 3248,
+      "anomaly_windows": [
+        {
+          "label_row": 21,
+          "start": 5225,
+          "end": 8472,
+          "class": "point",
+          "length": 3248,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 21.140949,
+          "max_normalized_excess": 39.4,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 3248,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1977,
+            "post_outside_fraction": 0.004047
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-5",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        27
+      ],
+      "train_samples": 2561,
+      "test_samples": 7628,
+      "train_min": 0.999,
+      "train_max": 1.0,
+      "scale": 0.05,
+      "train_distinct_values": 104,
+      "test_outside_fraction": 0.999476,
+      "labeled_anomaly_samples": 51,
+      "anomaly_windows": [
+        {
+          "label_row": 27,
+          "start": 4800,
+          "end": 4850,
+          "class": "point",
+          "length": 51,
+          "outside_fraction": 0.921569,
+          "mean_normalized_excess": 36.823322,
+          "max_normalized_excess": 39.98,
+          "post_samples": 51,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 1.0,
+            "mean_normalized_excess": 39.958493,
+            "max_normalized_excess": 39.974507,
+            "post_samples": 51,
+            "post_outside_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-6",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        28
+      ],
+      "train_samples": 2594,
+      "test_samples": 7884,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 155,
+      "test_outside_fraction": 0.001142,
+      "labeled_anomaly_samples": 81,
+      "anomaly_windows": [
+        {
+          "label_row": 28,
+          "start": 4870,
+          "end": 4950,
+          "class": "point",
+          "length": 81,
+          "outside_fraction": 0.111111,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 81,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 81,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 81,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-7",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        29
+      ],
+      "train_samples": 2583,
+      "test_samples": 7642,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.340748,
+      "labeled_anomaly_samples": 2702,
+      "anomaly_windows": [
+        {
+          "label_row": 29,
+          "start": 4940,
+          "end": 7641,
+          "class": "point",
+          "length": 2702,
+          "outside_fraction": 0.963731,
+          "mean_normalized_excess": 20.930792,
+          "max_normalized_excess": 40.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 2702,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 2238,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-8",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        35
+      ],
+      "train_samples": 2602,
+      "test_samples": 7874,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.000127,
+      "labeled_anomaly_samples": 51,
+      "anomaly_windows": [
+        {
+          "label_row": 35,
+          "start": 4370,
+          "end": 4420,
+          "class": "point",
+          "length": 51,
+          "outside_fraction": 0.019608,
+          "mean_normalized_excess": 0.784314,
+          "max_normalized_excess": 40.0,
+          "post_samples": 51,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "D-9",
+      "spacecraft": "SMAP",
+      "channel_type": "D",
+      "labeled": true,
+      "label_rows": [
+        36
+      ],
+      "train_samples": 2583,
+      "test_samples": 7406,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.123413,
+      "labeled_anomaly_samples": 1156,
+      "anomaly_windows": [
+        {
+          "label_row": 36,
+          "start": 6250,
+          "end": 7405,
+          "class": "point",
+          "length": 1156,
+          "outside_fraction": 0.790657,
+          "mean_normalized_excess": 31.626298,
+          "max_normalized_excess": 40.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 1156,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1156,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-1",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        2
+      ],
+      "train_samples": 2880,
+      "test_samples": 8516,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 508,
+      "anomaly_windows": [
+        {
+          "label_row": 2,
+          "start": 5000,
+          "end": 5030,
+          "class": "contextual",
+          "length": 31,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 31,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 31,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 31,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 2,
+          "start": 5610,
+          "end": 6086,
+          "class": "contextual",
+          "length": 477,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 477,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 477,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 477,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-10",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        11
+      ],
+      "train_samples": 2880,
+      "test_samples": 8505,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 3,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 322,
+      "anomaly_windows": [
+        {
+          "label_row": 11,
+          "start": 5000,
+          "end": 5050,
+          "class": "contextual",
+          "length": 51,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 51,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 11,
+          "start": 5601,
+          "end": 5871,
+          "class": "contextual",
+          "length": 271,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 271,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 271,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 271,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-11",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        12
+      ],
+      "train_samples": 2880,
+      "test_samples": 8514,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 5,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 295,
+      "anomaly_windows": [
+        {
+          "label_row": 12,
+          "start": 5000,
+          "end": 5050,
+          "class": "contextual",
+          "length": 51,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 51,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 12,
+          "start": 5614,
+          "end": 5857,
+          "class": "contextual",
+          "length": 244,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 244,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 244,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 244,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-12",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        13
+      ],
+      "train_samples": 2880,
+      "test_samples": 8512,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 583,
+      "anomaly_windows": [
+        {
+          "label_row": 13,
+          "start": 5000,
+          "end": 5050,
+          "class": "contextual",
+          "length": 51,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 51,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 13,
+          "start": 5610,
+          "end": 6141,
+          "class": "contextual",
+          "length": 532,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 532,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 532,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 532,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-13",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        14
+      ],
+      "train_samples": 2880,
+      "test_samples": 8640,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 336,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 264,
+      "anomaly_windows": [
+        {
+          "label_row": 14,
+          "start": 5309,
+          "end": 5410,
+          "class": "contextual",
+          "length": 102,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 102,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 102,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 102,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 14,
+          "start": 5600,
+          "end": 5640,
+          "class": "contextual",
+          "length": 41,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 41,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 41,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 41,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 14,
+          "start": 6449,
+          "end": 6569,
+          "class": "contextual",
+          "length": 121,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 121,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 121,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 121,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-2",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        3
+      ],
+      "train_samples": 2880,
+      "test_samples": 8532,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 24,
+      "test_outside_fraction": 0.001992,
+      "labeled_anomaly_samples": 1398,
+      "anomaly_windows": [
+        {
+          "label_row": 3,
+          "start": 5598,
+          "end": 6995,
+          "class": "point",
+          "length": 1398,
+          "outside_fraction": 0.01216,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 1398,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 1398,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1398,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-3",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        4
+      ],
+      "train_samples": 2880,
+      "test_samples": 8307,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 25,
+      "test_outside_fraction": 0.002167,
+      "labeled_anomaly_samples": 3213,
+      "anomaly_windows": [
+        {
+          "label_row": 4,
+          "start": 5094,
+          "end": 8306,
+          "class": "point",
+          "length": 3213,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 3213,
+            "shortened": false,
+            "outside_fraction": 0.005602,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1881,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-4",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        5
+      ],
+      "train_samples": 2880,
+      "test_samples": 8354,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 197,
+      "test_outside_fraction": 0.00012,
+      "labeled_anomaly_samples": 2812,
+      "anomaly_windows": [
+        {
+          "label_row": 5,
+          "start": 5450,
+          "end": 8261,
+          "class": "point",
+          "length": 2812,
+          "outside_fraction": 0.000356,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 92,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 2812,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 2638,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-5",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        6
+      ],
+      "train_samples": 2880,
+      "test_samples": 8294,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 321,
+      "anomaly_windows": [
+        {
+          "label_row": 6,
+          "start": 5600,
+          "end": 5920,
+          "class": "point",
+          "length": 321,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 321,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 321,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 321,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-6",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        7
+      ],
+      "train_samples": 2880,
+      "test_samples": 8300,
+      "train_min": 0.99,
+      "train_max": 1.0,
+      "scale": 0.05,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.001446,
+      "labeled_anomaly_samples": 66,
+      "anomaly_windows": [
+        {
+          "label_row": 7,
+          "start": 5610,
+          "end": 5675,
+          "class": "point",
+          "length": 66,
+          "outside_fraction": 0.181818,
+          "mean_normalized_excess": 7.236364,
+          "max_normalized_excess": 39.8,
+          "post_samples": 66,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 66,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 66,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-7",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        8
+      ],
+      "train_samples": 2769,
+      "test_samples": 8310,
+      "train_min": -1.0,
+      "train_max": -0.827,
+      "scale": 0.173,
+      "train_distinct_values": 28,
+      "test_outside_fraction": 0.004934,
+      "labeled_anomaly_samples": 281,
+      "anomaly_windows": [
+        {
+          "label_row": 8,
+          "start": 5394,
+          "end": 5674,
+          "class": "point",
+          "length": 281,
+          "outside_fraction": 0.13879,
+          "mean_normalized_excess": 0.99442,
+          "max_normalized_excess": 10.560694,
+          "post_samples": 281,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 281,
+            "shortened": false,
+            "outside_fraction": 0.003559,
+            "mean_normalized_excess": 0.00019,
+            "max_normalized_excess": 0.053492,
+            "post_samples": 281,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-8",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        9
+      ],
+      "train_samples": 2880,
+      "test_samples": 8532,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 18,
+      "test_outside_fraction": 0.001172,
+      "labeled_anomaly_samples": 623,
+      "anomaly_windows": [
+        {
+          "label_row": 9,
+          "start": 5400,
+          "end": 6022,
+          "class": "point",
+          "length": 623,
+          "outside_fraction": 0.016051,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 623,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 623,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 623,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "E-9",
+      "spacecraft": "SMAP",
+      "channel_type": "E",
+      "labeled": true,
+      "label_rows": [
+        10
+      ],
+      "train_samples": 2880,
+      "test_samples": 8302,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 11,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 351,
+      "anomaly_windows": [
+        {
+          "label_row": 10,
+          "start": 5550,
+          "end": 5900,
+          "class": "point",
+          "length": 351,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 351,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 351,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 351,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-1",
+      "spacecraft": "SMAP",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        30
+      ],
+      "train_samples": 2869,
+      "test_samples": 8584,
+      "train_min": -0.34,
+      "train_max": 1.0,
+      "scale": 1.34,
+      "train_distinct_values": 2864,
+      "test_outside_fraction": 0.010485,
+      "labeled_anomaly_samples": 101,
+      "anomaly_windows": [
+        {
+          "label_row": 30,
+          "start": 5392,
+          "end": 5492,
+          "class": "point",
+          "length": 101,
+          "outside_fraction": 0.029703,
+          "mean_normalized_excess": 0.00491,
+          "max_normalized_excess": 0.492537,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.009901
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-2",
+      "spacecraft": "SMAP",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        37
+      ],
+      "train_samples": 2861,
+      "test_samples": 8626,
+      "train_min": -0.54,
+      "train_max": 0.5,
+      "scale": 1.04,
+      "train_distinct_values": 2857,
+      "test_outside_fraction": 0.367957,
+      "labeled_anomaly_samples": 2957,
+      "anomaly_windows": [
+        {
+          "label_row": 37,
+          "start": 5669,
+          "end": 8625,
+          "class": "point",
+          "length": 2957,
+          "outside_fraction": 0.658776,
+          "mean_normalized_excess": 0.044467,
+          "max_normalized_excess": 0.480769,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 2957,
+            "shortened": false,
+            "outside_fraction": 0.218803,
+            "mean_normalized_excess": 0.000554,
+            "max_normalized_excess": 0.008787,
+            "post_samples": 2712,
+            "post_outside_fraction": 0.213496
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-3",
+      "spacecraft": "SMAP",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        54
+      ],
+      "train_samples": 2880,
+      "test_samples": 8376,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2880,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 41,
+      "anomaly_windows": [
+        {
+          "label_row": 54,
+          "start": 5600,
+          "end": 5640,
+          "class": "contextual",
+          "length": 41,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 41,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 41,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 41,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-4",
+      "spacecraft": "MSL",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        71
+      ],
+      "train_samples": 2244,
+      "test_samples": 3422,
+      "train_min": -1.0,
+      "train_max": 0.754516,
+      "scale": 1.754516,
+      "train_distinct_values": 1942,
+      "test_outside_fraction": 0.049679,
+      "labeled_anomaly_samples": 71,
+      "anomaly_windows": [
+        {
+          "label_row": 71,
+          "start": 2700,
+          "end": 2770,
+          "class": "point",
+          "length": 71,
+          "outside_fraction": 0.366197,
+          "mean_normalized_excess": 0.021437,
+          "max_normalized_excess": 0.067302,
+          "post_samples": 71,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 71,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 71,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-5",
+      "spacecraft": "MSL",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        72
+      ],
+      "train_samples": 2598,
+      "test_samples": 3922,
+      "train_min": -1.116378,
+      "train_max": 4.162651,
+      "scale": 5.279029,
+      "train_distinct_values": 2383,
+      "test_outside_fraction": 0.020653,
+      "labeled_anomaly_samples": 151,
+      "anomaly_windows": [
+        {
+          "label_row": 72,
+          "start": 3550,
+          "end": 3700,
+          "class": "point",
+          "length": 151,
+          "outside_fraction": 0.536424,
+          "mean_normalized_excess": 0.236559,
+          "max_normalized_excess": 0.528831,
+          "post_samples": 151,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 151,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 151,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-7",
+      "spacecraft": "MSL",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        62
+      ],
+      "train_samples": 2511,
+      "test_samples": 5054,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 56,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 423,
+      "anomaly_windows": [
+        {
+          "label_row": 62,
+          "start": 1250,
+          "end": 1450,
+          "class": "contextual",
+          "length": 201,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 201,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 201,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 201,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 62,
+          "start": 2670,
+          "end": 2790,
+          "class": "contextual",
+          "length": 121,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 121,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 121,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 121,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 62,
+          "start": 3325,
+          "end": 3425,
+          "class": "contextual",
+          "length": 101,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "F-8",
+      "spacecraft": "MSL",
+      "channel_type": "F",
+      "labeled": true,
+      "label_rows": [
+        81
+      ],
+      "train_samples": 3342,
+      "test_samples": 2487,
+      "train_min": -1.0,
+      "train_max": 1.130435,
+      "scale": 2.130435,
+      "train_distinct_values": 50,
+      "test_outside_fraction": 0.000804,
+      "labeled_anomaly_samples": 537,
+      "anomaly_windows": [
+        {
+          "label_row": 81,
+          "start": 1950,
+          "end": 2486,
+          "class": "contextual",
+          "length": 537,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 537,
+            "shortened": false,
+            "outside_fraction": 0.003724,
+            "mean_normalized_excess": 0.000228,
+            "max_normalized_excess": 0.081633,
+            "post_samples": 537,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "G-1",
+      "spacecraft": "SMAP",
+      "channel_type": "G",
+      "labeled": true,
+      "label_rows": [
+        25
+      ],
+      "train_samples": 2820,
+      "test_samples": 8469,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2773,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 121,
+      "anomaly_windows": [
+        {
+          "label_row": 25,
+          "start": 4770,
+          "end": 4890,
+          "class": "contextual",
+          "length": 121,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 121,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 121,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 121,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "G-2",
+      "spacecraft": "SMAP",
+      "channel_type": "G",
+      "labeled": true,
+      "label_rows": [
+        26
+      ],
+      "train_samples": 2478,
+      "test_samples": 7361,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.000136,
+      "labeled_anomaly_samples": 41,
+      "anomaly_windows": [
+        {
+          "label_row": 26,
+          "start": 4030,
+          "end": 4070,
+          "class": "point",
+          "length": 41,
+          "outside_fraction": 0.02439,
+          "mean_normalized_excess": 0.97561,
+          "max_normalized_excess": 40.0,
+          "post_samples": 41,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 41,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 41,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "G-3",
+      "spacecraft": "SMAP",
+      "channel_type": "G",
+      "labeled": true,
+      "label_rows": [
+        32
+      ],
+      "train_samples": 2624,
+      "test_samples": 7907,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.000126,
+      "labeled_anomaly_samples": 51,
+      "anomaly_windows": [
+        {
+          "label_row": 32,
+          "start": 4200,
+          "end": 4250,
+          "class": "point",
+          "length": 51,
+          "outside_fraction": 0.019608,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 51,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "G-4",
+      "spacecraft": "SMAP",
+      "channel_type": "G",
+      "labeled": true,
+      "label_rows": [
+        38
+      ],
+      "train_samples": 2551,
+      "test_samples": 7632,
+      "train_min": 0.98,
+      "train_max": 1.0,
+      "scale": 0.05,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.000262,
+      "labeled_anomaly_samples": 31,
+      "anomaly_windows": [
+        {
+          "label_row": 38,
+          "start": 4690,
+          "end": 4720,
+          "class": "point",
+          "length": 31,
+          "outside_fraction": 0.064516,
+          "mean_normalized_excess": 2.554839,
+          "max_normalized_excess": 39.6,
+          "post_samples": 31,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 31,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 31,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "G-6",
+      "spacecraft": "SMAP",
+      "channel_type": "G",
+      "labeled": true,
+      "label_rows": [
+        43
+      ],
+      "train_samples": 2881,
+      "test_samples": 8640,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2881,
+      "test_outside_fraction": 0.000116,
+      "labeled_anomaly_samples": 101,
+      "anomaly_windows": [
+        {
+          "label_row": 43,
+          "start": 5600,
+          "end": 5700,
+          "class": "point",
+          "length": 101,
+          "outside_fraction": 0.009901,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "G-7",
+      "spacecraft": "SMAP",
+      "channel_type": "G",
+      "labeled": true,
+      "label_rows": [
+        44
+      ],
+      "train_samples": 2446,
+      "test_samples": 8029,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 3,
+      "test_outside_fraction": 0.001495,
+      "labeled_anomaly_samples": 268,
+      "anomaly_windows": [
+        {
+          "label_row": 44,
+          "start": 3650,
+          "end": 3750,
+          "class": "contextual",
+          "length": 101,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 44,
+          "start": 5050,
+          "end": 5100,
+          "class": "point",
+          "length": 51,
+          "outside_fraction": 0.235294,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 51,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 51,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 51,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 44,
+          "start": 7560,
+          "end": 7675,
+          "class": "contextual",
+          "length": 116,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 116,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 116,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 116,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-1",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        56
+      ],
+      "train_samples": 2209,
+      "test_samples": 2277,
+      "train_min": -0.916094,
+      "train_max": 2.492298,
+      "scale": 3.408392,
+      "train_distinct_values": 1183,
+      "test_outside_fraction": 0.168643,
+      "labeled_anomaly_samples": 1141,
+      "anomaly_windows": [
+        {
+          "label_row": 56,
+          "start": 1110,
+          "end": 2250,
+          "class": "contextual",
+          "length": 1141,
+          "outside_fraction": 0.023663,
+          "mean_normalized_excess": 0.00035,
+          "max_normalized_excess": 0.024618,
+          "post_samples": 26,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 1110,
+            "shortened": true,
+            "outside_fraction": 0.321622,
+            "mean_normalized_excess": 0.005713,
+            "max_normalized_excess": 0.047055,
+            "post_samples": 0,
+            "post_outside_fraction": null
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-2",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        57
+      ],
+      "train_samples": 2208,
+      "test_samples": 2277,
+      "train_min": -1.210726,
+      "train_max": 0.886325,
+      "scale": 2.097051,
+      "train_distinct_values": 1243,
+      "test_outside_fraction": 0.275801,
+      "labeled_anomaly_samples": 1141,
+      "anomaly_windows": [
+        {
+          "label_row": 57,
+          "start": 1110,
+          "end": 2250,
+          "class": "contextual",
+          "length": 1141,
+          "outside_fraction": 0.545136,
+          "mean_normalized_excess": 0.033242,
+          "max_normalized_excess": 0.214087,
+          "post_samples": 26,
+          "post_outside_fraction": 0.153846,
+          "matched_normal": {
+            "start": 0,
+            "length": 1110,
+            "shortened": true,
+            "outside_fraction": 0.001802,
+            "mean_normalized_excess": 6e-06,
+            "max_normalized_excess": 0.004723,
+            "post_samples": 0,
+            "post_outside_fraction": null
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-3",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        63
+      ],
+      "train_samples": 2037,
+      "test_samples": 2127,
+      "train_min": -1.477217,
+      "train_max": 1.000071,
+      "scale": 2.477287,
+      "train_distinct_values": 396,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 251,
+      "anomaly_windows": [
+        {
+          "label_row": 63,
+          "start": 1250,
+          "end": 1500,
+          "class": "contextual",
+          "length": 251,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 251,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 251,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 251,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-4",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        64
+      ],
+      "train_samples": 2076,
+      "test_samples": 2038,
+      "train_min": -1.465464,
+      "train_max": 1.000005,
+      "scale": 2.465469,
+      "train_distinct_values": 400,
+      "test_outside_fraction": 0.001472,
+      "labeled_anomaly_samples": 251,
+      "anomaly_windows": [
+        {
+          "label_row": 64,
+          "start": 1250,
+          "end": 1500,
+          "class": "contextual",
+          "length": 251,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 251,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 251,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 251,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-5",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        65
+      ],
+      "train_samples": 2032,
+      "test_samples": 2303,
+      "train_min": -1.255006,
+      "train_max": 0.981588,
+      "scale": 2.236594,
+      "train_distinct_values": 728,
+      "test_outside_fraction": 0.015198,
+      "labeled_anomaly_samples": 301,
+      "anomaly_windows": [
+        {
+          "label_row": 65,
+          "start": 1250,
+          "end": 1550,
+          "class": "contextual",
+          "length": 301,
+          "outside_fraction": 0.116279,
+          "mean_normalized_excess": 0.002767,
+          "max_normalized_excess": 0.050791,
+          "post_samples": 301,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 301,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 301,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-6",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        55
+      ],
+      "train_samples": 1565,
+      "test_samples": 2049,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.507077,
+      "labeled_anomaly_samples": 181,
+      "anomaly_windows": [
+        {
+          "label_row": 55,
+          "start": 1850,
+          "end": 2030,
+          "class": "point",
+          "length": 181,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 2447.155443,
+          "max_normalized_excess": 5182.162162,
+          "post_samples": 18,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 181,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 181,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "M-7",
+      "spacecraft": "MSL",
+      "channel_type": "M",
+      "labeled": true,
+      "label_rows": [
+        80
+      ],
+      "train_samples": 1587,
+      "test_samples": 2156,
+      "train_min": -1.002024,
+      "train_max": 0.403249,
+      "scale": 1.405274,
+      "train_distinct_values": 35,
+      "test_outside_fraction": 0.023655,
+      "labeled_anomaly_samples": 101,
+      "anomaly_windows": [
+        {
+          "label_row": 80,
+          "start": 940,
+          "end": 1040,
+          "class": "point",
+          "length": 101,
+          "outside_fraction": 0.475248,
+          "mean_normalized_excess": 0.198588,
+          "max_normalized_excess": 0.424651,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-1",
+      "spacecraft": "SMAP",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        0
+      ],
+      "train_samples": 2872,
+      "test_samples": 8505,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 2238,
+      "test_outside_fraction": 0.000118,
+      "labeled_anomaly_samples": 751,
+      "anomaly_windows": [
+        {
+          "label_row": 0,
+          "start": 2149,
+          "end": 2349,
+          "class": "contextual",
+          "length": 201,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 201,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 201,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 201,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 0,
+          "start": 3539,
+          "end": 3779,
+          "class": "contextual",
+          "length": 241,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 241,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 241,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 241,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 0,
+          "start": 4536,
+          "end": 4844,
+          "class": "contextual",
+          "length": 309,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 309,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 309,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 309,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-10",
+      "spacecraft": "MSL",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        59
+      ],
+      "train_samples": 4308,
+      "test_samples": 6100,
+      "train_min": 0.985882,
+      "train_max": 1.001129,
+      "scale": 0.05,
+      "train_distinct_values": 39,
+      "test_outside_fraction": 0.243115,
+      "labeled_anomaly_samples": 131,
+      "anomaly_windows": [
+        {
+          "label_row": 59,
+          "start": 4590,
+          "end": 4720,
+          "class": "point",
+          "length": 131,
+          "outside_fraction": 0.793893,
+          "mean_normalized_excess": 14.936096,
+          "max_normalized_excess": 39.717634,
+          "post_samples": 131,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 131,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 131,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-11",
+      "spacecraft": "MSL",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        77
+      ],
+      "train_samples": 3969,
+      "test_samples": 3535,
+      "train_min": 0.322592,
+      "train_max": 0.997775,
+      "scale": 0.675184,
+      "train_distinct_values": 2412,
+      "test_outside_fraction": 0.008769,
+      "labeled_anomaly_samples": 228,
+      "anomaly_windows": [
+        {
+          "label_row": 77,
+          "start": 1238,
+          "end": 1344,
+          "class": "point",
+          "length": 107,
+          "outside_fraction": 0.261682,
+          "mean_normalized_excess": 0.047535,
+          "max_normalized_excess": 0.441118,
+          "post_samples": 107,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 107,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 107,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 77,
+          "start": 1778,
+          "end": 1898,
+          "class": "point",
+          "length": 121,
+          "outside_fraction": 0.008264,
+          "mean_normalized_excess": 0.016189,
+          "max_normalized_excess": 1.958863,
+          "post_samples": 121,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 121,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 121,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-14",
+      "spacecraft": "MSL",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        75
+      ],
+      "train_samples": 2880,
+      "test_samples": 6100,
+      "train_min": 0.999,
+      "train_max": 1.0,
+      "scale": 0.05,
+      "train_distinct_values": 36,
+      "test_outside_fraction": 0.999836,
+      "labeled_anomaly_samples": 181,
+      "anomaly_windows": [
+        {
+          "label_row": 75,
+          "start": 4575,
+          "end": 4755,
+          "class": "point",
+          "length": 181,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 18.02938,
+          "max_normalized_excess": 39.98,
+          "post_samples": 181,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 181,
+            "shortened": false,
+            "outside_fraction": 1.0,
+            "mean_normalized_excess": 0.104772,
+            "max_normalized_excess": 0.14942,
+            "post_samples": 181,
+            "post_outside_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-15",
+      "spacecraft": "MSL",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        66
+      ],
+      "train_samples": 3682,
+      "test_samples": 2856,
+      "train_min": 0.730839,
+      "train_max": 1.00522,
+      "scale": 0.27438,
+      "train_distinct_values": 760,
+      "test_outside_fraction": 0.510854,
+      "labeled_anomaly_samples": 21,
+      "anomaly_windows": [
+        {
+          "label_row": 66,
+          "start": 1390,
+          "end": 1410,
+          "class": "point",
+          "length": 21,
+          "outside_fraction": 0.666667,
+          "mean_normalized_excess": 4.169097,
+          "max_normalized_excess": 6.263792,
+          "post_samples": 21,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 21,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 21,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-2",
+      "spacecraft": "SMAP",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        17,
+        51
+      ],
+      "train_samples": 2821,
+      "test_samples": 8209,
+      "train_min": -1.0,
+      "train_max": -0.84,
+      "scale": 0.16,
+      "train_distinct_values": 33,
+      "test_outside_fraction": 0.076258,
+      "labeled_anomaly_samples": 1276,
+      "anomaly_windows": [
+        {
+          "label_row": 51,
+          "start": 5300,
+          "end": 6420,
+          "class": "point",
+          "length": 1121,
+          "outside_fraction": 0.484389,
+          "mean_normalized_excess": 3.64816,
+          "max_normalized_excess": 11.5,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 1121,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1121,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 17,
+          "start": 5350,
+          "end": 6575,
+          "class": "point",
+          "length": 1226,
+          "outside_fraction": 0.448613,
+          "mean_normalized_excess": 3.329379,
+          "max_normalized_excess": 11.5,
+          "post_samples": 1226,
+          "post_outside_fraction": 0.042414,
+          "matched_normal": {
+            "start": 0,
+            "length": 1226,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1226,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-3",
+      "spacecraft": "SMAP",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        18
+      ],
+      "train_samples": 2855,
+      "test_samples": 8493,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 34,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 1336,
+      "anomaly_windows": [
+        {
+          "label_row": 18,
+          "start": 5401,
+          "end": 6736,
+          "class": "point",
+          "length": 1336,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 1336,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 1336,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1336,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-4",
+      "spacecraft": "SMAP",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        31
+      ],
+      "train_samples": 2609,
+      "test_samples": 7783,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.001927,
+      "labeled_anomaly_samples": 443,
+      "anomaly_windows": [
+        {
+          "label_row": 31,
+          "start": 950,
+          "end": 1080,
+          "class": "point",
+          "length": 131,
+          "outside_fraction": 0.045802,
+          "mean_normalized_excess": 1.832061,
+          "max_normalized_excess": 40.0,
+          "post_samples": 131,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 131,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 131,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 31,
+          "start": 2150,
+          "end": 2350,
+          "class": "point",
+          "length": 201,
+          "outside_fraction": 0.034826,
+          "mean_normalized_excess": 1.393035,
+          "max_normalized_excess": 40.0,
+          "post_samples": 201,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 201,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 201,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 31,
+          "start": 4770,
+          "end": 4880,
+          "class": "point",
+          "length": 111,
+          "outside_fraction": 0.018018,
+          "mean_normalized_excess": 0.720721,
+          "max_normalized_excess": 40.0,
+          "post_samples": 111,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 111,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 111,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "P-7",
+      "spacecraft": "SMAP",
+      "channel_type": "P",
+      "labeled": true,
+      "label_rows": [
+        45
+      ],
+      "train_samples": 2853,
+      "test_samples": 8071,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 36,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 1651,
+      "anomaly_windows": [
+        {
+          "label_row": 45,
+          "start": 4950,
+          "end": 6600,
+          "class": "contextual",
+          "length": 1651,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 1470,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 1651,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1651,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "R-1",
+      "spacecraft": "SMAP",
+      "channel_type": "R",
+      "labeled": true,
+      "label_rows": [
+        46
+      ],
+      "train_samples": 2874,
+      "test_samples": 7244,
+      "train_min": 0.999,
+      "train_max": 0.999,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 1.0,
+      "labeled_anomaly_samples": 81,
+      "anomaly_windows": [
+        {
+          "label_row": 46,
+          "start": 4510,
+          "end": 4590,
+          "class": "point",
+          "length": 81,
+          "outside_fraction": 1.0,
+          "mean_normalized_excess": 0.513333,
+          "max_normalized_excess": 39.98,
+          "post_samples": 81,
+          "post_outside_fraction": 1.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 81,
+            "shortened": false,
+            "outside_fraction": 1.0,
+            "mean_normalized_excess": 0.02,
+            "max_normalized_excess": 0.02,
+            "post_samples": 81,
+            "post_outside_fraction": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "S-1",
+      "spacecraft": "SMAP",
+      "channel_type": "S",
+      "labeled": true,
+      "label_rows": [
+        1
+      ],
+      "train_samples": 2818,
+      "test_samples": 7331,
+      "train_min": -0.4,
+      "train_max": 1.0,
+      "scale": 1.4,
+      "train_distinct_values": 1089,
+      "test_outside_fraction": 0.035329,
+      "labeled_anomaly_samples": 448,
+      "anomaly_windows": [
+        {
+          "label_row": 1,
+          "start": 5300,
+          "end": 5747,
+          "class": "point",
+          "length": 448,
+          "outside_fraction": 0.535714,
+          "mean_normalized_excess": 0.224392,
+          "max_normalized_excess": 0.428571,
+          "post_samples": 448,
+          "post_outside_fraction": 0.002232,
+          "matched_normal": {
+            "start": 0,
+            "length": 448,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 448,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "S-2",
+      "spacecraft": "MSL",
+      "channel_type": "S",
+      "labeled": true,
+      "label_rows": [
+        58
+      ],
+      "train_samples": 926,
+      "test_samples": 1827,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.001642,
+      "labeled_anomaly_samples": 11,
+      "anomaly_windows": [
+        {
+          "label_row": 58,
+          "start": 900,
+          "end": 910,
+          "class": "point",
+          "length": 11,
+          "outside_fraction": 0.272727,
+          "mean_normalized_excess": 10.909091,
+          "max_normalized_excess": 40.0,
+          "post_samples": 11,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 11,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 11,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-1",
+      "spacecraft": "SMAP",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        33
+      ],
+      "train_samples": 2875,
+      "test_samples": 8612,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 440,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 1536,
+      "anomaly_windows": [
+        {
+          "label_row": 33,
+          "start": 2399,
+          "end": 3898,
+          "class": "point",
+          "length": 1500,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 1500,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 1500,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 899,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 33,
+          "start": 6550,
+          "end": 6585,
+          "class": "contextual",
+          "length": 36,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 36,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 36,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 36,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-10",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": false,
+      "label_rows": [],
+      "train_samples": 425,
+      "test_samples": 670,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 264,
+      "test_outside_fraction": 0.0
+    },
+    {
+      "channel": "T-12",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        69
+      ],
+      "train_samples": 1145,
+      "test_samples": 2430,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 1145,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 121,
+      "anomaly_windows": [
+        {
+          "label_row": 69,
+          "start": 630,
+          "end": 750,
+          "class": "contextual",
+          "length": 121,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 121,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 121,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 121,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-13",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        70
+      ],
+      "train_samples": 1145,
+      "test_samples": 2430,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 1145,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 252,
+      "anomaly_windows": [
+        {
+          "label_row": 70,
+          "start": 690,
+          "end": 790,
+          "class": "contextual",
+          "length": 101,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 70,
+          "start": 1900,
+          "end": 2050,
+          "class": "contextual",
+          "length": 151,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 151,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 151,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 151,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-2",
+      "spacecraft": "SMAP",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        34
+      ],
+      "train_samples": 2855,
+      "test_samples": 8625,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 452,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 1785,
+      "anomaly_windows": [
+        {
+          "label_row": 34,
+          "start": 6840,
+          "end": 8624,
+          "class": "point",
+          "length": 1785,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 0,
+          "post_outside_fraction": null,
+          "matched_normal": {
+            "start": 0,
+            "length": 1785,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 1785,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-3",
+      "spacecraft": "SMAP",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        39
+      ],
+      "train_samples": 2876,
+      "test_samples": 8579,
+      "train_min": 0.95,
+      "train_max": 1.0,
+      "scale": 0.05,
+      "train_distinct_values": 23,
+      "test_outside_fraction": 0.000233,
+      "labeled_anomaly_samples": 184,
+      "anomaly_windows": [
+        {
+          "label_row": 39,
+          "start": 2098,
+          "end": 2180,
+          "class": "point",
+          "length": 83,
+          "outside_fraction": 0.012048,
+          "mean_normalized_excess": 0.46988,
+          "max_normalized_excess": 39.0,
+          "post_samples": 83,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 83,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 83,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 39,
+          "start": 5200,
+          "end": 5300,
+          "class": "point",
+          "length": 101,
+          "outside_fraction": 0.009901,
+          "mean_normalized_excess": 0.386139,
+          "max_normalized_excess": 39.0,
+          "post_samples": 101,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 101,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 101,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-4",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        60
+      ],
+      "train_samples": 2272,
+      "test_samples": 2217,
+      "train_min": -1.0,
+      "train_max": 0.0,
+      "scale": 1.0,
+      "train_distinct_values": 2,
+      "test_outside_fraction": 0.001804,
+      "labeled_anomaly_samples": 69,
+      "anomaly_windows": [
+        {
+          "label_row": 60,
+          "start": 1172,
+          "end": 1240,
+          "class": "point",
+          "length": 69,
+          "outside_fraction": 0.057971,
+          "mean_normalized_excess": 0.057971,
+          "max_normalized_excess": 1.0,
+          "post_samples": 69,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 69,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 69,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-5",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        61
+      ],
+      "train_samples": 2272,
+      "test_samples": 2218,
+      "train_min": -1.0,
+      "train_max": -1.0,
+      "scale": 0.05,
+      "train_distinct_values": 1,
+      "test_outside_fraction": 0.002254,
+      "labeled_anomaly_samples": 26,
+      "anomaly_windows": [
+        {
+          "label_row": 61,
+          "start": 1200,
+          "end": 1225,
+          "class": "point",
+          "length": 26,
+          "outside_fraction": 0.192308,
+          "mean_normalized_excess": 7.252747,
+          "max_normalized_excess": 40.0,
+          "post_samples": 26,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 26,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 26,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-8",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        76
+      ],
+      "train_samples": 748,
+      "test_samples": 1519,
+      "train_min": -1.0,
+      "train_max": 1.029412,
+      "scale": 2.029412,
+      "train_distinct_values": 6,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 102,
+      "anomaly_windows": [
+        {
+          "label_row": 76,
+          "start": 870,
+          "end": 930,
+          "class": "contextual",
+          "length": 61,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 61,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 61,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 61,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 76,
+          "start": 1330,
+          "end": 1370,
+          "class": "contextual",
+          "length": 41,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 41,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 41,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 41,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "channel": "T-9",
+      "spacecraft": "MSL",
+      "channel_type": "T",
+      "labeled": true,
+      "label_rows": [
+        74
+      ],
+      "train_samples": 439,
+      "test_samples": 1096,
+      "train_min": -1.0,
+      "train_max": 1.0,
+      "scale": 2.0,
+      "train_distinct_values": 4,
+      "test_outside_fraction": 0.0,
+      "labeled_anomaly_samples": 112,
+      "anomaly_windows": [
+        {
+          "label_row": 74,
+          "start": 780,
+          "end": 810,
+          "class": "point",
+          "length": 31,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 31,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 31,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 31,
+            "post_outside_fraction": 0.0
+          }
+        },
+        {
+          "label_row": 74,
+          "start": 890,
+          "end": 970,
+          "class": "point",
+          "length": 81,
+          "outside_fraction": 0.0,
+          "mean_normalized_excess": 0.0,
+          "max_normalized_excess": 0.0,
+          "post_samples": 81,
+          "post_outside_fraction": 0.0,
+          "matched_normal": {
+            "start": 0,
+            "length": 81,
+            "shortened": false,
+            "outside_fraction": 0.0,
+            "mean_normalized_excess": 0.0,
+            "max_normalized_excess": 0.0,
+            "post_samples": 81,
+            "post_outside_fraction": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}
