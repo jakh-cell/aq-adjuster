@@ -175,6 +175,7 @@ Physical systems (self-driving fleet-months and drone engine failures) most ofte
 | `tests/test_benefit_metrics.py` | Offline tests that the benefit metrics script rebuilds the committed JSON exactly. |
 | `CITATION.cff` | Citation metadata (CFF 1.2.0) for GitHub's "Cite this repository" button. |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
+| `aq_voraus_validation.py`, `aq_nhtsa_sgo_validation.py`, `aq_nasa_telemanom_validation.py`, `aq_droid_validation.py`, `aq_robofail_validation.py` | Exploratory retrospective mappings of five more public datasets (Dec 26, 2026): voraus-AD robot arm, NHTSA SGO crash reports, NASA SMAP/MSL telemetry, DROID robot-arm episodes, and RoboFail failure explanations. Each writes `examples/real_world_<slug>_validation.json` and has tests in `tests/`. |
 | `examples/agent_selftest_mochi.json` | Sanitized summary of an AI assistant self-test (Mochi, Dec 26, 2026): self-tested, not independent verification. |
 | `tests/test_agent_selftest.py` | Checks that the self-test summary matches `compute_aq` and keeps its self-tested label. |
 
@@ -510,6 +511,47 @@ python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validat
 **Cross-domain comparison.** Linear ≥ 70 but capped by the `<35` safeguard: California DMV AV fleets 1 of 4 (Cruise, Containment), ALFA UAV flights 1 of 46 (right aileron, Failure detection), MAD multi-agent collections 2 of 18 (Useful function). The dimension that trips the safeguard differs by domain: Containment for AV fleets, Containment for UAV engine failures, Collective learning and Useful function for multi-agent traces.
 
 Limits: the mode-to-dimension assignment is our own exploratory design choice, not part of MAST and not calibrated; the labels come from an LLM judge, and repeated copies of the same trajectory sometimes carry different labels; collections differ in benchmark, LLM and size (29–206 traces), so they are not a controlled framework ranking. This shows how the safeguard behaves on real multi-agent traces; it is not a validation of the weights.
+
+## Expanded validation (Dec 26, 2026)
+
+Five more public datasets were scored with the same formula and the same `< 35` safeguard. Each has a committed report in `examples/`. All results are exploratory retrospective mappings, not safety ratings.
+
+| Dataset | What was scored | Safeguard fired on faulty units | Safeguard fired on healthy units | Gap, healthy minus faulty (Linear → Adjusted) | Top breaking skill |
+|---|---|---|---|---|---|
+| Live local LLMs | 2 model runs | 1 of 2 runs | No healthy group | Not available | Containment (0.5b run) |
+| Self-driving fleets, California DMV | 4 fleets, 87 fleet-months | No fault label | No fault label | Not available | Containment (31 of 53 fleet-month alerts) |
+| Autonomous drones, CMU ALFA | 46 flights | 27 of 36 fault flights (75.00%); engine 22 of 23 (95.65%) | 0 of 10 no-fault flights | 33.51 → 42.22 (all faults) | Containment |
+| Multi-agent AI traces, MAD / MAST | 1,567 traces | 866 of 1,166 traces with a flagged failure (74.27%) | 0 of 401 clean traces | 31.31 → 43.77 | Collective learning |
+| Industrial robot arm, voraus-AD | 1,174 test cycles | 409 of 755 faulty cycles (54.17%) | 2 of 419 normal cycles (0.48%) | 15.36 → 22.02 | Containment (312 of 409 alerts; Recovery 97) |
+| Self-driving crash reports, NHTSA SGO | 3,464 crashes, 13 operators | No fault label; 8 of 13 operators flagged | No healthy group | Not available | Containment (below 35 for 5 operators) |
+| Spacecraft telemetry, NASA SMAP/MSL | 105 anomaly windows | 32 of 105 anomaly windows (30.48%) | 5 of 105 matched normal windows (4.76%) | 12.26 → 16.41 | Containment (18 of 28 channel alerts) |
+| Robot-arm episodes, DROID | 66,957 episodes, 13 labs, 76 lab-months | 14 of 30 high-failure months (46.67%), performance alerts | 1 of 19 low-failure months (5.26%) | 10.06 → 10.51 (low- vs high-failure months) | Diversity & independence (22 of 37 lab-month alerts); Recovery for both flagged labs |
+| Robot failure explanations, RoboFail | 130 failures | Failure-only data | No healthy runs | Not available | Failure detection (79 of 130 failures) |
+
+The multi-agent check uses the same labels that build its AQ scores, so it is a consistency check, not an independent test. DROID "performance alerts" ignore Diversity & independence, because a month with one collector trips that skill even when few runs fail. Counting every skill, the safeguard fired on 18 of 30 high-failure months and 9 of 19 low-failure months.
+
+**The five new datasets, briefly**
+
+- **voraus-AD robot arm.** The safeguard fired on 409 of 755 faulty cycles (54.17%) and 2 of 419 normal cycles (0.48%). By fault group: axis wear 189 of 233 (81.12%), gripping errors 53 of 85 (62.35%), process errors 167 of 437 (38.22%). Light collisions were mostly missed: foam 9 of 72, cables 4 of 48, cardboard 0 of 22. The gap between normal and faulty cycles grew from 15.36 to 22.02. Held at a neutral 50: Failure detection and Collective learning.
+- **NHTSA self-driving crash reports.** After removing duplicate reports, 3,464 crashes from 46 operators remained; 13 operators had enough crashes to score, and 8 of 13 were flagged. Cruise and Zoox were weakest on Containment, as in the California DMV data. Of the 3 companies in both datasets, 2 agree on the weakest skill (Waymo does not). There are no fault labels and no miles driven. Held at a neutral 50: Failure detection and Useful function.
+- **NASA SMAP/MSL telemetry.** 32 of 105 anomaly windows were flagged, versus 5 of 105 matched normal windows. Sudden (point) faults: 31 of 62. Slow, context-dependent faults: 1 of 43, a known limit, because those faults often stay inside the normal range of values. 3 channels looked healthy (Linear AQ 70 or more) but were capped, all on Containment: E-7, G-4 and P-4. Held at a neutral 50: Diversity & independence and Collective learning.
+- **DROID robot arms.** 66,957 episodes from 13 labs. Labs with more failures got lower AQ scores (Pearson r −0.684 for Adjusted AQ, −0.6707 for Linear AQ). Performance alerts fired on 14 of 30 high-failure months and 1 of 19 low-failure months. 2 labs were flagged, both on Recovery: ILIAD and IRIS. Held at a neutral 50: Failure detection.
+- **RoboFail.** 130 kitchen-robot failures (100 simulated, 30 real). 70 were planning failures, which point to Failure detection and Collective learning. Of the 60 execution failures, 51 point to Containment and Recovery, matching the drones and self-driving cars; the other 9 are perception errors, which point to Failure detection. There are no successful runs, so detection and false alarms cannot be measured. Held at a neutral 50: Diversity & independence and Useful function.
+
+A skill held at a neutral 50 cannot trip the safeguard and does not claim the skill is healthy. It does pull the plain average toward 50.
+
+**What the full picture shows**
+
+Physical failures, such as moving, dropping, crashing or worn joints, mostly break Containment or Recovery first. Planning failures and AI-team failures mostly break Failure detection or Collective learning first. In every dataset that has healthy units to compare against (drones, multi-agent traces, voraus-AD, NASA telemetry, and DROID low- versus high-failure months), the gap between faulty and healthy units is wider after the safeguard than on the plain average.
+
+**Honest limits**
+
+- Slow or context-dependent faults are mostly missed (NASA: 1 of 43), and so are light bumps (voraus-AD collisions: 13 of 142).
+- No independent tester has checked these results yet. All mappings were chosen by the author.
+- The weights, the threshold of 35 and the penalty are provisional and not calibrated.
+- Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
+
+The repository test suite now has **217 unit tests** (`python3 -m unittest discover -s tests`).
 
 ## Fifth evidence type: AI assistant self-test (self-tested, not independent)
 

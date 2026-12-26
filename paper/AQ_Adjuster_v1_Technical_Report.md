@@ -276,6 +276,22 @@ Engine-flight mean dimension scores: Failure detection 85.55, Containment 16.31,
 
 **Limits.** The mode-to-dimension assignment is an exploratory design choice, not part of MAST; labels come from an LLM judge and repeated copies sometimes carry different labels; collections differ in benchmark, LLM and size (29–206 traces), so they are not a controlled framework ranking.
 
+### 7.4 Expanded validation (Dec 26, 2026)
+
+Five further public datasets were mapped with the same formula and safeguard. Numbers are taken from the committed reports `examples/real_world_<slug>_validation.json`.
+
+| Dataset | Units | Safeguard fired on faulty units | Safeguard fired on healthy units | Gap (Linear → Adjusted) | Top breaking skill | Held at neutral 50 |
+|---|---|---|---|---|---|---|
+| voraus-AD industrial robot arm | 1,174 test cycles (755 faulty, 419 normal) | 409 of 755 (54.17%) | 2 of 419 (0.48%) | 15.36 → 22.02 | Containment (312), Recovery (97) | Failure detection; Collective learning |
+| NHTSA SGO self-driving crash reports | 3,464 deduplicated crashes, 13 operators scored | No fault label; 8 of 13 operators flagged | No healthy group | Not available | Containment (below 35 for 5 operators) | Failure detection; Useful function |
+| NASA SMAP/MSL telemetry | 105 anomaly windows, 81 channels | 32 of 105 (30.48%); point 31 of 62; contextual 1 of 43 | 5 of 105 (4.76%) | 12.26 → 16.41 | Containment (18 of 28 channel alerts) | Diversity & independence; Collective learning |
+| DROID robot-arm episodes | 66,957 episodes, 13 labs, 76 lab-months | 14 of 30 high-failure months (performance alerts) | 1 of 19 low-failure months | 10.06 → 10.51 | Recovery (both flagged labs) | Failure detection |
+| RoboFail robot failures | 130 failures (100 simulated, 30 real) | Failure-only data | No healthy runs | Not available | Failure detection (79 of 130) | Diversity & independence; Useful function |
+
+voraus-AD detection by fault group: axis wear 189 of 233 (81.12%), gripping errors 53 of 85 (62.35%), process errors 167 of 437 (38.22%). Light collisions were mostly missed (foam 9 of 72, cables 4 of 48, cardboard 0 of 22). In the NHTSA data, Cruise and Zoox were weakest on Containment, matching the California DMV data; 2 of the 3 companies present in both datasets agree. NASA has 3 hidden-risk channels (Linear AQ ≥ 70 but capped), all on Containment. DROID labs with higher failure rates had lower AQ (Pearson r −0.684 for Adjusted AQ across 13 labs). In RoboFail, the 70 planning failures implicate Failure detection and Collective learning, while 51 of the 60 execution failures implicate Containment and Recovery.
+
+Across all datasets, physical failures mostly break Containment or Recovery first, while planning and AI-team failures mostly break Failure detection or Collective learning first. Where healthy units exist for comparison, the adjusted gap is wider than the linear gap. Limits: contextual faults and light collisions are mostly missed, no independent tester has reviewed the mappings, and the weights are not calibrated.
+
 ## 8. Cross-Domain Findings
 
 | Domain | Units | Units with \`< 35\` alert | Linear ≥ 70 but capped | Typical collapsing dimension |
@@ -401,7 +417,7 @@ Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 122 tests
+python3 -m unittest discover -s tests -v          # 217 tests
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-0.5b_2026-12-21.json
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-1.5b_2026-12-21.json
 python3 aq_validation_suite.py --out examples/validation_suite_report.json
@@ -410,7 +426,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 122 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 217 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|
