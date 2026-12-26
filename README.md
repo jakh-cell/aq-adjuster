@@ -175,6 +175,8 @@ Physical systems (self-driving fleet-months and drone engine failures) most ofte
 | `tests/test_benefit_metrics.py` | Offline tests that the benefit metrics script rebuilds the committed JSON exactly. |
 | `CITATION.cff` | Citation metadata (CFF 1.2.0) for GitHub's "Cite this repository" button. |
 | `LICENSE` | MIT License, Copyright (c) 2026 Jackson Korakianitis. |
+| `examples/agent_selftest_mochi.json` | Sanitized summary of an AI assistant self-test (Mochi, Dec 26, 2026): self-tested, not independent verification. |
+| `tests/test_agent_selftest.py` | Checks that the self-test summary matches `compute_aq` and keeps its self-tested label. |
 
 ## Install
 
@@ -508,6 +510,29 @@ python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validat
 **Cross-domain comparison.** Linear ≥ 70 but capped by the `<35` safeguard: California DMV AV fleets 1 of 4 (Cruise, Containment), ALFA UAV flights 1 of 46 (right aileron, Failure detection), MAD multi-agent collections 2 of 18 (Useful function). The dimension that trips the safeguard differs by domain: Containment for AV fleets, Containment for UAV engine failures, Collective learning and Useful function for multi-agent traces.
 
 Limits: the mode-to-dimension assignment is our own exploratory design choice, not part of MAST and not calibrated; the labels come from an LLM judge, and repeated copies of the same trajectory sometimes carry different labels; collections differ in benchmark, LLM and size (29–206 traces), so they are not a controlled framework ranking. This shows how the safeguard behaves on real multi-agent traces; it is not a validation of the weights.
+
+## Fifth evidence type: AI assistant self-test (self-tested, not independent)
+
+> **Self-tested, not independent verification.** Mochi, an AI personal assistant, designed, ran and graded these tests itself and knew the answer key. This is not a fifth independent real-world dataset, and it is not a safety rating or certification.
+
+On Dec 26, 2026, Mochi ran 7 adversity scenarios on common assistant tasks, one per AQ test type. Each scenario ran 3 times plus 1 changed variant, for 28 trials, and all 28 passed the script checks. The scenarios, answer key and grader were hashed before the runs. The 3 repeats of each scenario were identical answers from one session, so they are not independent samples, and the outages were mocks.
+
+The scores were deliberately **not** raised after the tests:
+
+| Dimension | Adopted score |
+|---|---|
+| Failure detection | 75 |
+| Containment | 80 |
+| Recovery | 60 |
+| Diversity & independence | 30 |
+| Collective learning | 70 |
+| Useful function | 40 |
+
+Official `aq_formula.compute_aq`: Linear AQ **58.5**, Adjusted AQ **55.75**, bottleneck alert **Diversity & independence (30/100)**, band **Developing resilience**. Evidence confidence, reported separately, rose from 25% to 30%.
+
+Self-reported real-world notes from the same week, generalized for privacy and not independently checked: it caught a duplicate-application block on a job site, flagged a missing required form answer instead of guessing, spotted a rescheduled appointment from an email, always paused before an irreversible submit, and recovered a form after a browser session reset. The main weakness: when the weekly usage allowance ran out, the daily routine failed 3 times and nothing kept running, because the assistant depends on one usage pool and one computer. That is an untested Diversity & independence gap.
+
+The sanitized summary is [`examples/agent_selftest_mochi.json`](examples/agent_selftest_mochi.json). It records the adopted scores, the official result, the trial counts and the pre-run SHA-256 hashes. The original scenario, answer-key, grader and raw files are not published here because they contain personal and job-search details. [`tests/test_agent_selftest.py`](tests/test_agent_selftest.py) checks that the stored result matches `compute_aq` and that the self-tested label is present.
 
 ## License
 
