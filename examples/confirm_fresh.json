@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.1.0-candidate",
+  "disclaimer": "Exploratory retrospective analysis of public datasets, not a safety or certification result. AQ v1.0 in aq_formula.py remains unchanged as the published formula.",
+  "preregistration": {
+    "path": "calibration/PREREGISTRATION_FRESH.md",
+    "commit": "317bee325f160b8c04b530a5e2284d3c0ad3b2a3",
+    "sha256": "009b6c5c2ac09bdd66c93b9ec1dfe11bf8685bc73010ed6e181b4e5a03942742"
+  },
+  "bootstrap_resamples": 2000,
+  "bootstrap_base_seed": 20261240,
+  "verdicts": {
+    "H1_equal_weights": {
+      "verdict": "NOT_CONFIRMED",
+      "wins": 3,
+      "total_datasets": 3,
+      "pooled_macro_delta_auc": {
+        "delta_auc": 0.0028,
+        "ci95_low": -0.0014,
+        "ci95_high": 0.0069,
+        "outcome": "win",
+        "ci_excludes_zero": false
+      },
+      "sensitivity_with_cmapss_exempt": {
+        "wins": 3,
+        "pooled_macro_delta_auc": {
+          "delta_auc": 0.0061,
+          "ci95_low": 0.0016,
+          "ci95_high": 0.011,
+          "outcome": "win",
+          "ci_excludes_zero": true
+        }
+      }
+    },
+    "H2_diversity_setup_exempt": {
+      "applicable_dataset": "cmapss",
+      "verdict": "CONFIRMED",
+      "criteria": {
+        "fa_drop_pp": 28.1,
+        "fa_drop_at_least_5pp": true,
+        "wilson_cis_non_overlapping": true,
+        "auc_ci95_low_ge_minus_0_02": true
+      },
+      "safeguard_v1_0": {
+        "threshold": 35.0,
+        "faulty_detection": {
+          "k": 66,
+          "n": 159,
+          "rate_pct": 41.51,
+          "ci95_low_pct": 34.14,
+          "ci95_high_pct": 49.28
+        },
+        "healthy_false_alarm": {
+          "k": 157,
+          "n": 548,
+          "rate_pct": 28.65,
+          "ci95_low_pct": 25.02,
+          "ci95_high_pct": 32.57
+        }
+      },
+      "safeguard_diversity_setup_exempt": {
+        "threshold": 35.0,
+        "faulty_detection": {
+          "k": 32,
+          "n": 159,
+          "rate_pct": 20.13,
+          "ci95_low_pct": 14.63,
+          "ci95_high_pct": 27.03
+        },
+        "healthy_false_alarm": {
+          "k": 3,
+          "n": 548,
+          "rate_pct": 0.55,
+          "ci95_low_pct": 0.19,
+          "ci95_high_pct": 1.6
+        }
+      },
+      "auc_exempt_vs_v1_0": {
+        "delta_auc": 0.0507,
+        "ci95_low": 0.034,
+        "ci95_high": 0.0687,
+        "outcome": "win",
+        "ci_excludes_zero": true,
+        "auc_a": 0.811,
+        "auc_b": 0.7603
+      },
+      "continuous_spearman_vs_neg_rul": {
+        "aq_v1_0": {
+          "spearman_rho": 0.481,
+          "ci95_low": 0.4229,
+          "ci95_high": 0.5347
+        },
+        "v1_0_diversity_setup_exempt": {
+          "spearman_rho": 0.5416,
+          "ci95_low": 0.488,
+          "ci95_high": 0.5922
+        }
+      }
+    },
+    "replication_head_to_head": {
+      "aq_v1_beats_lowest_skill": "2/3",
+      "aq_v1_beats_plain_average": "1/3"
+    }
+  },
+  "datasets": {
+    "uci_robot": {
+      "dataset": "UCI Robot Execution Failures (LP1-LP5)",
+      "slug": "uci_robot",
+      "diversity_is_setup": false,
+      "report_path": "examples/real_world_uci_robot_validation.json",
+      "report_sha256": "3a6960c23125be6c0e4dec902b04ba408fa363185d5d7c5ab4ba0244677361a5",
+      "counts": {
+        "calibration_normal_excluded": 64,
+        "evaluated_total": 399,
+        "faulty": 334,
+        "healthy": 65
+      },
+      "aucs": {
+        "plain_average": 0.9395,
+        "aq_adjusted": 0.9421,
+        "lowest_skill": 0.9158,
+        "equal_weight_average": 0.9458,
+        "equal_weight_adjusted": 0.9468,
+        "v1_0_diversity_setup_exempt": 0.9419,
+        "equal_weight_diversity_setup_exempt": 0.9466
+      },
+      "safeguard_v1_0": {
+        "threshold": 35.0,
+        "faulty_detection": {
+          "k": 280,
+          "n": 334,
+          "rate_pct": 83.83,
+          "ci95_low_pct": 79.5,
+          "ci95_high_pct": 87.39
+        },
+        "healthy_false_alarm": {
+          "k": 9,
+          "n": 65,
+          "rate_pct": 13.85,
+          "ci95_low_pct": 7.46,
+          "ci95_high_pct": 24.27
+        }
+      },
+      "hidden_risk_caught_total": 0,
+      "hidden_risk_caught_faulty": 0,
+      "h1_equal_vs_v1": {
+        "delta_auc": 0.0046,
+        "ci95_low": 0.0015,
+        "ci95_high": 0.0083,
+        "outcome": "win",
+        "ci_excludes_zero": true,
+        "auc_a": 0.9468,
+        "auc_b": 0.9421
+      },
+      "replication": {
+        "aq_v1_vs_plain_average": {
+          "delta_auc": 0.0026,
+          "ci95_low": 0.0003,
+          "ci95_high": 0.0059,
+          "outcome": "win",
+          "ci_excludes_zero": true,
+          "auc_a": 0.9421,
+          "auc_b": 0.9395
+        },
+        "aq_v1_vs_lowest_skill": {
+          "delta_auc": 0.0264,
+          "ci95_low": 0.0138,
+          "ci95_high": 0.0397,
+          "outcome": "win",
+          "ci_excludes_zero": true,
+          "auc_a": 0.9421,
+          "auc_b": 0.9158
+        },
+        "aq_v1_vs_equal_weight_average": {
+          "delta_auc": -0.0037,
+          "ci95_low": -0.0076,
+          "ci95_high": -0.0004,
+          "outcome": "loss",
+          "ci_excludes_zero": true,
+          "auc_a": 0.9421,
+          "auc_b": 0.9458
+        }
+      }
+    },
+    "skab": {
+      "dataset": "Skoltech Anomaly Benchmark (SKAB)",
+      "slug": "skab",
+      "diversity_is_setup": false,
+      "report_path": "examples/real_world_skab_validation.json",
+      "report_sha256": "85b47f08b08426f12913cc5e821234f3f242ddc08e6f984766cec3936d8ec7cb",
+      "counts": {
+        "baseline_anomaly_free_rows": 9405,
+        "evaluated_total": 68,
+        "faulty": 34,
+        "healthy": 34
+      },
+      "aucs": {
+        "plain_average": 0.5709,
+        "aq_adjusted": 0.5692,
+        "lowest_skill": 0.6535,
+        "equal_weight_average": 0.5718,
+        "equal_weight_adjusted": 0.5701,
+        "v1_0_diversity_setup_exempt": 0.5692,
+        "equal_weight_diversity_setup_exempt": 0.5701
+      },
+      "safeguard_v1_0": {
+        "threshold": 35.0,
+        "faulty_detection": {
+          "k": 33,
+          "n": 34,
+          "rate_pct": 97.06,
+          "ci95_low_pct": 85.08,
+          "ci95_high_pct": 99.48
+        },
+        "healthy_false_alarm": {
+          "k": 28,
+          "n": 34,
+          "rate_pct": 82.35,
+          "ci95_low_pct": 66.49,
+          "ci95_high_pct": 91.65
+        }
+      },
+      "hidden_risk_caught_total": 0,
+      "hidden_risk_caught_faulty": 0,
+      "h1_equal_vs_v1": {
+        "delta_auc": 0.0009,
+        "ci95_low": -0.0104,
+        "ci95_high": 0.0113,
+        "outcome": "win",
+        "ci_excludes_zero": false,
+        "auc_a": 0.5701,
+        "auc_b": 0.5692
+      },
+      "replication": {
+        "aq_v1_vs_plain_average": {
+          "delta_auc": -0.0017,
+          "ci95_low": -0.0078,
+          "ci95_high": 0.0,
+          "outcome": "loss",
+          "ci_excludes_zero": false,
+          "auc_a": 0.5692,
+          "auc_b": 0.5709
+        },
+        "aq_v1_vs_lowest_skill": {
+          "delta_auc": -0.0843,
+          "ci95_low": -0.2172,
+          "ci95_high": 0.0428,
+          "outcome": "loss",
+          "ci_excludes_zero": false,
+          "auc_a": 0.5692,
+          "auc_b": 0.6535
+        },
+        "aq_v1_vs_equal_weight_average": {
+          "delta_auc": -0.0026,
+          "ci95_low": -0.0138,
+          "ci95_high": 0.0095,
+          "outcome": "loss",
+          "ci_excludes_zero": false,
+          "auc_a": 0.5692,
+          "auc_b": 0.5718
+        }
+      }
+    },
+    "cmapss": {
+      "dataset": "NASA C-MAPSS Turbofan Engine Degradation (FD001-FD004)",
+      "slug": "cmapss",
+      "diversity_is_setup": true,
+      "report_path": "examples/real_world_cmapss_validation.json",
+      "report_sha256": "5b49850c5018cd878cb95f1878ed58bc62761d95845656fed43321dc160e0bb6",
+      "counts": {
+        "train_engines_envelope_only": 709,
+        "evaluated_total": 707,
+        "faulty": 159,
+        "healthy": 548
+      },
+      "aucs": {
+        "plain_average": 0.8096,
+        "aq_adjusted": 0.7603,
+        "lowest_skill": 0.5831,
+        "equal_weight_average": 0.823,
+        "equal_weight_adjusted": 0.7631,
+        "v1_0_diversity_setup_exempt": 0.811,
+        "equal_weight_diversity_setup_exempt": 0.8239
+      },
+      "safeguard_v1_0": {
+        "threshold": 35.0,
+        "faulty_detection": {
+          "k": 66,
+          "n": 159,
+          "rate_pct": 41.51,
+          "ci95_low_pct": 34.14,
+          "ci95_high_pct": 49.28
+        },
+        "healthy_false_alarm": {
+          "k": 157,
+          "n": 548,
+          "rate_pct": 28.65,
+          "ci95_low_pct": 25.02,
+          "ci95_high_pct": 32.57
+        }
+      },
+      "hidden_risk_caught_total": 0,
+      "hidden_risk_caught_faulty": 0,
+      "h1_equal_vs_v1": {
+        "delta_auc": 0.0028,
+        "ci95_low": -0.0003,
+        "ci95_high": 0.0069,
+        "outcome": "win",
+        "ci_excludes_zero": false,
+        "auc_a": 0.7631,
+        "auc_b": 0.7603
+      },
+      "replication": {
+        "aq_v1_vs_plain_average": {
+          "delta_auc": -0.0493,
+          "ci95_low": -0.0673,
+          "ci95_high": -0.0333,
+          "outcome": "loss",
+          "ci_excludes_zero": true,
+          "auc_a": 0.7603,
+          "auc_b": 0.8096
+        },
+        "aq_v1_vs_lowest_skill": {
+          "delta_auc": 0.1772,
+          "ci95_low": 0.1565,
+          "ci95_high": 0.1972,
+          "outcome": "win",
+          "ci_excludes_zero": true,
+          "auc_a": 0.7603,
+          "auc_b": 0.5831
+        },
+        "aq_v1_vs_equal_weight_average": {
+          "delta_auc": -0.0627,
+          "ci95_low": -0.0831,
+          "ci95_high": -0.0446,
+          "outcome": "loss",
+          "ci_excludes_zero": true,
+          "auc_a": 0.7603,
+          "auc_b": 0.823
+        }
+      },
+      "h1_sensitivity_with_exempt": {
+        "delta_auc": 0.0129,
+        "ci95_low": 0.0056,
+        "ci95_high": 0.0221,
+        "outcome": "win",
+        "ci_excludes_zero": true,
+        "auc_a": 0.8239,
+        "auc_b": 0.811
+      }
+    }
+  }
+}

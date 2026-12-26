@@ -1,0 +1,4013 @@
+{
+  "dataset": "UCI Robot Execution Failures (LP1-LP5)",
+  "source": {
+    "url": "https://archive.ics.uci.edu/static/public/138/robot+execution+failures.zip",
+    "file": "robot_execution_failures.zip",
+    "bytes": 59365,
+    "sha256": "cdfbe0b260f4a21c5249fe0da4b1baf4041959663a9182253885ee1f41a4568e",
+    "license": "CC BY 4.0",
+    "citation": "Seabra Lopes, L., & Camarinha-Matos, L. M. (1999). Robot Execution Failures. UCI Machine Learning Repository (Dataset ID 138). https://doi.org/10.24432/C5F88K",
+    "preregistration_commit": "317bee325f160b8c04b530a5e2284d3c0ad3b2a3"
+  },
+  "calibration_normal_counts": {
+    "lp1": 10,
+    "lp2": 10,
+    "lp3": 10,
+    "lp4": 12,
+    "lp5": 22
+  },
+  "calibration_normal_total": 64,
+  "evaluated_count": 399,
+  "units": [
+    {
+      "id": "lp1_010",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.239038,
+      "e_rec": 0.03728,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.1829
+    },
+    {
+      "id": "lp1_011",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.647221,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.023205
+    },
+    {
+      "id": "lp1_012",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.593287,
+      "e_rec": 0.585166,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.038236
+    },
+    {
+      "id": "lp1_013",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.101276,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_014",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.815656,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_015",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.195366,
+      "e_rec": 0.783313,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_016",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.271919,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_017",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.25039,
+      "e_rec": 0.65176,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_018",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 21.487896,
+      "e_rec": 1.139677,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 10.106625
+    },
+    {
+      "id": "lp1_019",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 56.940485,
+      "e_rec": 0.53792,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 23.54771
+    },
+    {
+      "id": "lp1_020",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 43.731295,
+      "e_rec": 1.072556,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 27.095911
+    },
+    {
+      "id": "lp1_021",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 46.197245,
+      "e_rec": 0.521616,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 21.855745
+    },
+    {
+      "id": "lp1_022",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 24.988603,
+      "e_rec": 1.623066,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 10.346172
+    },
+    {
+      "id": "lp1_023",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 48.146797,
+      "e_rec": 1.797936,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 10.858651
+    },
+    {
+      "id": "lp1_024",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 30.215289,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 8.725053
+    },
+    {
+      "id": "lp1_025",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 33.738392,
+      "e_rec": 1.085808,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 12.73507
+    },
+    {
+      "id": "lp1_026",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 7.957065,
+      "e_rec": 1.029651,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 2.45196
+    },
+    {
+      "id": "lp1_027",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 27.437578,
+      "e_rec": 1.495404,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 9.758261
+    },
+    {
+      "id": "lp1_028",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 11.015091,
+      "e_rec": 0.043556,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 2.688372
+    },
+    {
+      "id": "lp1_029",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 8.915831,
+      "e_rec": 0.171043,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.605422
+    },
+    {
+      "id": "lp1_030",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 11.209454,
+      "e_rec": 0.803085,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.711428
+    },
+    {
+      "id": "lp1_031",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 4.69666,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 3.943325
+    },
+    {
+      "id": "lp1_032",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 14.256706,
+      "e_rec": 0.775254,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 8.332135
+    },
+    {
+      "id": "lp1_033",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 80.054497,
+      "e_rec": 1.104334,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 39.702323
+    },
+    {
+      "id": "lp1_034",
+      "task": "lp1",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 25.910537,
+      "e_rec": 0.586162,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 8.265213
+    },
+    {
+      "id": "lp1_035",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 150.178768,
+      "e_rec": 11.761972,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 56.886226
+    },
+    {
+      "id": "lp1_036",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 175.041838,
+      "e_rec": 38.325845,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 33.072867
+    },
+    {
+      "id": "lp1_037",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 195.631528,
+      "e_rec": 0.53792,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 29.977656
+    },
+    {
+      "id": "lp1_038",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 146.5674,
+      "e_rec": 2.898253,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 29.194294
+    },
+    {
+      "id": "lp1_039",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 177.32713,
+      "e_rec": 3.540418,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 35.465779
+    },
+    {
+      "id": "lp1_040",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.526335,
+      "e_rec": 1.477374,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_041",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 172.575371,
+      "e_rec": 1.085808,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 25.137957
+    },
+    {
+      "id": "lp1_042",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.727133,
+      "e_rec": 0.205264,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.109172
+    },
+    {
+      "id": "lp1_043",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 184.684686,
+      "e_rec": 2.997595,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 25.434042
+    },
+    {
+      "id": "lp1_044",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 172.987088,
+      "e_rec": 18.400101,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 42.377299
+    },
+    {
+      "id": "lp1_045",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 181.228914,
+      "e_rec": 31.067089,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 49.926335
+    },
+    {
+      "id": "lp1_046",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 322.227226,
+      "e_rec": 131.53093,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 29.321928
+    },
+    {
+      "id": "lp1_047",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 308.302246,
+      "e_rec": 135.076533,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 44.720316
+    },
+    {
+      "id": "lp1_048",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 316.285313,
+      "e_rec": 135.582506,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 46.098256
+    },
+    {
+      "id": "lp1_049",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 162.187987,
+      "e_rec": 0.713704,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 21.924308
+    },
+    {
+      "id": "lp1_050",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 166.012451,
+      "e_rec": 2.349918,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 42.337072
+    },
+    {
+      "id": "lp1_051",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 214.348312,
+      "e_rec": 66.26514,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 32.820712
+    },
+    {
+      "id": "lp1_052",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 87.215201,
+      "e_rec": 75.778263,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 1.062838
+    },
+    {
+      "id": "lp1_053",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 417.653408,
+      "e_rec": 228.44599,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 17.338891
+    },
+    {
+      "id": "lp1_054",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 15.990955,
+      "e_rec": 12.915179,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_055",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 18.777163,
+      "e_rec": 17.819352,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_056",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 19.419726,
+      "e_rec": 23.803242,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.239479
+    },
+    {
+      "id": "lp1_057",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 367.297257,
+      "e_rec": 206.864174,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 24.359473
+    },
+    {
+      "id": "lp1_058",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 31.960743,
+      "e_rec": 64.844579,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 1.18869
+    },
+    {
+      "id": "lp1_059",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 98.843022,
+      "e_rec": 86.214429,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 2.410418
+    },
+    {
+      "id": "lp1_060",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 385.091104,
+      "e_rec": 331.976253,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 13.917532
+    },
+    {
+      "id": "lp1_061",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 578.161295,
+      "e_rec": 295.819254,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.923429
+    },
+    {
+      "id": "lp1_062",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 14.177622,
+      "e_rec": 28.5884,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 0.284338
+    },
+    {
+      "id": "lp1_063",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 160.630683,
+      "e_rec": 174.684555,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 11.062684
+    },
+    {
+      "id": "lp1_064",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 339.1824,
+      "e_rec": 83.358304,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 50.013363
+    },
+    {
+      "id": "lp1_065",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 167.875008,
+      "e_rec": 0.244712,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 36.334746
+    },
+    {
+      "id": "lp1_066",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 272.96507,
+      "e_rec": 318.643871,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.593916
+    },
+    {
+      "id": "lp1_067",
+      "task": "lp1",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 2.141842,
+      "e_rec": 2.771632,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_068",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 17.660247,
+      "e_rec": 26.058689,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_069",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 56.184158,
+      "e_rec": 85.20864,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 1.237773
+    },
+    {
+      "id": "lp1_070",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 320.222035,
+      "e_rec": 380.980003,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 11.576362
+    },
+    {
+      "id": "lp1_071",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 12.614584,
+      "e_rec": 13.749535,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_072",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 33.423092,
+      "e_rec": 77.155891,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.901317
+    },
+    {
+      "id": "lp1_073",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 139.648113,
+      "e_rec": 105.140649,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 1.952535
+    },
+    {
+      "id": "lp1_074",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 17.902348,
+      "e_rec": 12.086715,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 0.470554
+    },
+    {
+      "id": "lp1_075",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 33.49115,
+      "e_rec": 40.898933,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 1.384694
+    },
+    {
+      "id": "lp1_076",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 16.664889,
+      "e_rec": 11.932327,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 0.267351
+    },
+    {
+      "id": "lp1_077",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 126.565589,
+      "e_rec": 146.273977,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.166984
+    },
+    {
+      "id": "lp1_078",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 180.919397,
+      "e_rec": 123.371951,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_079",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 14.509242,
+      "e_rec": 11.602376,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 0.070283
+    },
+    {
+      "id": "lp1_080",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 62.813371,
+      "e_rec": 56.628105,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.490035
+    },
+    {
+      "id": "lp1_081",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 10.101156,
+      "e_rec": 12.719772,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.097094
+    },
+    {
+      "id": "lp1_082",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 22.456615,
+      "e_rec": 41.971981,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 0.778914
+    },
+    {
+      "id": "lp1_083",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 336.358403,
+      "e_rec": 216.46479,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 10.435155
+    },
+    {
+      "id": "lp1_084",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 12.919031,
+      "e_rec": 15.415922,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp1_085",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 73.022936,
+      "e_rec": 126.958564,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 4.176032
+    },
+    {
+      "id": "lp1_086",
+      "task": "lp1",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 429.507358,
+      "e_rec": 339.625999,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.20399
+    },
+    {
+      "id": "lp1_087",
+      "task": "lp1",
+      "raw_label": "fr_collision",
+      "label": 1,
+      "e_contain": 11.293672,
+      "e_rec": 13.555012,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp2_010",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 2.181159,
+      "e_rec": 0.361579,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.470696
+    },
+    {
+      "id": "lp2_011",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.006914
+    },
+    {
+      "id": "lp2_012",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.293822,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp2_013",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.070974
+    },
+    {
+      "id": "lp2_014",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.140669,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.100194
+    },
+    {
+      "id": "lp2_015",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp2_016",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp2_017",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.078168,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.014809
+    },
+    {
+      "id": "lp2_018",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.268907,
+      "e_rec": 0.306194,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp2_019",
+      "task": "lp2",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.228916,
+      "e_rec": 0.485789,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp2_020",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 14.127995,
+      "e_rec": 2.52852,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.119099
+    },
+    {
+      "id": "lp2_021",
+      "task": "lp2",
+      "raw_label": "front_col",
+      "label": 1,
+      "e_contain": 31.712581,
+      "e_rec": 0.556086,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.299881
+    },
+    {
+      "id": "lp2_022",
+      "task": "lp2",
+      "raw_label": "right_col",
+      "label": 1,
+      "e_contain": 10.217644,
+      "e_rec": 0.210093,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.384962
+    },
+    {
+      "id": "lp2_023",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 11.487249,
+      "e_rec": 0.715513,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.863023
+    },
+    {
+      "id": "lp2_024",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 10.530253,
+      "e_rec": 0.145497,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 1.563523
+    },
+    {
+      "id": "lp2_025",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 1.589495,
+      "e_rec": 0.267866,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.170827
+    },
+    {
+      "id": "lp2_026",
+      "task": "lp2",
+      "raw_label": "right_col",
+      "label": 1,
+      "e_contain": 3.42484,
+      "e_rec": 0.61119,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.123381
+    },
+    {
+      "id": "lp2_027",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 1.316797,
+      "e_rec": 0.044524,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 1.037627
+    },
+    {
+      "id": "lp2_028",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 2.318493,
+      "e_rec": 0.680106,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.235807
+    },
+    {
+      "id": "lp2_029",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 0.91892,
+      "e_rec": 0.715513,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.088896
+    },
+    {
+      "id": "lp2_030",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 2.664672,
+      "e_rec": 1.583505,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.857841
+    },
+    {
+      "id": "lp2_031",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 2.3098,
+      "e_rec": 0.434895,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.182458
+    },
+    {
+      "id": "lp2_032",
+      "task": "lp2",
+      "raw_label": "left_col",
+      "label": 1,
+      "e_contain": 2.3098,
+      "e_rec": 0.715513,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.505442
+    },
+    {
+      "id": "lp2_033",
+      "task": "lp2",
+      "raw_label": "right_col",
+      "label": 1,
+      "e_contain": 12.402017,
+      "e_rec": 0.656786,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 4.776364
+    },
+    {
+      "id": "lp2_034",
+      "task": "lp2",
+      "raw_label": "right_col",
+      "label": 1,
+      "e_contain": 12.402017,
+      "e_rec": 0.656786,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.537091
+    },
+    {
+      "id": "lp2_035",
+      "task": "lp2",
+      "raw_label": "front_col",
+      "label": 1,
+      "e_contain": 5.315328,
+      "e_rec": 5.084091,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.547712
+    },
+    {
+      "id": "lp2_036",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 2.433814,
+      "e_rec": 0.384486,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.109207
+    },
+    {
+      "id": "lp2_037",
+      "task": "lp2",
+      "raw_label": "right_col",
+      "label": 1,
+      "e_contain": 2.683808,
+      "e_rec": 1.039563,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 1.243607
+    },
+    {
+      "id": "lp2_038",
+      "task": "lp2",
+      "raw_label": "front_col",
+      "label": 1,
+      "e_contain": 2.235512,
+      "e_rec": 1.017338,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.375305
+    },
+    {
+      "id": "lp2_039",
+      "task": "lp2",
+      "raw_label": "front_col",
+      "label": 1,
+      "e_contain": 7.093222,
+      "e_rec": 2.835941,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.421644
+    },
+    {
+      "id": "lp2_040",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 13.628631,
+      "e_rec": 1.869667,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.647634
+    },
+    {
+      "id": "lp2_041",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 14.150772,
+      "e_rec": 2.804086,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.023109
+    },
+    {
+      "id": "lp2_042",
+      "task": "lp2",
+      "raw_label": "front_col",
+      "label": 1,
+      "e_contain": 0.891834,
+      "e_rec": 1.231407,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.790785
+    },
+    {
+      "id": "lp2_043",
+      "task": "lp2",
+      "raw_label": "front_col",
+      "label": 1,
+      "e_contain": 12.286728,
+      "e_rec": 4.2059,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 7.335296
+    },
+    {
+      "id": "lp2_044",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 0.805492,
+      "e_rec": 0.333057,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.027858
+    },
+    {
+      "id": "lp2_045",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 0.805492,
+      "e_rec": 0.333057,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.027858
+    },
+    {
+      "id": "lp2_046",
+      "task": "lp2",
+      "raw_label": "back_col",
+      "label": 1,
+      "e_contain": 7.527428,
+      "e_rec": 1.160627,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 1.240367
+    },
+    {
+      "id": "lp3_010",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 2.181159,
+      "e_rec": 0.361579,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.470696
+    },
+    {
+      "id": "lp3_011",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.006914
+    },
+    {
+      "id": "lp3_012",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.293822,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp3_013",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.070974
+    },
+    {
+      "id": "lp3_014",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.140669,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.100194
+    },
+    {
+      "id": "lp3_015",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp3_016",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp3_017",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.078168,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.014809
+    },
+    {
+      "id": "lp3_018",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.268907,
+      "e_rec": 0.306194,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp3_019",
+      "task": "lp3",
+      "raw_label": "ok",
+      "label": 0,
+      "e_contain": 0.228916,
+      "e_rec": 0.485789,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp3_020",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 14.127995,
+      "e_rec": 2.52852,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.119099
+    },
+    {
+      "id": "lp3_021",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 31.712581,
+      "e_rec": 0.556086,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.299881
+    },
+    {
+      "id": "lp3_022",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 10.217644,
+      "e_rec": 0.210093,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.384962
+    },
+    {
+      "id": "lp3_023",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 11.487249,
+      "e_rec": 0.715513,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.863023
+    },
+    {
+      "id": "lp3_024",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 10.530253,
+      "e_rec": 0.145497,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 1.563523
+    },
+    {
+      "id": "lp3_025",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 1.589495,
+      "e_rec": 0.267866,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.170827
+    },
+    {
+      "id": "lp3_026",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 3.42484,
+      "e_rec": 0.61119,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.123381
+    },
+    {
+      "id": "lp3_027",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 1.316797,
+      "e_rec": 0.044524,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 1.037627
+    },
+    {
+      "id": "lp3_028",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 2.318493,
+      "e_rec": 0.680106,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.235807
+    },
+    {
+      "id": "lp3_029",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 0.91892,
+      "e_rec": 0.715513,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.088896
+    },
+    {
+      "id": "lp3_030",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 2.664672,
+      "e_rec": 1.583505,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.857841
+    },
+    {
+      "id": "lp3_031",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 2.3098,
+      "e_rec": 0.434895,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.182458
+    },
+    {
+      "id": "lp3_032",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 2.3098,
+      "e_rec": 0.715513,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.505442
+    },
+    {
+      "id": "lp3_033",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 12.402017,
+      "e_rec": 0.656786,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 4.776364
+    },
+    {
+      "id": "lp3_034",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 12.402017,
+      "e_rec": 0.656786,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.537091
+    },
+    {
+      "id": "lp3_035",
+      "task": "lp3",
+      "raw_label": "lost",
+      "label": 1,
+      "e_contain": 5.315328,
+      "e_rec": 5.084091,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.547712
+    },
+    {
+      "id": "lp3_036",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 2.433814,
+      "e_rec": 0.384486,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.109207
+    },
+    {
+      "id": "lp3_037",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 2.683808,
+      "e_rec": 1.039563,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 1.243607
+    },
+    {
+      "id": "lp3_038",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 2.235512,
+      "e_rec": 1.017338,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.375305
+    },
+    {
+      "id": "lp3_039",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 7.093222,
+      "e_rec": 2.835941,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.421644
+    },
+    {
+      "id": "lp3_040",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 13.628631,
+      "e_rec": 1.869667,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.647634
+    },
+    {
+      "id": "lp3_041",
+      "task": "lp3",
+      "raw_label": "lost",
+      "label": 1,
+      "e_contain": 14.150772,
+      "e_rec": 2.804086,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.023109
+    },
+    {
+      "id": "lp3_042",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 0.891834,
+      "e_rec": 1.231407,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.790785
+    },
+    {
+      "id": "lp3_043",
+      "task": "lp3",
+      "raw_label": "lost",
+      "label": 1,
+      "e_contain": 12.286728,
+      "e_rec": 4.2059,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 7.335296
+    },
+    {
+      "id": "lp3_044",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 0.805492,
+      "e_rec": 0.333057,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.027858
+    },
+    {
+      "id": "lp3_045",
+      "task": "lp3",
+      "raw_label": "slightly_moved",
+      "label": 1,
+      "e_contain": 0.805492,
+      "e_rec": 0.333057,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.027858
+    },
+    {
+      "id": "lp3_046",
+      "task": "lp3",
+      "raw_label": "moved",
+      "label": 1,
+      "e_contain": 7.527428,
+      "e_rec": 1.160627,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 1.240367
+    },
+    {
+      "id": "lp4_012",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.20393,
+      "e_rec": 0.473715,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp4_013",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.253066,
+      "e_rec": 0.901691,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp4_014",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.400015,
+      "e_rec": 0.955479,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.000603
+    },
+    {
+      "id": "lp4_015",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.063509,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.026712
+    },
+    {
+      "id": "lp4_016",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp4_017",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.020376,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.06183
+    },
+    {
+      "id": "lp4_018",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 2.317122,
+      "e_rec": 0.362589,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp4_019",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 3.19806,
+      "e_rec": 0.89666,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.282032
+    },
+    {
+      "id": "lp4_020",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 3.018819,
+      "e_rec": 1.857478,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.080116
+    },
+    {
+      "id": "lp4_021",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 3.423884,
+      "e_rec": 1.772372,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.104578
+    },
+    {
+      "id": "lp4_022",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 3.226581,
+      "e_rec": 1.74085,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.080745
+    },
+    {
+      "id": "lp4_023",
+      "task": "lp4",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 2.974245,
+      "e_rec": 1.607669,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.047325
+    },
+    {
+      "id": "lp4_024",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 13.462039,
+      "e_rec": 1.786121,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 12.349989
+    },
+    {
+      "id": "lp4_025",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 32.331758,
+      "e_rec": 1.222811,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.344197
+    },
+    {
+      "id": "lp4_026",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 13.014768,
+      "e_rec": 1.577236,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 5.709272
+    },
+    {
+      "id": "lp4_027",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 6.054525,
+      "e_rec": 0.984394,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.421095
+    },
+    {
+      "id": "lp4_028",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 16.036568,
+      "e_rec": 1.882017,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 8.359901
+    },
+    {
+      "id": "lp4_029",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 8.345845,
+      "e_rec": 1.365134,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 2.501539
+    },
+    {
+      "id": "lp4_030",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 11.174406,
+      "e_rec": 1.499087,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 7.990614
+    },
+    {
+      "id": "lp4_031",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 8.180935,
+      "e_rec": 2.419619,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.255389
+    },
+    {
+      "id": "lp4_032",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 11.899581,
+      "e_rec": 2.419619,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 1.827414
+    },
+    {
+      "id": "lp4_033",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 67.426668,
+      "e_rec": 2.776472,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 8.177286
+    },
+    {
+      "id": "lp4_034",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 34.853249,
+      "e_rec": 38.101689,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 22.335987
+    },
+    {
+      "id": "lp4_035",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 51.30355,
+      "e_rec": 3.485847,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 27.952668
+    },
+    {
+      "id": "lp4_036",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 14.886717,
+      "e_rec": 2.116465,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 6.038736
+    },
+    {
+      "id": "lp4_037",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 63.883471,
+      "e_rec": 0.800095,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 19.677488
+    },
+    {
+      "id": "lp4_038",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 20.890431,
+      "e_rec": 0.852053,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.935266
+    },
+    {
+      "id": "lp4_039",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 163.351253,
+      "e_rec": 29.371194,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 113.185396
+    },
+    {
+      "id": "lp4_040",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 3.148633,
+      "e_rec": 0.031301,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 2.935648
+    },
+    {
+      "id": "lp4_041",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 4.981504,
+      "e_rec": 0.419619,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.376172
+    },
+    {
+      "id": "lp4_042",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 24.382532,
+      "e_rec": 21.403819,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.426872
+    },
+    {
+      "id": "lp4_043",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 16.198882,
+      "e_rec": 0.579866,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 7.816681
+    },
+    {
+      "id": "lp4_044",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 13.462039,
+      "e_rec": 1.786121,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 12.349989
+    },
+    {
+      "id": "lp4_045",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 29.595788,
+      "e_rec": 1.127632,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 12.621001
+    },
+    {
+      "id": "lp4_046",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 3.262708,
+      "e_rec": 1.786121,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 0.511723
+    },
+    {
+      "id": "lp4_047",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 13.691709,
+      "e_rec": 3.419619,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 2.563405
+    },
+    {
+      "id": "lp4_048",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 20.653115,
+      "e_rec": 2.271415,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.114166
+    },
+    {
+      "id": "lp4_049",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 44.768353,
+      "e_rec": 2.778518,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 14.103579
+    },
+    {
+      "id": "lp4_050",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 12.384298,
+      "e_rec": 1.786121,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 2.100798
+    },
+    {
+      "id": "lp4_051",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 62.836427,
+      "e_rec": 2.419619,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 22.697847
+    },
+    {
+      "id": "lp4_052",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 51.72338,
+      "e_rec": 2.778518,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 13.526659
+    },
+    {
+      "id": "lp4_053",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 775.585617,
+      "e_rec": 407.840815,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 51.480239
+    },
+    {
+      "id": "lp4_054",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 98.074506,
+      "e_rec": 5.39269,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 47.303296
+    },
+    {
+      "id": "lp4_055",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 469.701916,
+      "e_rec": 337.897034,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 132.100055
+    },
+    {
+      "id": "lp4_056",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 285.371626,
+      "e_rec": 263.138764,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 62.767381
+    },
+    {
+      "id": "lp4_057",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 342.202182,
+      "e_rec": 203.609375,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 126.385913
+    },
+    {
+      "id": "lp4_058",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 823.209696,
+      "e_rec": 434.261789,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 27.368373
+    },
+    {
+      "id": "lp4_059",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 175.196501,
+      "e_rec": 36.304199,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 81.542651
+    },
+    {
+      "id": "lp4_060",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 129.651089,
+      "e_rec": 25.923025,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 51.870733
+    },
+    {
+      "id": "lp4_061",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 97.477214,
+      "e_rec": 3.727342,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 47.407099
+    },
+    {
+      "id": "lp4_062",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 605.319294,
+      "e_rec": 13.454423,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 124.155882
+    },
+    {
+      "id": "lp4_063",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 426.218765,
+      "e_rec": 277.92129,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 90.665987
+    },
+    {
+      "id": "lp4_064",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 442.334087,
+      "e_rec": 7.655584,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 97.260097
+    },
+    {
+      "id": "lp4_065",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 400.273657,
+      "e_rec": 1.702396,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 97.497064
+    },
+    {
+      "id": "lp4_066",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 11.528149,
+      "e_rec": 1.598874,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 7.237898
+    },
+    {
+      "id": "lp4_067",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 52.888103,
+      "e_rec": 37.459829,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 18.973186
+    },
+    {
+      "id": "lp4_068",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 504.073748,
+      "e_rec": 45.961335,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 138.434372
+    },
+    {
+      "id": "lp4_069",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 17.738095,
+      "e_rec": 2.565258,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.490641
+    },
+    {
+      "id": "lp4_070",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 496.367371,
+      "e_rec": 23.558574,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 93.703055
+    },
+    {
+      "id": "lp4_071",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 46.620168,
+      "e_rec": 20.615715,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 7.306294
+    },
+    {
+      "id": "lp4_072",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 379.214603,
+      "e_rec": 335.447987,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 159.247901
+    },
+    {
+      "id": "lp4_073",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 47.055477,
+      "e_rec": 52.27001,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 8.401164
+    },
+    {
+      "id": "lp4_074",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 11.930752,
+      "e_rec": 10.676952,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 4.77755
+    },
+    {
+      "id": "lp4_075",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 539.015868,
+      "e_rec": 416.065374,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 140.088741
+    },
+    {
+      "id": "lp4_076",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 2.777311,
+      "e_rec": 2.461071,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.890913
+    },
+    {
+      "id": "lp4_077",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 426.664104,
+      "e_rec": 360.514528,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 83.818946
+    },
+    {
+      "id": "lp4_078",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 6.216591,
+      "e_rec": 0.895231,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 3.709127
+    },
+    {
+      "id": "lp4_079",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 528.602901,
+      "e_rec": 462.427292,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 86.911855
+    },
+    {
+      "id": "lp4_080",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 93.792205,
+      "e_rec": 0.196471,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 30.594109
+    },
+    {
+      "id": "lp4_081",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 57.178795,
+      "e_rec": 65.520354,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 12.031768
+    },
+    {
+      "id": "lp4_082",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 28.217438,
+      "e_rec": 16.834042,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 2.432537
+    },
+    {
+      "id": "lp4_083",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 9.908162,
+      "e_rec": 13.608574,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 4.386469
+    },
+    {
+      "id": "lp4_084",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 185.485227,
+      "e_rec": 27.987121,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 92.708335
+    },
+    {
+      "id": "lp4_085",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 277.630431,
+      "e_rec": 301.0949,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 42.767202
+    },
+    {
+      "id": "lp4_086",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 413.10039,
+      "e_rec": 416.39858,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 43.688448
+    },
+    {
+      "id": "lp4_087",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 5.656905,
+      "e_rec": 4.221917,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.34368
+    },
+    {
+      "id": "lp4_088",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 19.87442,
+      "e_rec": 8.853191,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 10.318261
+    },
+    {
+      "id": "lp4_089",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 23.217877,
+      "e_rec": 17.254251,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 5.591055
+    },
+    {
+      "id": "lp4_090",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 10.71729,
+      "e_rec": 0.747669,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 1.944157
+    },
+    {
+      "id": "lp4_091",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 20.531737,
+      "e_rec": 20.357838,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 4.492189
+    },
+    {
+      "id": "lp4_092",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 3.43511,
+      "e_rec": 2.879729,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.984644
+    },
+    {
+      "id": "lp4_093",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 17.43378,
+      "e_rec": 16.154401,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 4.282671
+    },
+    {
+      "id": "lp4_094",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 8.530129,
+      "e_rec": 4.47492,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.443074
+    },
+    {
+      "id": "lp4_095",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 17.421475,
+      "e_rec": 8.474241,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 13.743558
+    },
+    {
+      "id": "lp4_096",
+      "task": "lp4",
+      "raw_label": "obstruction",
+      "label": 1,
+      "e_contain": 237.166683,
+      "e_rec": 235.389054,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 36.996976
+    },
+    {
+      "id": "lp4_097",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 3.010391,
+      "e_rec": 5.060508,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.24053
+    },
+    {
+      "id": "lp4_098",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 86.794727,
+      "e_rec": 2.865177,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 25.434158
+    },
+    {
+      "id": "lp4_099",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 56.036674,
+      "e_rec": 1.756453,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 33.05861
+    },
+    {
+      "id": "lp4_100",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 1.806214,
+      "e_rec": 1.786121,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.165704
+    },
+    {
+      "id": "lp4_101",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 22.903033,
+      "e_rec": 2.147784,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 10.325157
+    },
+    {
+      "id": "lp4_102",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 5.282756,
+      "e_rec": 1.666985,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.911821
+    },
+    {
+      "id": "lp4_103",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 2.992509,
+      "e_rec": 1.954742,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.010515
+    },
+    {
+      "id": "lp4_104",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 47.548119,
+      "e_rec": 2.071612,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 13.512897
+    },
+    {
+      "id": "lp4_105",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 5.161958,
+      "e_rec": 2.778518,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.023794
+    },
+    {
+      "id": "lp4_106",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 28.59873,
+      "e_rec": 2.116465,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.216182
+    },
+    {
+      "id": "lp4_107",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 30.207759,
+      "e_rec": 1.786121,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 13.296413
+    },
+    {
+      "id": "lp4_108",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 6.374538,
+      "e_rec": 1.419619,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 1.652214
+    },
+    {
+      "id": "lp4_109",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 36.11636,
+      "e_rec": 4.473998,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 19.495748
+    },
+    {
+      "id": "lp4_110",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 9.495012,
+      "e_rec": 3.523557,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 10.03487
+    },
+    {
+      "id": "lp4_111",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 39.686746,
+      "e_rec": 2.147784,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 15.903644
+    },
+    {
+      "id": "lp4_112",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 13.257837,
+      "e_rec": 1.422692,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 6.088721
+    },
+    {
+      "id": "lp4_113",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 11.453183,
+      "e_rec": 1.961803,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.172505
+    },
+    {
+      "id": "lp4_114",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 3.786505,
+      "e_rec": 2.116465,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 0.768193
+    },
+    {
+      "id": "lp4_115",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 12.149353,
+      "e_rec": 1.983521,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 3.059154
+    },
+    {
+      "id": "lp4_116",
+      "task": "lp4",
+      "raw_label": "collision",
+      "label": 1,
+      "e_contain": 3.617945,
+      "e_rec": 1.901035,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.967359
+    },
+    {
+      "id": "lp5_020",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 14.959257,
+      "e_rec": 2.499529,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.919395
+    },
+    {
+      "id": "lp5_021",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 16.989075,
+      "e_rec": 0.04268,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 8.354859
+    },
+    {
+      "id": "lp5_022",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 7.307648,
+      "e_rec": 0.209781,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.657325
+    },
+    {
+      "id": "lp5_023",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 6.272485,
+      "e_rec": 0.05366,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.149768
+    },
+    {
+      "id": "lp5_024",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 4.607955,
+      "e_rec": 0.014403,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.92206
+    },
+    {
+      "id": "lp5_025",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.593615,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_026",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.877843,
+      "e_rec": 0.255112,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.054669
+    },
+    {
+      "id": "lp5_027",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.243955,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.537634
+    },
+    {
+      "id": "lp5_028",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.297046,
+      "e_rec": 0.670677,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_029",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.085491,
+      "e_rec": 0.05366,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.103551
+    },
+    {
+      "id": "lp5_030",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.78089,
+      "e_rec": 0.113438,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.314021
+    },
+    {
+      "id": "lp5_031",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 1.502622,
+      "e_rec": 0.431802,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.136821
+    },
+    {
+      "id": "lp5_032",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.502622,
+      "e_rec": 0.404129,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.333674
+    },
+    {
+      "id": "lp5_033",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 10.40868,
+      "e_rec": 0.61561,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 3.841162
+    },
+    {
+      "id": "lp5_034",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 10.40868,
+      "e_rec": 0.61561,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 4.349701
+    },
+    {
+      "id": "lp5_035",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 4.494201,
+      "e_rec": 0.27062,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 2.084227
+    },
+    {
+      "id": "lp5_036",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.126342,
+      "e_rec": 0.567918,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.072785
+    },
+    {
+      "id": "lp5_037",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.284299,
+      "e_rec": 0.567918,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.588575
+    },
+    {
+      "id": "lp5_038",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 2.066389,
+      "e_rec": 0.652359,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.390808
+    },
+    {
+      "id": "lp5_039",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 4.861393,
+      "e_rec": 0.199692,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 1.168365
+    },
+    {
+      "id": "lp5_040",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 14.434765,
+      "e_rec": 0.133146,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.850928
+    },
+    {
+      "id": "lp5_041",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 6.565585,
+      "e_rec": 0.393262,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 3.786625
+    },
+    {
+      "id": "lp5_042",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.511791,
+      "e_rec": 0.089189,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.639302
+    },
+    {
+      "id": "lp5_043",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 5.977416,
+      "e_rec": 0.61213,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 5.63758
+    },
+    {
+      "id": "lp5_044",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.296874,
+      "e_rec": 0.260778,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.013785
+    },
+    {
+      "id": "lp5_045",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.296874,
+      "e_rec": 0.260778,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.013785
+    },
+    {
+      "id": "lp5_046",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 8.026544,
+      "e_rec": 1.148557,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 1.232481
+    },
+    {
+      "id": "lp5_049",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.012461,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_050",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.161903,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_051",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_052",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.020267,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_053",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.050799,
+      "e_rec": 0.38175,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_054",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.0,
+      "e_rec": 0.106696,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_055",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.136381,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_056",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.229592,
+      "e_rec": 0.324078,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.014746
+    },
+    {
+      "id": "lp5_057",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.250556,
+      "e_rec": 0.324078,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_058",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.210015,
+      "e_rec": 0.324078,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_059",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.298195,
+      "e_rec": 0.679786,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_060",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.289588,
+      "e_rec": 0.38175,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_061",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.265467,
+      "e_rec": 0.35178,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_062",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.236411,
+      "e_rec": 0.119945,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.023302
+    },
+    {
+      "id": "lp5_063",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.050277,
+      "e_rec": 0.116129,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_064",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.121286,
+      "e_rec": 0.083714,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.007617
+    },
+    {
+      "id": "lp5_065",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.33726,
+      "e_rec": 0.3009,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_066",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.427103,
+      "e_rec": 0.341284,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.002002
+    },
+    {
+      "id": "lp5_067",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.408823,
+      "e_rec": 0.539656,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_068",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.450134,
+      "e_rec": 0.521929,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.007178
+    },
+    {
+      "id": "lp5_069",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.430012,
+      "e_rec": 0.515364,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.003362
+    },
+    {
+      "id": "lp5_070",
+      "task": "lp5",
+      "raw_label": "normal",
+      "label": 0,
+      "e_contain": 0.404277,
+      "e_rec": 0.487624,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_071",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.082646,
+      "e_rec": 0.332281,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.849861
+    },
+    {
+      "id": "lp5_072",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 2.04857,
+      "e_rec": 0.407462,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.579945
+    },
+    {
+      "id": "lp5_073",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.409739,
+      "e_rec": 0.481285,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_074",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.212,
+      "e_rec": 0.357803,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_075",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.034634,
+      "e_rec": 0.544767,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.815994
+    },
+    {
+      "id": "lp5_076",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.417734,
+      "e_rec": 0.437107,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_077",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.398634,
+      "e_rec": 0.465007,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.091688
+    },
+    {
+      "id": "lp5_078",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.394122,
+      "e_rec": 0.38175,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_079",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.136614,
+      "e_rec": 0.257303,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.02957
+    },
+    {
+      "id": "lp5_080",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 6.1475,
+      "e_rec": 0.600123,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.436597
+    },
+    {
+      "id": "lp5_081",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 2.404633,
+      "e_rec": 5.226637,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 3.042551
+    },
+    {
+      "id": "lp5_082",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 4.264391,
+      "e_rec": 0.402293,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 3.502567
+    },
+    {
+      "id": "lp5_083",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.406249,
+      "e_rec": 0.422207,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.493245
+    },
+    {
+      "id": "lp5_084",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 6.001669,
+      "e_rec": 0.297153,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.013898
+    },
+    {
+      "id": "lp5_085",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.919051,
+      "e_rec": 0.330238,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 1.046315
+    },
+    {
+      "id": "lp5_086",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 18.004659,
+      "e_rec": 18.629277,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 13.779471
+    },
+    {
+      "id": "lp5_087",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.053882,
+      "e_rec": 0.159285,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.029969
+    },
+    {
+      "id": "lp5_088",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.048425,
+      "e_rec": 0.043749,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_089",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 3.269875,
+      "e_rec": 2.721971,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.831244
+    },
+    {
+      "id": "lp5_090",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.099856,
+      "e_rec": 0.094728,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.232831
+    },
+    {
+      "id": "lp5_091",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.082646,
+      "e_rec": 0.332281,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.849861
+    },
+    {
+      "id": "lp5_092",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 5.470666,
+      "e_rec": 0.220878,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.331993
+    },
+    {
+      "id": "lp5_093",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.433697,
+      "e_rec": 0.416751,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_094",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 1.22187,
+      "e_rec": 0.49513,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.076839
+    },
+    {
+      "id": "lp5_095",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 2.597526,
+      "e_rec": 0.625874,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_096",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 6.122891,
+      "e_rec": 0.488546,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 0.54709
+    },
+    {
+      "id": "lp5_097",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 1.255328,
+      "e_rec": 0.280292,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_098",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 13.61177,
+      "e_rec": 0.397846,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 1.965849
+    },
+    {
+      "id": "lp5_099",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 8.233314,
+      "e_rec": 0.497055,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.640502
+    },
+    {
+      "id": "lp5_100",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 77.201953,
+      "e_rec": 85.503275,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 12.236957
+    },
+    {
+      "id": "lp5_101",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 8.105259,
+      "e_rec": 3.251058,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 12.955381
+    },
+    {
+      "id": "lp5_102",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 57.701513,
+      "e_rec": 194.767083,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 39.620116
+    },
+    {
+      "id": "lp5_103",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 27.206956,
+      "e_rec": 86.852178,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 20.517239
+    },
+    {
+      "id": "lp5_104",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 33.002881,
+      "e_rec": 40.673219,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 18.966867
+    },
+    {
+      "id": "lp5_105",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 82.058946,
+      "e_rec": 105.725102,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 10.460028
+    },
+    {
+      "id": "lp5_106",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 15.970628,
+      "e_rec": 8.132033,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 28.710636
+    },
+    {
+      "id": "lp5_107",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 11.344361,
+      "e_rec": 5.394191,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 15.017632
+    },
+    {
+      "id": "lp5_108",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 17.056218,
+      "e_rec": 1.985217,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 9.164421
+    },
+    {
+      "id": "lp5_109",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 59.837161,
+      "e_rec": 2.181036,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 38.377787
+    },
+    {
+      "id": "lp5_110",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 41.571402,
+      "e_rec": 82.147501,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 27.19312
+    },
+    {
+      "id": "lp5_111",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 43.21494,
+      "e_rec": 4.971098,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 35.827098
+    },
+    {
+      "id": "lp5_112",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 38.925362,
+      "e_rec": 0.446043,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 31.564152
+    },
+    {
+      "id": "lp5_113",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 0.0,
+      "e_rec": 0.485792,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 1.266681
+    },
+    {
+      "id": "lp5_114",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 4.472522,
+      "e_rec": 6.066247,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 3.941941
+    },
+    {
+      "id": "lp5_115",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 49.511526,
+      "e_rec": 34.087536,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 34.225265
+    },
+    {
+      "id": "lp5_116",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.344095,
+      "e_rec": 0.494176,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.348691
+    },
+    {
+      "id": "lp5_117",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 48.725582,
+      "e_rec": 3.170781,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 29.733385
+    },
+    {
+      "id": "lp5_118",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 2.857634,
+      "e_rec": 3.276122,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.832188
+    },
+    {
+      "id": "lp5_119",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 75.540952,
+      "e_rec": 254.128127,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 44.883781
+    },
+    {
+      "id": "lp5_120",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 2.902029,
+      "e_rec": 9.151031,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 2.092024
+    },
+    {
+      "id": "lp5_121",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 1.144248,
+      "e_rec": 7.267658,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.855354
+    },
+    {
+      "id": "lp5_122",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 56.786197,
+      "e_rec": 200.389371,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 42.572551
+    },
+    {
+      "id": "lp5_123",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.384193,
+      "e_rec": 0.148758,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_124",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 41.61682,
+      "e_rec": 103.144033,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 23.358261
+    },
+    {
+      "id": "lp5_125",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.126254,
+      "e_rec": 0.298553,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.415619
+    },
+    {
+      "id": "lp5_126",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 63.205317,
+      "e_rec": 249.602138,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 26.911271
+    },
+    {
+      "id": "lp5_127",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 7.668524,
+      "e_rec": 0.193688,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 9.282596
+    },
+    {
+      "id": "lp5_128",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 3.934467,
+      "e_rec": 11.91092,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 3.589615
+    },
+    {
+      "id": "lp5_129",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.980812,
+      "e_rec": 1.770141,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 1.023581
+    },
+    {
+      "id": "lp5_130",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.286941,
+      "e_rec": 9.496002,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.912176
+    },
+    {
+      "id": "lp5_131",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 20.569179,
+      "e_rec": 20.425224,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 30.921273
+    },
+    {
+      "id": "lp5_132",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 26.417462,
+      "e_rec": 75.358463,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 11.089609
+    },
+    {
+      "id": "lp5_133",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 40.23351,
+      "e_rec": 144.121701,
+      "n_axes_exceeding_1w": 6,
+      "e_func": 11.620958
+    },
+    {
+      "id": "lp5_134",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.0,
+      "e_rec": 1.307665,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.081181
+    },
+    {
+      "id": "lp5_135",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 3.089765,
+      "e_rec": 5.092045,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.610086
+    },
+    {
+      "id": "lp5_136",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.470926,
+      "e_rec": 2.732041,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.714805
+    },
+    {
+      "id": "lp5_137",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.0,
+      "e_rec": 0.308496,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.108488
+    },
+    {
+      "id": "lp5_138",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.196977,
+      "e_rec": 2.504106,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 1.145308
+    },
+    {
+      "id": "lp5_139",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.0,
+      "e_rec": 1.340941,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_140",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.0,
+      "e_rec": 2.07861,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.622987
+    },
+    {
+      "id": "lp5_141",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.0,
+      "e_rec": 2.253589,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.006269
+    },
+    {
+      "id": "lp5_142",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 1.573464,
+      "e_rec": 5.23362,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.475182
+    },
+    {
+      "id": "lp5_143",
+      "task": "lp5",
+      "raw_label": "bottom_obstruction",
+      "label": 1,
+      "e_contain": 31.938022,
+      "e_rec": 129.483705,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 8.684812
+    },
+    {
+      "id": "lp5_144",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 0.028452,
+      "e_rec": 2.998564,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.075262
+    },
+    {
+      "id": "lp5_145",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 13.51085,
+      "e_rec": 1.329879,
+      "n_axes_exceeding_1w": 5,
+      "e_func": 5.578474
+    },
+    {
+      "id": "lp5_146",
+      "task": "lp5",
+      "raw_label": "bottom_collision",
+      "label": 1,
+      "e_contain": 11.946413,
+      "e_rec": 0.518614,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 3.565262
+    },
+    {
+      "id": "lp5_147",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.172184,
+      "e_rec": 0.487624,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.003362
+    },
+    {
+      "id": "lp5_148",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 3.831515,
+      "e_rec": 0.600123,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.104908
+    },
+    {
+      "id": "lp5_149",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.472555,
+      "e_rec": 0.499979,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_150",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.40614,
+      "e_rec": 0.559915,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.003362
+    },
+    {
+      "id": "lp5_151",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 9.19357,
+      "e_rec": 0.584258,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 0.339625
+    },
+    {
+      "id": "lp5_152",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.425374,
+      "e_rec": 0.475139,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_153",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 1.612569,
+      "e_rec": 0.49513,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.391664
+    },
+    {
+      "id": "lp5_154",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 2.621663,
+      "e_rec": 0.401015,
+      "n_axes_exceeding_1w": 2,
+      "e_func": 0.298432
+    },
+    {
+      "id": "lp5_155",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.363422,
+      "e_rec": 0.367337,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.011705
+    },
+    {
+      "id": "lp5_156",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 7.067646,
+      "e_rec": 0.0,
+      "n_axes_exceeding_1w": 3,
+      "e_func": 1.754783
+    },
+    {
+      "id": "lp5_157",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 0.375666,
+      "e_rec": 1.830318,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.034633
+    },
+    {
+      "id": "lp5_158",
+      "task": "lp5",
+      "raw_label": "collision_in_part",
+      "label": 1,
+      "e_contain": 7.841707,
+      "e_rec": 0.600123,
+      "n_axes_exceeding_1w": 4,
+      "e_func": 0.573094
+    },
+    {
+      "id": "lp5_159",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.2282,
+      "e_rec": 0.449095,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.124333
+    },
+    {
+      "id": "lp5_160",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.825937,
+      "e_rec": 0.561386,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_161",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.428554,
+      "e_rec": 0.434923,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_162",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 1.197787,
+      "e_rec": 0.565909,
+      "n_axes_exceeding_1w": 1,
+      "e_func": 0.0
+    },
+    {
+      "id": "lp5_163",
+      "task": "lp5",
+      "raw_label": "collision_in_tool",
+      "label": 1,
+      "e_contain": 0.469926,
+      "e_rec": 0.548728,
+      "n_axes_exceeding_1w": 0,
+      "e_func": 0.0
+    }
+  ]
+}
