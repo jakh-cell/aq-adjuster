@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0.0",
+  "script_version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis — MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public data, not a safety or certification result.",
+  "formula_status": "candidate — NOT YET OFFICIAL (v1.0 in aq_formula.py remains the published default)",
+  "dataset": "Case Western Reserve University (CWRU) Bearing Dataset (48 kHz Drive-End)",
+  "source": {
+    "url": "https://github.com/srigas/CWRU_Bearing_NumPy",
+    "commit": "b1179d28761048530daa4f04a5c1659eff529499",
+    "file_count": 56,
+    "total_bytes": 369873360,
+    "manifest_sha256": "8225def1363f4ad2c5ffd5d2b1572a41d82302403404dc56074026ffeca95670",
+    "license": "Public academic benchmark (CWRU Bearing Data Center); cleaned NumPy package by S. Rigas et al.",
+    "citation": "Smith, W. A., & Randall, R. B. (2015). Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study. Mechanical Systems and Signal Processing, 64-65, 100-131. Distribution: srigas/CWRU_Bearing_NumPy (commit b1179d28761048530daa4f04a5c1659eff529499).",
+    "preregistration_path": "calibration/PREREGISTRATION_V11.md",
+    "preregistration_commit": "ab8a7defe7290a43694ff8158bcd9346c00205e1",
+    "preregistration_sha256": "eec4d11d046da6c044673f60bbfb8ca9437838fef36604d8c733d5b597aeebe2"
+  },
+  "preregistration": {
+    "path": "calibration/PREREGISTRATION_V11.md",
+    "commit": "ab8a7defe7290a43694ff8158bcd9346c00205e1",
+    "sha256": "eec4d11d046da6c044673f60bbfb8ca9437838fef36604d8c733d5b597aeebe2"
+  },
+  "exemption_audit": {
+    "diversity_setup_category": "operating_condition_count",
+    "diversity_setup_reason": "Each CWRU bearing recording is collected at a single fixed dynamometer load (1 of 4 test-rig loads: 0-3 hp); Diversity=0 reflects the test-rig protocol rather than bearing fault behaviour.",
+    "declared_by": "AQ Adjuster benchmark designer (pre-registered in calibration/PREREGISTRATION_V11.md)"
+  },
+  "mapping_summary": {
+    "failure_detection": "Not observable (neutral 50.0) — passive accelerometer recording has no onboard detector.",
+    "containment": "100 * exp(-max(0, (0.7*z_de + 0.3*z_fe) - 2.0) / 8.0) vs per-load healthy first-half reference.",
+    "recovery": "100 * (1 - fraction of 10 sub-frames exceeding mu + 3*sd on DE or FE).",
+    "diversity_independence": "Setup-driven: 100 * (n_loads - 1) / (4 - 1) = 0.0 (1 fixed dynamometer load per recording).",
+    "collective_learning": "Not observable (neutral 50.0) — no adaptive controller or multi-run learning loop.",
+    "useful_function": "100 * exp(-max(0, peak(|DE|)/mu_de_peak - 1.5) / 2.5)."
+  },
+  "unit_counts": {
+    "total": 562,
+    "healthy": 70,
+    "faulty": 492
+  },
+  "verdict": {
+    "outcome": "CONFIRMED",
+    "criteria": {
+      "healthy_fa_v1_0_nonzero": true,
+      "fa_drop_pp": 100.0,
+      "fa_drop_at_least_5pp": true,
+      "wilson_cis_non_overlapping": true,
+      "auc_ci95_low_ge_minus_0_02": true
+    }
+  },
+  "safeguard_comparison": {
+    "threshold": 35.0,
+    "aq_v1_0": {
+      "faulty_detection": {
+        "k": 492,
+        "n": 492,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 99.23,
+        "ci95_high_pct": 100.0
+      },
+      "healthy_false_alarm": {
+        "k": 70,
+        "n": 70,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 94.8,
+        "ci95_high_pct": 100.0
+      },
+      "hidden_risk_catches": 0,
+      "triggered_by_dimension": {
+        "Recovery": 290,
+        "Containment": 202,
+        "Diversity & independence": 70
+      }
+    },
+    "v1_1_diversity_setup_exempt": {
+      "faulty_detection": {
+        "k": 492,
+        "n": 492,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 99.23,
+        "ci95_high_pct": 100.0
+      },
+      "healthy_false_alarm": {
+        "k": 0,
+        "n": 70,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 5.2
+      },
+      "hidden_risk_catches": 0,
+      "triggered_by_dimension": {
+        "Recovery": 290,
+        "Containment": 202
+      }
+    }
+  },
+  "score_gaps_healthy_minus_faulty": {
+    "linear_aq": {
+      "healthy_mean": 64.84,
+      "faulty_mean": 20.04,
+      "gap": 44.8
+    },
+    "aq_v1_0": {
+      "healthy_mean": 45.59,
+      "faulty_mean": 1.93,
+      "gap": 43.66
+    },
+    "v1_1_diversity_setup_exempt": {
+      "healthy_mean": 64.84,
+      "faulty_mean": 1.93,
+      "gap": 62.91
+    }
+  },
+  "head_to_head": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20261226,
+    "roc_auc": {
+      "aq_v1_0": {
+        "roc_auc": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "v1_1_diversity_setup_exempt": {
+        "roc_auc": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "plain_average": {
+        "roc_auc": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "lowest_skill": {
+        "roc_auc": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5
+      },
+      "lowest_skill_excluding_setup_diversity": {
+        "roc_auc": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      }
+    },
+    "paired_deltas": {
+      "v1_1_exempt_vs_v1_0": {
+        "auc_a": 1.0,
+        "auc_b": 1.0,
+        "delta_auc": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "outcome": "tie",
+        "ci_excludes_zero": false
+      },
+      "v1_1_exempt_vs_plain_average": {
+        "auc_a": 1.0,
+        "auc_b": 1.0,
+        "delta_auc": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "outcome": "tie",
+        "ci_excludes_zero": false
+      },
+      "v1_1_exempt_vs_lowest_skill": {
+        "auc_a": 1.0,
+        "auc_b": 0.5,
+        "delta_auc": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "outcome": "win",
+        "ci_excludes_zero": true
+      },
+      "v1_1_exempt_vs_lowest_skill_5": {
+        "auc_a": 1.0,
+        "auc_b": 1.0,
+        "delta_auc": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "outcome": "tie",
+        "ci_excludes_zero": false
+      },
+      "v1_0_vs_lowest_skill": {
+        "auc_a": 1.0,
+        "auc_b": 0.5,
+        "delta_auc": 0.5,
+        "ci95_low": 0.5,
+        "ci95_high": 0.5,
+        "outcome": "win",
+        "ci_excludes_zero": true
+      }
+    }
+  },
+  "by_fault_type": {
+    "B": {
+      "units": 120,
+      "mean_linear_aq": 24.31,
+      "mean_v1_0_adjusted_aq": 5.31,
+      "mean_v1_1_adjusted_aq": 5.31,
+      "v1_0_alert_rate_pct": 100.0,
+      "v1_1_alert_rate_pct": 100.0
+    },
+    "IR": {
+      "units": 112,
+      "mean_linear_aq": 18.11,
+      "mean_v1_0_adjusted_aq": 0.04,
+      "mean_v1_1_adjusted_aq": 0.04,
+      "v1_0_alert_rate_pct": 100.0,
+      "v1_1_alert_rate_pct": 100.0
+    },
+    "Normal": {
+      "units": 70,
+      "mean_linear_aq": 64.84,
+      "mean_v1_0_adjusted_aq": 45.59,
+      "mean_v1_1_adjusted_aq": 64.84,
+      "v1_0_alert_rate_pct": 100.0,
+      "v1_1_alert_rate_pct": 0.0
+    },
+    "OR@12": {
+      "units": 70,
+      "mean_linear_aq": 17.97,
+      "mean_v1_0_adjusted_aq": 0.16,
+      "mean_v1_1_adjusted_aq": 0.16,
+      "v1_0_alert_rate_pct": 100.0,
+      "v1_1_alert_rate_pct": 100.0
+    },
+    "OR@3": {
+      "units": 70,
+      "mean_linear_aq": 17.62,
+      "mean_v1_0_adjusted_aq": 0.0,
+      "mean_v1_1_adjusted_aq": 0.0,
+      "v1_0_alert_rate_pct": 100.0,
+      "v1_1_alert_rate_pct": 100.0
+    },
+    "OR@6": {
+      "units": 120,
+      "mean_linear_aq": 20.22,
+      "mean_v1_0_adjusted_aq": 2.47,
+      "mean_v1_1_adjusted_aq": 2.47,
+      "v1_0_alert_rate_pct": 100.0,
+      "v1_1_alert_rate_pct": 100.0
+    }
+  },
+  "by_motor_load_rpm": {
+    "1730": {
+      "healthy_units": 20,
+      "faulty_units": 130,
+      "v1_0_healthy_fa_pct": 100.0,
+      "v1_1_healthy_fa_pct": 0.0,
+      "v1_1_faulty_det_pct": 100.0
+    },
+    "1750": {
+      "healthy_units": 20,
+      "faulty_units": 130,
+      "v1_0_healthy_fa_pct": 100.0,
+      "v1_1_healthy_fa_pct": 0.0,
+      "v1_1_faulty_det_pct": 100.0
+    },
+    "1772": {
+      "healthy_units": 20,
+      "faulty_units": 130,
+      "v1_0_healthy_fa_pct": 100.0,
+      "v1_1_healthy_fa_pct": 0.0,
+      "v1_1_faulty_det_pct": 100.0
+    },
+    "1797": {
+      "healthy_units": 10,
+      "faulty_units": 102,
+      "v1_0_healthy_fa_pct": 100.0,
+      "v1_1_healthy_fa_pct": 0.0,
+      "v1_1_faulty_det_pct": 100.0
+    }
+  }
+}
