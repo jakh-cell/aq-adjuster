@@ -1,0 +1,1148 @@
+{
+  "report": "AQ Adjuster v1.1 candidate (experimental) - pre-registered LODO weight calibration",
+  "script_version": "1.1.0-candidate",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory analysis of public datasets, not a safety or certification result. All results are labeled v1.1 candidate (experimental); AQ v1.0 in aq_formula.py remains unchanged as the published formula.",
+  "preregistration": {
+    "path": "calibration/PREREGISTRATION.md",
+    "commit": "928c65a42aabe22370e1610b40f79185449c00be",
+    "expected_sha256": "8670e927f3ec4f6adcdc4a31f24382af5e217c3f0d874da819f87f4d6cf7fda4",
+    "actual_sha256": "8670e927f3ec4f6adcdc4a31f24382af5e217c3f0d874da819f87f4d6cf7fda4",
+    "sha256_matches": true
+  },
+  "v1_0_constants_unchanged": {
+    "weights": {
+      "failure_detection": 18.0,
+      "containment": 12.0,
+      "recovery": 22.0,
+      "diversity_independence": 18.0,
+      "collective_learning": 16.0,
+      "useful_function": 14.0
+    },
+    "threshold": 35.0,
+    "slope": 0.55
+  },
+  "protocol": {
+    "method": "Leave-one-dataset-out (LODO) cross-validation across 4 independent labeled datasets",
+    "excluded_datasets": [
+      "mad_mast_multiagent (circular labels)"
+    ],
+    "candidate_pool_size": 5254,
+    "simplex_grid_points": 252,
+    "dirichlet_samples": 5000,
+    "dirichlet_seed": 20261227,
+    "joint_top_k_weights": 50,
+    "joint_thresholds": [
+      25.0,
+      30.0,
+      35.0,
+      40.0,
+      45.0
+    ],
+    "joint_slopes": [
+      0.3,
+      0.55,
+      0.8
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_base_seed": 20261228,
+    "success_criterion": "v1.1 candidate supported ONLY IF wins >= 3 of 4 held-out datasets AND mean held-out delta_AUC > 0 with 95% paired bootstrap CI strictly > 0; otherwise not supported; keep v1.0."
+  },
+  "sources": [
+    {
+      "id": "cmu_alfa_uav",
+      "path": "examples/real_world_uav_validation.json",
+      "sha256": "04c775a4b72f3d9dc826ebf0ee0fecc59aa8bdf19e5b3cda5c111162663afcb6"
+    },
+    {
+      "id": "voraus_ad",
+      "path": "examples/voraus_derived.json",
+      "sha256": "c25a164221fcb02e64813f7cd8499a6ecd0dd4f75e4e689ab75034095d112bfd"
+    },
+    {
+      "id": "nasa_smap_msl",
+      "path": "examples/real_world_nasa_telemanom_validation.json",
+      "sha256": "335346d6bc93337e4ff1fa5f2ff7c96a0d8ffcf574515d287e1b6d8a2e962d8f"
+    },
+    {
+      "id": "droid_lab_months",
+      "path": "examples/real_world_droid_validation.json",
+      "sha256": "94a466144f2c8333ae5f87258dcb46d1f07ae11b1039344288bb04ac6cd0ceb7"
+    }
+  ],
+  "folds": [
+    {
+      "fold_index": 1,
+      "held_out_id": "cmu_alfa_uav",
+      "held_out_name": "CMU ALFA UAV (drones)",
+      "train_ids": [
+        "voraus_ad",
+        "nasa_smap_msl",
+        "droid_lab_months"
+      ],
+      "units_total": 46,
+      "faulty_units": 36,
+      "healthy_units": 10,
+      "constant_dimensions": [],
+      "bootstrap_seed": 20261229,
+      "v1_1_weights_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 0.3715,
+          "containment": 6.8452,
+          "recovery": 15.7486,
+          "diversity_independence": 0.7162,
+          "collective_learning": 1.3279,
+          "useful_function": 74.9907
+        },
+        "fitted_weights_list": [
+          0.3715,
+          6.8452,
+          15.7486,
+          0.7162,
+          1.3279,
+          74.9907
+        ],
+        "threshold": 35.0,
+        "slope": 0.55,
+        "train_mean_auc": 0.8693,
+        "train_aucs": {
+          "voraus_ad": 0.8907,
+          "nasa_smap_msl": 0.7172,
+          "droid_lab_months": 1.0
+        },
+        "held_out": {
+          "roc_auc": 0.8944,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.9694
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": -0.0556,
+          "ci95_low": -0.1389,
+          "ci95_high": 0.0056,
+          "outcome": "loss",
+          "ci_excludes_zero": false
+        },
+        "delta_vs_equal_adjusted": {
+          "delta_auc": -0.0667,
+          "ci95_low": -0.1528,
+          "ci95_high": -0.0028,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "safeguard_flag": {
+          "threshold": 35.0,
+          "faulty_detection": {
+            "k": 27,
+            "n": 36,
+            "rate_pct": 75.0,
+            "ci95_low_pct": 58.93,
+            "ci95_high_pct": 86.25
+          },
+          "healthy_false_alarm": {
+            "k": 0,
+            "n": 10,
+            "rate_pct": 0.0,
+            "ci95_low_pct": 0.0,
+            "ci95_high_pct": 27.75
+          }
+        },
+        "safeguard_flag_note": "Identical to v1.0 because <35 depends only on min(dims), not weights."
+      },
+      "v1_1_joint_candidate": {
+        "candidate_source": "grid",
+        "fitted_weights": {
+          "failure_detection": 0.0,
+          "containment": 20.0,
+          "recovery": 40.0,
+          "diversity_independence": 0.0,
+          "collective_learning": 0.0,
+          "useful_function": 40.0
+        },
+        "fitted_weights_list": [
+          0.0,
+          20.0,
+          40.0,
+          0.0,
+          0.0,
+          40.0
+        ],
+        "fitted_threshold": 25.0,
+        "fitted_slope": 0.3,
+        "train_mean_auc": 0.8716,
+        "train_aucs": {
+          "voraus_ad": 0.8994,
+          "nasa_smap_msl": 0.7153,
+          "droid_lab_months": 1.0
+        },
+        "held_out": {
+          "roc_auc": 0.9194,
+          "ci95_low": 0.8278,
+          "ci95_high": 0.9861
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": -0.0306,
+          "ci95_low": -0.0833,
+          "ci95_high": 0.0139,
+          "outcome": "loss",
+          "ci_excludes_zero": false
+        },
+        "safeguard_flag": {
+          "threshold": 25.0,
+          "faulty_detection": {
+            "k": 23,
+            "n": 36,
+            "rate_pct": 63.89,
+            "ci95_low_pct": 47.58,
+            "ci95_high_pct": 77.52
+          },
+          "healthy_false_alarm": {
+            "k": 0,
+            "n": 10,
+            "rate_pct": 0.0,
+            "ci95_low_pct": 0.0,
+            "ci95_high_pct": 27.75
+          }
+        }
+      },
+      "baselines": {
+        "aq_v1_0": {
+          "roc_auc": 0.95,
+          "ci95_low": 0.8805,
+          "ci95_high": 0.9944,
+          "safeguard_flag": {
+            "threshold": 35.0,
+            "faulty_detection": {
+              "k": 27,
+              "n": 36,
+              "rate_pct": 75.0,
+              "ci95_low_pct": 58.93,
+              "ci95_high_pct": 86.25
+            },
+            "healthy_false_alarm": {
+              "k": 0,
+              "n": 10,
+              "rate_pct": 0.0,
+              "ci95_low_pct": 0.0,
+              "ci95_high_pct": 27.75
+            }
+          }
+        },
+        "equal_weight_adjusted": {
+          "roc_auc": 0.9611,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0,
+          "delta_vs_v1_0": {
+            "delta_auc": 0.0111,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0361,
+            "outcome": "win",
+            "ci_excludes_zero": false
+          }
+        },
+        "plain_average": {
+          "roc_auc": 0.95,
+          "ci95_low": 0.8805,
+          "ci95_high": 0.9944,
+          "delta_vs_v1_0": {
+            "delta_auc": 0.0,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0,
+            "outcome": "tie",
+            "ci_excludes_zero": false
+          }
+        },
+        "equal_weight_average": {
+          "roc_auc": 0.9611,
+          "ci95_low": 0.9,
+          "ci95_high": 1.0
+        }
+      }
+    },
+    {
+      "fold_index": 2,
+      "held_out_id": "voraus_ad",
+      "held_out_name": "voraus-AD (robot arm)",
+      "train_ids": [
+        "cmu_alfa_uav",
+        "nasa_smap_msl",
+        "droid_lab_months"
+      ],
+      "units_total": 1174,
+      "faulty_units": 755,
+      "healthy_units": 419,
+      "constant_dimensions": [
+        {
+          "dimension": "Failure detection",
+          "value": 50.0
+        },
+        {
+          "dimension": "Collective learning",
+          "value": 50.0
+        }
+      ],
+      "bootstrap_seed": 20261230,
+      "v1_1_weights_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 6.0859,
+          "containment": 2.8705,
+          "recovery": 3.3776,
+          "diversity_independence": 0.6064,
+          "collective_learning": 14.8131,
+          "useful_function": 72.2464
+        },
+        "fitted_weights_list": [
+          6.0859,
+          2.8705,
+          3.3776,
+          0.6064,
+          14.8131,
+          72.2464
+        ],
+        "threshold": 35.0,
+        "slope": 0.55,
+        "train_mean_auc": 0.8867,
+        "train_aucs": {
+          "cmu_alfa_uav": 0.9472,
+          "nasa_smap_msl": 0.7183,
+          "droid_lab_months": 0.9947
+        },
+        "held_out": {
+          "roc_auc": 0.8779,
+          "ci95_low": 0.8571,
+          "ci95_high": 0.8967
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": -0.0235,
+          "ci95_low": -0.0337,
+          "ci95_high": -0.0142,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "delta_vs_equal_adjusted": {
+          "delta_auc": -0.015,
+          "ci95_low": -0.0241,
+          "ci95_high": -0.0063,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "safeguard_flag": {
+          "threshold": 35.0,
+          "faulty_detection": {
+            "k": 409,
+            "n": 755,
+            "rate_pct": 54.17,
+            "ci95_low_pct": 50.61,
+            "ci95_high_pct": 57.7
+          },
+          "healthy_false_alarm": {
+            "k": 2,
+            "n": 419,
+            "rate_pct": 0.48,
+            "ci95_low_pct": 0.13,
+            "ci95_high_pct": 1.72
+          }
+        },
+        "safeguard_flag_note": "Identical to v1.0 because <35 depends only on min(dims), not weights."
+      },
+      "v1_1_joint_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 6.2736,
+          "containment": 12.7315,
+          "recovery": 10.929,
+          "diversity_independence": 0.4229,
+          "collective_learning": 30.8552,
+          "useful_function": 38.7877
+        },
+        "fitted_weights_list": [
+          6.2736,
+          12.7315,
+          10.929,
+          0.4229,
+          30.8552,
+          38.7877
+        ],
+        "fitted_threshold": 25.0,
+        "fitted_slope": 0.3,
+        "train_mean_auc": 0.901,
+        "train_aucs": {
+          "cmu_alfa_uav": 0.9944,
+          "nasa_smap_msl": 0.7173,
+          "droid_lab_months": 0.9912
+        },
+        "held_out": {
+          "roc_auc": 0.8821,
+          "ci95_low": 0.8626,
+          "ci95_high": 0.9
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": -0.0194,
+          "ci95_low": -0.0262,
+          "ci95_high": -0.013,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "safeguard_flag": {
+          "threshold": 25.0,
+          "faulty_detection": {
+            "k": 304,
+            "n": 755,
+            "rate_pct": 40.26,
+            "ci95_low_pct": 36.82,
+            "ci95_high_pct": 43.8
+          },
+          "healthy_false_alarm": {
+            "k": 0,
+            "n": 419,
+            "rate_pct": 0.0,
+            "ci95_low_pct": 0.0,
+            "ci95_high_pct": 0.91
+          }
+        }
+      },
+      "baselines": {
+        "aq_v1_0": {
+          "roc_auc": 0.9014,
+          "ci95_low": 0.884,
+          "ci95_high": 0.9175,
+          "safeguard_flag": {
+            "threshold": 35.0,
+            "faulty_detection": {
+              "k": 409,
+              "n": 755,
+              "rate_pct": 54.17,
+              "ci95_low_pct": 50.61,
+              "ci95_high_pct": 57.7
+            },
+            "healthy_false_alarm": {
+              "k": 2,
+              "n": 419,
+              "rate_pct": 0.48,
+              "ci95_low_pct": 0.13,
+              "ci95_high_pct": 1.72
+            }
+          }
+        },
+        "equal_weight_adjusted": {
+          "roc_auc": 0.8929,
+          "ci95_low": 0.8745,
+          "ci95_high": 0.9096,
+          "delta_vs_v1_0": {
+            "delta_auc": -0.0086,
+            "ci95_low": -0.0123,
+            "ci95_high": -0.0048,
+            "outcome": "loss",
+            "ci_excludes_zero": true
+          }
+        },
+        "plain_average": {
+          "roc_auc": 0.9007,
+          "ci95_low": 0.8831,
+          "ci95_high": 0.9169,
+          "delta_vs_v1_0": {
+            "delta_auc": -0.0008,
+            "ci95_low": -0.0015,
+            "ci95_high": -0.0003,
+            "outcome": "loss",
+            "ci_excludes_zero": true
+          }
+        },
+        "equal_weight_average": {
+          "roc_auc": 0.8918,
+          "ci95_low": 0.8732,
+          "ci95_high": 0.9087
+        }
+      }
+    },
+    {
+      "fold_index": 3,
+      "held_out_id": "nasa_smap_msl",
+      "held_out_name": "NASA SMAP/MSL (spacecraft)",
+      "train_ids": [
+        "cmu_alfa_uav",
+        "voraus_ad",
+        "droid_lab_months"
+      ],
+      "units_total": 210,
+      "faulty_units": 105,
+      "healthy_units": 105,
+      "constant_dimensions": [
+        {
+          "dimension": "Diversity & independence",
+          "value": 50.0
+        },
+        {
+          "dimension": "Collective learning",
+          "value": 50.0
+        }
+      ],
+      "bootstrap_seed": 20261231,
+      "v1_1_weights_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 2.2907,
+          "containment": 2.8386,
+          "recovery": 4.3464,
+          "diversity_independence": 1.4931,
+          "collective_learning": 21.948,
+          "useful_function": 67.0833
+        },
+        "fitted_weights_list": [
+          2.2907,
+          2.8386,
+          4.3464,
+          1.4931,
+          21.948,
+          67.0833
+        ],
+        "threshold": 35.0,
+        "slope": 0.55,
+        "train_mean_auc": 0.9413,
+        "train_aucs": {
+          "cmu_alfa_uav": 0.9556,
+          "voraus_ad": 0.8823,
+          "droid_lab_months": 0.986
+        },
+        "held_out": {
+          "roc_auc": 0.7173,
+          "ci95_low": 0.6569,
+          "ci95_high": 0.7752
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": 0.0005,
+          "ci95_low": -0.0027,
+          "ci95_high": 0.0034,
+          "outcome": "win",
+          "ci_excludes_zero": false
+        },
+        "delta_vs_equal_adjusted": {
+          "delta_auc": -0.0008,
+          "ci95_low": -0.0045,
+          "ci95_high": 0.0021,
+          "outcome": "loss",
+          "ci_excludes_zero": false
+        },
+        "safeguard_flag": {
+          "threshold": 35.0,
+          "faulty_detection": {
+            "k": 32,
+            "n": 105,
+            "rate_pct": 30.48,
+            "ci95_low_pct": 22.49,
+            "ci95_high_pct": 39.84
+          },
+          "healthy_false_alarm": {
+            "k": 5,
+            "n": 105,
+            "rate_pct": 4.76,
+            "ci95_low_pct": 2.05,
+            "ci95_high_pct": 10.67
+          }
+        },
+        "safeguard_flag_note": "Identical to v1.0 because <35 depends only on min(dims), not weights."
+      },
+      "v1_1_joint_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 6.2736,
+          "containment": 12.7315,
+          "recovery": 10.929,
+          "diversity_independence": 0.4229,
+          "collective_learning": 30.8552,
+          "useful_function": 38.7877
+        },
+        "fitted_weights_list": [
+          6.2736,
+          12.7315,
+          10.929,
+          0.4229,
+          30.8552,
+          38.7877
+        ],
+        "fitted_threshold": 25.0,
+        "fitted_slope": 0.3,
+        "train_mean_auc": 0.9559,
+        "train_aucs": {
+          "cmu_alfa_uav": 0.9944,
+          "voraus_ad": 0.8821,
+          "droid_lab_months": 0.9912
+        },
+        "held_out": {
+          "roc_auc": 0.7173,
+          "ci95_low": 0.6563,
+          "ci95_high": 0.775
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": 0.0005,
+          "ci95_low": -0.0012,
+          "ci95_high": 0.0024,
+          "outcome": "win",
+          "ci_excludes_zero": false
+        },
+        "safeguard_flag": {
+          "threshold": 25.0,
+          "faulty_detection": {
+            "k": 30,
+            "n": 105,
+            "rate_pct": 28.57,
+            "ci95_low_pct": 20.81,
+            "ci95_high_pct": 37.85
+          },
+          "healthy_false_alarm": {
+            "k": 5,
+            "n": 105,
+            "rate_pct": 4.76,
+            "ci95_low_pct": 2.05,
+            "ci95_high_pct": 10.67
+          }
+        }
+      },
+      "baselines": {
+        "aq_v1_0": {
+          "roc_auc": 0.7169,
+          "ci95_low": 0.6556,
+          "ci95_high": 0.7743,
+          "safeguard_flag": {
+            "threshold": 35.0,
+            "faulty_detection": {
+              "k": 32,
+              "n": 105,
+              "rate_pct": 30.48,
+              "ci95_low_pct": 22.49,
+              "ci95_high_pct": 39.84
+            },
+            "healthy_false_alarm": {
+              "k": 5,
+              "n": 105,
+              "rate_pct": 4.76,
+              "ci95_low_pct": 2.05,
+              "ci95_high_pct": 10.67
+            }
+          }
+        },
+        "equal_weight_adjusted": {
+          "roc_auc": 0.7181,
+          "ci95_low": 0.657,
+          "ci95_high": 0.7757,
+          "delta_vs_v1_0": {
+            "delta_auc": 0.0013,
+            "ci95_low": 0.0,
+            "ci95_high": 0.0033,
+            "outcome": "win",
+            "ci_excludes_zero": false
+          }
+        },
+        "plain_average": {
+          "roc_auc": 0.7157,
+          "ci95_low": 0.6547,
+          "ci95_high": 0.7733,
+          "delta_vs_v1_0": {
+            "delta_auc": -0.0012,
+            "ci95_low": -0.0034,
+            "ci95_high": 0.0,
+            "outcome": "loss",
+            "ci_excludes_zero": false
+          }
+        },
+        "equal_weight_average": {
+          "roc_auc": 0.7176,
+          "ci95_low": 0.6568,
+          "ci95_high": 0.7752
+        }
+      }
+    },
+    {
+      "fold_index": 4,
+      "held_out_id": "droid_lab_months",
+      "held_out_name": "DROID (robot lab-months)",
+      "train_ids": [
+        "cmu_alfa_uav",
+        "voraus_ad",
+        "nasa_smap_msl"
+      ],
+      "units_total": 49,
+      "faulty_units": 30,
+      "healthy_units": 19,
+      "constant_dimensions": [
+        {
+          "dimension": "Failure detection",
+          "value": 50.0
+        }
+      ],
+      "bootstrap_seed": 20261232,
+      "v1_1_weights_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 0.6991,
+          "containment": 9.6868,
+          "recovery": 11.8876,
+          "diversity_independence": 29.7762,
+          "collective_learning": 43.8587,
+          "useful_function": 4.0916
+        },
+        "fitted_weights_list": [
+          0.6991,
+          9.6868,
+          11.8876,
+          29.7762,
+          43.8587,
+          4.0916
+        ],
+        "threshold": 35.0,
+        "slope": 0.55,
+        "train_mean_auc": 0.8715,
+        "train_aucs": {
+          "cmu_alfa_uav": 0.9972,
+          "voraus_ad": 0.8978,
+          "nasa_smap_msl": 0.7196
+        },
+        "held_out": {
+          "roc_auc": 0.5018,
+          "ci95_low": 0.3456,
+          "ci95_high": 0.6719
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": -0.2211,
+          "ci95_low": -0.3193,
+          "ci95_high": -0.1386,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "delta_vs_equal_adjusted": {
+          "delta_auc": -0.2649,
+          "ci95_low": -0.3684,
+          "ci95_high": -0.1754,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "safeguard_flag": {
+          "threshold": 35.0,
+          "faulty_detection": {
+            "k": 18,
+            "n": 30,
+            "rate_pct": 60.0,
+            "ci95_low_pct": 42.32,
+            "ci95_high_pct": 75.41
+          },
+          "healthy_false_alarm": {
+            "k": 9,
+            "n": 19,
+            "rate_pct": 47.37,
+            "ci95_low_pct": 27.33,
+            "ci95_high_pct": 68.29
+          }
+        },
+        "safeguard_flag_note": "Identical to v1.0 because <35 depends only on min(dims), not weights."
+      },
+      "v1_1_joint_candidate": {
+        "candidate_source": "dirichlet",
+        "fitted_weights": {
+          "failure_detection": 0.6991,
+          "containment": 9.6868,
+          "recovery": 11.8876,
+          "diversity_independence": 29.7762,
+          "collective_learning": 43.8587,
+          "useful_function": 4.0916
+        },
+        "fitted_weights_list": [
+          0.6991,
+          9.6868,
+          11.8876,
+          29.7762,
+          43.8587,
+          4.0916
+        ],
+        "fitted_threshold": 45.0,
+        "fitted_slope": 0.8,
+        "train_mean_auc": 0.872,
+        "train_aucs": {
+          "cmu_alfa_uav": 0.9972,
+          "voraus_ad": 0.8991,
+          "nasa_smap_msl": 0.7199
+        },
+        "held_out": {
+          "roc_auc": 0.5421,
+          "ci95_low": 0.3877,
+          "ci95_high": 0.7089
+        },
+        "delta_vs_v1_0": {
+          "delta_auc": -0.1807,
+          "ci95_low": -0.2509,
+          "ci95_high": -0.1193,
+          "outcome": "loss",
+          "ci_excludes_zero": true
+        },
+        "safeguard_flag": {
+          "threshold": 45.0,
+          "faulty_detection": {
+            "k": 26,
+            "n": 30,
+            "rate_pct": 86.67,
+            "ci95_low_pct": 70.32,
+            "ci95_high_pct": 94.69
+          },
+          "healthy_false_alarm": {
+            "k": 12,
+            "n": 19,
+            "rate_pct": 63.16,
+            "ci95_low_pct": 41.04,
+            "ci95_high_pct": 80.85
+          }
+        }
+      },
+      "baselines": {
+        "aq_v1_0": {
+          "roc_auc": 0.7228,
+          "ci95_low": 0.5737,
+          "ci95_high": 0.8614,
+          "safeguard_flag": {
+            "threshold": 35.0,
+            "faulty_detection": {
+              "k": 18,
+              "n": 30,
+              "rate_pct": 60.0,
+              "ci95_low_pct": 42.32,
+              "ci95_high_pct": 75.41
+            },
+            "healthy_false_alarm": {
+              "k": 9,
+              "n": 19,
+              "rate_pct": 47.37,
+              "ci95_low_pct": 27.33,
+              "ci95_high_pct": 68.29
+            }
+          }
+        },
+        "equal_weight_adjusted": {
+          "roc_auc": 0.7667,
+          "ci95_low": 0.6228,
+          "ci95_high": 0.8965,
+          "delta_vs_v1_0": {
+            "delta_auc": 0.0439,
+            "ci95_low": 0.0123,
+            "ci95_high": 0.0913,
+            "outcome": "win",
+            "ci_excludes_zero": true
+          }
+        },
+        "plain_average": {
+          "roc_auc": 0.8421,
+          "ci95_low": 0.7298,
+          "ci95_high": 0.9333,
+          "delta_vs_v1_0": {
+            "delta_auc": 0.1193,
+            "ci95_low": 0.0439,
+            "ci95_high": 0.2158,
+            "outcome": "win",
+            "ci_excludes_zero": true
+          }
+        },
+        "equal_weight_average": {
+          "roc_auc": 0.8833,
+          "ci95_low": 0.7833,
+          "ci95_high": 0.9596
+        }
+      }
+    }
+  ],
+  "summary": {
+    "primary_v1_1_weights_vs_v1_0": {
+      "wins": 1,
+      "ties": 0,
+      "losses": 3,
+      "mean_held_out_auc_candidate": 0.7479,
+      "mean_held_out_auc_reference": 0.8228,
+      "mean_delta_auc": -0.0749,
+      "mean_delta_auc_ci95_low": -0.1061,
+      "mean_delta_auc_ci95_high": -0.049,
+      "ci_excludes_zero": true,
+      "meets_win_count_criterion": false,
+      "meets_ci_criterion": false,
+      "verdict": "not supported; keep v1.0"
+    },
+    "v1_1_weights_vs_equal_adjusted": {
+      "wins": 0,
+      "ties": 0,
+      "losses": 4,
+      "mean_held_out_auc_candidate": 0.7479,
+      "mean_held_out_auc_reference": 0.8347,
+      "mean_delta_auc": -0.0868,
+      "mean_delta_auc_ci95_low": -0.1193,
+      "mean_delta_auc_ci95_high": -0.0589,
+      "ci_excludes_zero": true
+    },
+    "sensitivity_v1_1_joint_vs_v1_0": {
+      "wins": 1,
+      "ties": 0,
+      "losses": 3,
+      "mean_held_out_auc_candidate": 0.7652,
+      "mean_held_out_auc_reference": 0.8228,
+      "mean_delta_auc": -0.0575,
+      "mean_delta_auc_ci95_low": -0.0802,
+      "mean_delta_auc_ci95_high": -0.0379,
+      "ci_excludes_zero": true,
+      "meets_win_count_criterion": false,
+      "meets_ci_criterion": false,
+      "verdict": "not supported; keep v1.0"
+    },
+    "equal_weight_adjusted_vs_v1_0": {
+      "wins": 3,
+      "ties": 0,
+      "losses": 1,
+      "mean_held_out_auc_candidate": 0.8347,
+      "mean_held_out_auc_reference": 0.8228,
+      "mean_delta_auc": 0.0119,
+      "mean_delta_auc_ci95_low": 0.003,
+      "mean_delta_auc_ci95_high": 0.0244,
+      "ci_excludes_zero": true
+    },
+    "plain_average_vs_v1_0": {
+      "wins": 1,
+      "ties": 1,
+      "losses": 2,
+      "mean_held_out_auc_candidate": 0.8521,
+      "mean_held_out_auc_reference": 0.8228,
+      "mean_delta_auc": 0.0293,
+      "mean_delta_auc_ci95_low": 0.0107,
+      "mean_delta_auc_ci95_high": 0.0533,
+      "ci_excludes_zero": true
+    }
+  },
+  "weight_stability": {
+    "v1_1_weights_candidate": {
+      "per_dimension": {
+        "failure_detection": {
+          "label": "Failure detection",
+          "v1_0_weight": 18.0,
+          "mean": 2.36,
+          "min": 0.37,
+          "max": 6.09,
+          "stdev": 2.27
+        },
+        "containment": {
+          "label": "Containment",
+          "v1_0_weight": 12.0,
+          "mean": 5.56,
+          "min": 2.84,
+          "max": 9.69,
+          "stdev": 2.89
+        },
+        "recovery": {
+          "label": "Recovery",
+          "v1_0_weight": 22.0,
+          "mean": 8.84,
+          "min": 3.38,
+          "max": 15.75,
+          "stdev": 5.17
+        },
+        "diversity_independence": {
+          "label": "Diversity & independence",
+          "v1_0_weight": 18.0,
+          "mean": 8.15,
+          "min": 0.61,
+          "max": 29.78,
+          "stdev": 12.49
+        },
+        "collective_learning": {
+          "label": "Collective learning",
+          "v1_0_weight": 16.0,
+          "mean": 20.49,
+          "min": 1.33,
+          "max": 43.86,
+          "stdev": 15.39
+        },
+        "useful_function": {
+          "label": "Useful function",
+          "v1_0_weight": 14.0,
+          "mean": 54.6,
+          "min": 4.09,
+          "max": 74.99,
+          "stdev": 29.3
+        }
+      },
+      "mean_pairwise_l1_distance": 88.13,
+      "mean_pairwise_cosine_similarity": 0.609
+    },
+    "v1_1_joint_candidate": {
+      "per_dimension": {
+        "failure_detection": {
+          "label": "Failure detection",
+          "v1_0_weight": 18.0,
+          "mean": 3.31,
+          "min": 0.0,
+          "max": 6.27,
+          "stdev": 2.97
+        },
+        "containment": {
+          "label": "Containment",
+          "v1_0_weight": 12.0,
+          "mean": 13.79,
+          "min": 9.69,
+          "max": 20.0,
+          "stdev": 3.8
+        },
+        "recovery": {
+          "label": "Recovery",
+          "v1_0_weight": 22.0,
+          "mean": 18.44,
+          "min": 10.93,
+          "max": 40.0,
+          "stdev": 12.46
+        },
+        "diversity_independence": {
+          "label": "Diversity & independence",
+          "v1_0_weight": 18.0,
+          "mean": 7.66,
+          "min": 0.0,
+          "max": 29.78,
+          "stdev": 12.77
+        },
+        "collective_learning": {
+          "label": "Collective learning",
+          "v1_0_weight": 16.0,
+          "mean": 26.39,
+          "min": 0.0,
+          "max": 43.86,
+          "stdev": 16.14
+        },
+        "useful_function": {
+          "label": "Useful function",
+          "v1_0_weight": 14.0,
+          "mean": 30.42,
+          "min": 4.09,
+          "max": 40.0,
+          "stdev": 15.21
+        }
+      },
+      "mean_pairwise_l1_distance": 78.69,
+      "mean_pairwise_cosine_similarity": 0.6486
+    }
+  },
+  "droid_diversity_side_experiment": {
+    "separate_predeclared_experiment_not_in_lodo_verdict": true,
+    "rule_name": "diversity_setup_exempt",
+    "description": "Keeps Diversity & independence in the v1.0 linear weighted sum (weight 18) but excludes it from triggering the <35 bottleneck safeguard when Diversity measures data-collection/operator-count setup rather than system fault behaviour.",
+    "binary_lab_months_49": {
+      "units_total": 49,
+      "faulty_units": 30,
+      "healthy_units": 19,
+      "aq_v1_0": {
+        "roc_auc": 0.7228,
+        "ci95_low": 0.5649,
+        "ci95_high": 0.8632,
+        "safeguard_flag": {
+          "threshold": 35.0,
+          "faulty_detection": {
+            "k": 18,
+            "n": 30,
+            "rate_pct": 60.0,
+            "ci95_low_pct": 42.32,
+            "ci95_high_pct": 75.41
+          },
+          "healthy_false_alarm": {
+            "k": 9,
+            "n": 19,
+            "rate_pct": 47.37,
+            "ci95_low_pct": 27.33,
+            "ci95_high_pct": 68.29
+          }
+        }
+      },
+      "v1_0_diversity_setup_exempt": {
+        "roc_auc": 0.8474,
+        "ci95_low": 0.7351,
+        "ci95_high": 0.9368,
+        "safeguard_flag": {
+          "threshold": 35.0,
+          "faulty_detection": {
+            "k": 14,
+            "n": 30,
+            "rate_pct": 46.67,
+            "ci95_low_pct": 30.23,
+            "ci95_high_pct": 63.86
+          },
+          "healthy_false_alarm": {
+            "k": 1,
+            "n": 19,
+            "rate_pct": 5.26,
+            "ci95_low_pct": 0.94,
+            "ci95_high_pct": 24.64
+          }
+        }
+      },
+      "plain_average": {
+        "roc_auc": 0.8421,
+        "ci95_low": 0.7298,
+        "ci95_high": 0.9316
+      },
+      "delta_auc_exempt_vs_v1_0": {
+        "delta_auc": 0.1246,
+        "ci95_low": 0.0491,
+        "ci95_high": 0.2229,
+        "outcome": "win",
+        "ci_excludes_zero": true
+      },
+      "delta_auc_exempt_vs_plain_average": {
+        "delta_auc": 0.0053,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0211,
+        "outcome": "win",
+        "ci_excludes_zero": false
+      }
+    },
+    "continuous_spearman": {
+      "lab_months_76": {
+        "units": 76,
+        "note": "Lower AQ should mean higher failure_rate_pct -> more negative rho is better.",
+        "aq_v1_0": {
+          "spearman_rho": -0.3841,
+          "ci95_low": -0.5674,
+          "ci95_high": -0.178
+        },
+        "v1_0_diversity_setup_exempt": {
+          "spearman_rho": -0.5529,
+          "ci95_low": -0.6918,
+          "ci95_high": -0.3716
+        },
+        "plain_average": {
+          "spearman_rho": -0.5425,
+          "ci95_low": -0.6809,
+          "ci95_high": -0.365
+        },
+        "delta_rho_exempt_minus_v1_0": {
+          "delta_rho": -0.1688,
+          "ci95_low": -0.2716,
+          "ci95_high": -0.0839,
+          "improved_alignment": true
+        }
+      },
+      "labs_13": {
+        "units": 13,
+        "note": "Lower AQ should mean higher failure_rate_pct -> more negative rho is better.",
+        "aq_v1_0": {
+          "spearman_rho": -0.5989,
+          "ci95_low": -0.9558,
+          "ci95_high": 0.0509
+        },
+        "v1_0_diversity_setup_exempt": {
+          "spearman_rho": -0.5989,
+          "ci95_low": -0.9558,
+          "ci95_high": 0.0509
+        },
+        "plain_average": {
+          "spearman_rho": -0.6264,
+          "ci95_low": -0.9558,
+          "ci95_high": -0.0168
+        },
+        "delta_rho_exempt_minus_v1_0": {
+          "delta_rho": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "improved_alignment": false
+        }
+      }
+    }
+  }
+}
