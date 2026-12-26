@@ -551,7 +551,7 @@ Physical failures, such as moving, dropping, crashing or worn joints, mostly bre
 - The weights, the threshold of 35 and the penalty are provisional and not calibrated.
 - Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
 
-The repository test suite now has **233 unit tests** (`python3 -m unittest discover -s tests`).
+The repository test suite now has **242 unit tests** (`python3 -m unittest discover -s tests`).
 
 ## Head-to-head: AQ vs simpler scores
 
@@ -608,6 +608,29 @@ We used leave-one-dataset-out (LODO) testing across the 4 independent labeled da
 - **Equal weights:** Simple equal weights with the `< 35` safeguard beat v1.0 on 3 of 4 datasets (+0.0119 [+0.0030, +0.0244]) and beat tuned v1.1 on all 4 (+0.0868).
 - **Separate pre-declared check — DROID Diversity rule (not mixed into the LODO verdict):** In DROID, Diversity & independence counts human collectors rather than robot faults. Keeping Diversity in the linear sum (weight 18) but exempting it from triggering the `< 35` safeguard raised DROID binary ROC AUC from **0.7228 to 0.8474** (+0.1246 [+0.0491, +0.2229]), cut healthy false alarms from **47.4% (9/19) to 5.3% (1/19)**, and strengthened 76-month Spearman ρ from **−0.3841 to −0.5529**.
 - **Limits:** Only 4 independent labeled datasets exist here, and neutral-50 placeholder scores leave Collective learning and Failure detection varying in only 2 of 4 datasets. Full output: [`examples/calibration_lodo.json`](examples/calibration_lodo.json).
+
+## Fresh-data confirmation (pre-registered)
+
+**Verdict: H2 (Diversity-setup exemption) CONFIRMED; H1 (Equal weights) NOT CONFIRMED — keep AQ v1.0 weights unchanged.**
+
+To test the two hints from the LODO study on completely unseen public data, we locked the datasets, exact dimension mappings, and pass rules first in [`calibration/PREREGISTRATION_FRESH.md`](calibration/PREREGISTRATION_FRESH.md) (commit `317bee3`, SHA-256 `009b6c5c2ac09bdd66c93b9ec1dfe11bf8685bc73010ed6e181b4e5a03942742`) before writing or running [`aq_confirm_fresh.py`](aq_confirm_fresh.py).
+
+We tested **3 fresh datasets (1,174 evaluated units)**:
+- **UCI Robot Execution Failures** (399 runs: 334 faulty, 65 held-out healthy; 6-axis wrist force/torque). `<35` safeguard caught **83.83%** (280/334) with **13.85%** (9/65) false alarms; gap grew from 36.20 to 48.90.
+- **SKAB Water-Circulation Rig** (68 physical segments: 34 faulty, 34 pre-fault healthy; 8 sensors). `<35` caught **97.06%** (33/34) with **82.35%** (28/34) false alarms due to baseline drift between runs; gap grew from 5.38 to 8.29.
+- **NASA C-MAPSS Turbofan Engines** (707 official test engines: 159 near-failure `RUL <= 30`, 548 healthy `RUL > 30`). Single-condition test cells (FD001 & FD003) gave `Diversity = 0` purely from data-collection setup, making **H2** directly testable.
+
+**ROC AUC on the 3 fresh datasets (2,000 paired bootstrap resamples):**
+
+| Fresh dataset | AQ v1.0 | Equal-wt AQ (H1) | Plain avg (v1.0) | Lowest skill | v1.0 + H2 fix |
+|---|---:|---:|---:|---:|---:|
+| **UCI Robot Arm** (399) | **0.9421** | 0.9468 | 0.9395 | 0.9158 | — |
+| **SKAB Water Rig** (68) | 0.5692 | 0.5701 | 0.5709 | **0.6535** | — |
+| **NASA C-MAPSS** (707) | 0.7603 | 0.7631 | 0.8096 | 0.5831 | **0.8110** |
+
+- **H2 (Diversity-setup exemption on NASA C-MAPSS): CONFIRMED.** Exempting test-cell Diversity from triggering `<35` cut healthy false alarms from **28.65% (157/548) to 0.55% (3/548)** (−28.10 percentage points, non-overlapping 95% Wilson CIs), raised ROC AUC from **0.7603 to 0.8110** (+0.0507 [+0.0340, +0.0687]), and improved Spearman ρ vs `-RUL` from **0.4810 to 0.5416**.
+- **H1 (Equal weights vs v1.0): NOT CONFIRMED.** Equal weights edged ahead on 3/3 datasets, but the pooled macro-average ΔAUC was only **+0.0028 [−0.0014, +0.0069]** (95% CI crosses zero). Secondary check: with H2 applied on C-MAPSS, equal weights still won 3/3 with pooled ΔAUC **+0.0061 [+0.0016, +0.0110]** (statistically positive, but tiny).
+- **Head-to-head replication:** AQ v1.0 beat `lowest_skill` on **2/3** fresh datasets (UCI Robot, C-MAPSS) and beat `plain_average` on **1/3** (UCI Robot; and also edges ahead on C-MAPSS once H2 is applied: 0.8110 vs 0.8096). Full output: [`examples/confirm_fresh.json`](examples/confirm_fresh.json).
 
 ## Fifth evidence type: AI assistant self-test (self-tested, not independent)
 

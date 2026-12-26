@@ -436,15 +436,24 @@ To test whether data-fitted weights improve out-of-domain generalization over th
 
 **Separate pre-declared experiment (DROID Diversity safeguard rule):** Exempting DROID's collector-count `diversity_independence` score from triggering the `< 35` bottleneck safeguard (while keeping it at weight 18 in Linear AQ) increased DROID binary ROC AUC from **0.7228 to 0.8474** (ΔAUC `+0.1246` `[+0.0491, +0.2229]`), reduced low-failure false alarms from **47.37% (9/19) to 5.26% (1/19)**, and improved 76-month Spearman ρ from **−0.3841 to −0.5529** (Δρ `−0.1688` `[−0.2716, −0.0839]`; 13-lab ρ unchanged at `−0.5989`). AQ v1.0 in `aq_formula.py` remains unchanged.
 
+### 8.5 Pre-registered fresh-dataset confirmation (H1 equal weights, H2 diversity_setup_exempt)
+
+To confirm the two exploratory hints from Section 8.4 on fresh, never-before-used public data, we locked `calibration/PREREGISTRATION_FRESH.md` (commit `317bee3`, SHA-256 `009b6c5c2ac09bdd66c93b9ec1dfe11bf8685bc73010ed6e181b4e5a03942742`) before writing or running `aq_confirm_fresh.py` (`examples/confirm_fresh.json`). Three fresh datasets (1,174 evaluated units) were scored strictly from training/baseline-normal envelopes: **UCI Robot Execution Failures** (399 runs: 334 faulty, 65 healthy; ROC AUC v1.0 `0.9421`, `<35` detection `83.83%`, false alarm `13.85%`), **SKAB water-circulation testbed** (68 physical segments: 34 faulty, 34 healthy; v1.0 AUC `0.5692`, `<35` detection `97.06%`, false alarm `82.35%` due to inter-run baseline drift), and **NASA C-MAPSS turbofan degradation** (707 official test engines: 159 `RUL <= 30`, 548 `RUL > 30`; v1.0 AUC `0.7603`, where single-condition test cells FD001/FD003 produce `Diversity = 0` from data-collection setup).
+
+- **H2 (`diversity_setup_exempt` on NASA C-MAPSS): CONFIRMED.** Exempting test-cell Diversity from triggering `<35` reduced healthy false alarms from **28.65% (157/548) to 0.55% (3/548)** (−28.10 pp, non-overlapping 95% Wilson CIs), raised ROC AUC from **0.7603 to 0.8110** (ΔAUC `+0.0507` `[+0.0340, +0.0687]`), and improved Spearman ρ vs `-RUL` from **0.4810 to 0.5416**.
+- **H1 (Equal weights vs v1.0): NOT CONFIRMED.** Equal weights won 3/3 fresh datasets (`0.9468`, `0.5701`, `0.7631`), but pooled macro-average ΔAUC was `+0.0028` `[−0.0014, +0.0069]` (CI includes zero). Under the secondary sensitivity check with H2 applied on C-MAPSS, pooled ΔAUC was `+0.0061` `[+0.0016, +0.0110]` (real but small). AQ v1.0 weights remain unchanged.
+- **Head-to-head replication:** AQ v1.0 beat `lowest_skill` on 2/3 fresh datasets (UCI Robot `0.9421` vs `0.9158`, C-MAPSS `0.7603` vs `0.5831`; lost on SKAB `0.5692` vs `0.6535`) and beat `plain_average` on 1/3 (UCI Robot `0.9421` vs `0.9395`; near-tie on SKAB; beat plain average on C-MAPSS once H2 is applied: `0.8110` vs `0.8096`).
+
 ## 9. Reproducibility and Provenance
 
 Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 233 tests
+python3 -m unittest discover -s tests -v          # 242 tests
 python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary
 python3 aq_calibration_lodo.py --out examples/calibration_lodo.json --print-summary
+python3 aq_confirm_fresh.py --out examples/confirm_fresh.json --print-summary
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-0.5b_2026-12-21.json
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-1.5b_2026-12-21.json
 python3 aq_validation_suite.py --out examples/validation_suite_report.json
@@ -453,7 +462,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 233 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 242 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|
