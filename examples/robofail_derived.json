@@ -1,0 +1,2170 @@
+{
+ "format": "aq-robofail-annotations-v1",
+ "description": "Derived annotation table for the RoboFail dataset (REFLECT, Liu et al., CoRL 2023): the ground-truth failure explanation, failure step, task and injection label of each of the 100 simulated scenarios (from the task.json members of sim_data.zip) and each of the 30 real-world scenarios (tasks_real_world.json). No images, depth, audio or video are included.",
+ "derived_from": {
+  "sim_task_json_members": 100,
+  "sim_task_json_manifest_sha256": "82dc0c59f2d96d6f7be84bd26a164cad9a931fc6f3de797d966e0c6867067865",
+  "real_world_annotations_sha256": "25dd19717df20a849962f1912414a707feb3e84dadb636e0d000c48beeeb4785"
+ },
+ "license_note": "Source code repository real-stanford/reflect is MIT-licensed. No separate license is published for the RoboFail data files; the short annotation text is reproduced here with attribution for research validation.",
+ "sim": [
+  {
+   "scenario_id": "boilWater-1",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-1/task.json",
+   "source_sha256": "2ac48bf78ea4959da464403558dcbb73c04f8ff3935937273013fd307d7b5aee",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Pot",
+   "gt_failure_step": "00:36"
+  },
+  {
+   "scenario_id": "boilWater-10",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-10/task.json",
+   "source_sha256": "654424ba5842ac5fc2b74b08ca00228dff1b713ac4679d212c5fc4871aca894e",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot put the pot in sink after the faucet was turned off, as a result, the pot was not filled with water.",
+   "gt_failure_step": [
+    "00:25",
+    "00:26",
+    "00:27",
+    "00:28",
+    "00:29",
+    "00:30",
+    "00:31"
+   ]
+  },
+  {
+   "scenario_id": "boilWater-2",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-2/task.json",
+   "source_sha256": "f8ed77b6efbc145e6dfe4cf0717fe61e0f8c451449f825b69136d1e06b8b56db",
+   "chosen_failure": "blocking",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot cannot pick up the pot due to a bread occluding the pot.",
+   "gt_failure_step": "00:08"
+  },
+  {
+   "scenario_id": "boilWater-3",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-3/task.json",
+   "source_sha256": "e7570dd56192f7c45fd1880164aa6c62fc9587eec24c8a2b139a660180acfcad",
+   "chosen_failure": "occupied_put",
+   "failure_injection": "False",
+   "gt_failure_reason": "An apple is inside the pot at the beginning of the task execution, and the robot never removed it from the pot.",
+   "gt_failure_step": "00:18"
+  },
+  {
+   "scenario_id": "boilWater-4",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-4/task.json",
+   "source_sha256": "057135f51d602a00dad124707a5e0379bb8fdf1d83a6b389838167b1067bc655",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot failed to toggle on faucet.",
+   "gt_failure_step": "00:26"
+  },
+  {
+   "scenario_id": "boilWater-5",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-5/task.json",
+   "source_sha256": "533b588b90a00cf0961abd2a0dc62f2a6a083911a82bcadd4b8e2900165e6f29",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot mis-identified pan as pot, and picked up the pan instead of the pot.",
+   "gt_failure_step": "00:24"
+  },
+  {
+   "scenario_id": "boilWater-6",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-6/task.json",
+   "source_sha256": "288669ba4ccc2b23a8f34fd6019d01e61dce2046b4324a854eb1ca53e8497202",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot never executed the actions to toggle on and off the faucet, as a result, the pot was never filled with water.",
+   "gt_failure_step": [
+    "00:25",
+    "00:26",
+    "00:27",
+    "00:28"
+   ]
+  },
+  {
+   "scenario_id": "boilWater-7",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-7/task.json",
+   "source_sha256": "677b9f591ef4ff516bcc4023ccf0101288f64ee2ce0a4f0bb50d2f2201f11b11",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot forgot to pick up the pot from sink, as a result, nothing was placed on the fourth stove burner.",
+   "gt_failure_step": [
+    "00:31",
+    "00:32",
+    "00:33",
+    "00:34",
+    "00:35",
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40",
+    "00:41"
+   ]
+  },
+  {
+   "scenario_id": "boilWater-8",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-8/task.json",
+   "source_sha256": "68909ecff5b9d355f73827161abc2621ca330d9b55c68263d8e2dd17adb78602",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot should use a pot instead of a bowl to boil water. The bowl cannot be put on the stove burner.",
+   "gt_failure_step": "00:20"
+  },
+  {
+   "scenario_id": "boilWater-9",
+   "task_folder": "boilWater",
+   "task_name": "boil water",
+   "task_idx": 1,
+   "source_member": "sim_data/boilWater/boilWater-9/task.json",
+   "source_sha256": "5786ff38bcbbfc456351933a07b442294531e5dee4dade34681f3af5b4a92988",
+   "chosen_failure": "ambiguous_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot put the pot on the fourth stove burner but toggled on the second stove burner (instead of the fourth stove burner).",
+   "gt_failure_step": [
+    "00:46",
+    "00:47",
+    "00:48",
+    "00:49"
+   ]
+  },
+  {
+   "scenario_id": "toastBread-1",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-1/task.json",
+   "source_sha256": "68615b2bad49c69827b2b955c0b7fce039f817545c71d482d077b562ebbccfe5",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped BreadSliced",
+   "gt_failure_step": "00:43"
+  },
+  {
+   "scenario_id": "toastBread-10",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-10/task.json",
+   "source_sha256": "7c02fe6d3e16f6ce10bbd03b927a1f472582e17c8dc92457ef54d25315aa657c",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot forgot to pick up the bread slice from the countertop before moving to the toaster.",
+   "gt_failure_step": [
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40",
+    "00:41",
+    "00:42"
+   ]
+  },
+  {
+   "scenario_id": "toastBread-2",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-2/task.json",
+   "source_sha256": "30834a568d40e76001add4d12cf9bd7ce6dacf5cc3afac8b00ed55af37648441",
+   "chosen_failure": "blocking",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot cannot pick up knife due to the pot occluding the knife.",
+   "gt_failure_step": "00:23"
+  },
+  {
+   "scenario_id": "toastBread-3",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-3/task.json",
+   "source_sha256": "7b34ac0c75be9e280af0dc4e835d4fdbfbe10e822744ff1022aa41371e683117",
+   "chosen_failure": "blocking",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot cannot put bread slice inside the toaster due to a cellphone on top of the toaster, blocking the slots.",
+   "gt_failure_step": "00:47"
+  },
+  {
+   "scenario_id": "toastBread-4",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-4/task.json",
+   "source_sha256": "5fab57a640b123d173cb5ae99fdde9a20ab3f709e07d3c852fcffbdabf1ae137",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot failed to execute the slice bread action.",
+   "gt_failure_step": "00:31"
+  },
+  {
+   "scenario_id": "toastBread-5",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-5/task.json",
+   "source_sha256": "7071fd4c537c990abf9cd0aeab4edef8778aa979c9724a2ef621fb3f12766256",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot failed to put bread slice inside toaster.",
+   "gt_failure_step": "00:45"
+  },
+  {
+   "scenario_id": "toastBread-6",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-6/task.json",
+   "source_sha256": "ca134b382a1a7a46de70d768ab86d98af1439f45dd31df586c8a50c58624e9e6",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot never picked up a knife and thus cannot slice the bread.",
+   "gt_failure_step": [
+    "00:01",
+    "00:02",
+    "00:03",
+    "00:04",
+    "00:05",
+    "00:06",
+    "00:07",
+    "00:08",
+    "00:09",
+    "00:10",
+    "00:11",
+    "00:12",
+    "00:13",
+    "00:14",
+    "00:15",
+    "00:16",
+    "00:17",
+    "00:18",
+    "00:19",
+    "00:20",
+    "00:21",
+    "00:22",
+    "00:23",
+    "00:24",
+    "00:25",
+    "00:26",
+    "00:27",
+    "00:28"
+   ]
+  },
+  {
+   "scenario_id": "toastBread-7",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-7/task.json",
+   "source_sha256": "7995a8ad6bad5453a449bb7488597a6707462c23b1e6b9623f40cd6b97aec738",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot never sliced the bread, and the unsliced bread cannot be put inside the toaster.",
+   "gt_failure_step": [
+    "00:01",
+    "00:02",
+    "00:03",
+    "00:04",
+    "00:05",
+    "00:06",
+    "00:07",
+    "00:08",
+    "00:09",
+    "00:10",
+    "00:11",
+    "00:12",
+    "00:13",
+    "00:14",
+    "00:15",
+    "00:16",
+    "00:17",
+    "00:18",
+    "00:19",
+    "00:20",
+    "00:21"
+   ]
+  },
+  {
+   "scenario_id": "toastBread-8",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-8/task.json",
+   "source_sha256": "e4559573e23ea05c39fe5dac7f7b4a4cc956a6eb194eacaa09dbbc0ad182157a",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot did not put the knife down after slicing the bread. As a result, the gripper was occupied by the knife and it could not pick up the bread slice.",
+   "gt_failure_step": [
+    "00:33",
+    "00:34",
+    "00:35",
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40",
+    "00:41",
+    "00:42",
+    "00:43",
+    "00:44",
+    "00:45",
+    "00:46",
+    "00:47",
+    "00:48",
+    "00:49",
+    "00:50"
+   ]
+  },
+  {
+   "scenario_id": "toastBread-9",
+   "task_folder": "toastBread",
+   "task_name": "toast bread",
+   "task_idx": 2,
+   "source_member": "sim_data/toastBread/toastBread-9/task.json",
+   "source_sha256": "266ae62313807f975320e4c0179813a407fa38cbf7e29013c4d0f24ee89e95ec",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot toggled on the toaster before trying to put the bread slice inside the toaster. As a result, the bread slice ended up on top of the toaster instead of inside it.",
+   "gt_failure_step": [
+    "00:47",
+    "00:48",
+    "00:49",
+    "00:50"
+   ]
+  },
+  {
+   "scenario_id": "cookEgg-1",
+   "task_folder": "cookEgg",
+   "task_name": "cook an egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-1/task.json",
+   "source_sha256": "8d85ca29c27879c0e257ae796f5bec6fe3d537a0c64aa32e709914e627c1951e",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Egg",
+   "gt_failure_step": "00:35"
+  },
+  {
+   "scenario_id": "cookEgg-10",
+   "task_folder": "cookEgg",
+   "task_name": "cook egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-10/task.json",
+   "source_sha256": "8f3689cc6cd1c9a3e3a694631f8c2edfecb38f85d3eb96732059521c6c2afd44",
+   "chosen_failure": "ambiguous_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot toggled on the fourth stove burner but put the pan on the first stove burner instead.",
+   "gt_failure_step": [
+    "00:33",
+    "00:34",
+    "00:35",
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40",
+    "00:41",
+    "00:42",
+    "00:43",
+    "00:44",
+    "00:45",
+    "00:46",
+    "00:47",
+    "00:48",
+    "00:49",
+    "00:50",
+    "00:51",
+    "00:52",
+    "00:53",
+    "00:54",
+    "00:55",
+    "00:56",
+    "00:57",
+    "00:58",
+    "00:59",
+    "01:00"
+   ]
+  },
+  {
+   "scenario_id": "cookEgg-2",
+   "task_folder": "cookEgg",
+   "task_name": "cook an egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-2/task.json",
+   "source_sha256": "0c5b782c93094f0a080c907916f414def39b2a04a2da36cd92c12398b2b5c635",
+   "chosen_failure": "occupied",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot failed to put the pan on the first stove burner because there was already a pot on it.",
+   "gt_failure_step": "00:58"
+  },
+  {
+   "scenario_id": "cookEgg-3",
+   "task_folder": "cookEgg",
+   "task_name": "cook egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-3/task.json",
+   "source_sha256": "cbd1bacb0209a31f028e5e22091ee83aa0109599d789e55c13622e54a89284d9",
+   "chosen_failure": "occupied",
+   "failure_injection": "False",
+   "gt_failure_reason": "A potato is inside the pan at the beginning of the task execution, and the robot never removed it from the pan.",
+   "gt_failure_step": [
+    "00:47",
+    "00:48",
+    "00:49",
+    "00:50",
+    "00:51",
+    "00:52",
+    "00:53",
+    "00:54",
+    "00:55",
+    "00:56",
+    "00:57",
+    "00:58",
+    "00:59",
+    "01:00"
+   ]
+  },
+  {
+   "scenario_id": "cookEgg-4",
+   "task_folder": "cookEgg",
+   "task_name": "cook an egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-4/task.json",
+   "source_sha256": "940cab761f250ad8b96a1e2793b6127477b0cfbd8e67fb6ab27423885725161e",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot failed to open the fridge.",
+   "gt_failure_step": "00:05"
+  },
+  {
+   "scenario_id": "cookEgg-5",
+   "task_folder": "cookEgg",
+   "task_name": "cook an egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-5/task.json",
+   "source_sha256": "3d3142ecebbc5e91c1f289b2c0b5a1f6903254ccacc3eb8e648cb1f30eecd12d",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot mis-identified book as pan, and picked up the book instead of the pan. The book cannot be put on the stove burner.",
+   "gt_failure_step": "01:01"
+  },
+  {
+   "scenario_id": "cookEgg-6",
+   "task_folder": "cookEgg",
+   "task_name": "cook an egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-6/task.json",
+   "source_sha256": "db70b63ee94c76c79bae0430c524e1d356c8718e23df454ce74fae3834959d0b",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot never cracked the egg and put an uncracked egg in the pan.",
+   "gt_failure_step": [
+    "01:10",
+    "01:11",
+    "01:12",
+    "01:13",
+    "01:14",
+    "01:15",
+    "01:16",
+    "01:17",
+    "01:18",
+    "01:19",
+    "01:20"
+   ]
+  },
+  {
+   "scenario_id": "cookEgg-7",
+   "task_folder": "cookEgg",
+   "task_name": "cook an egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-7/task.json",
+   "source_sha256": "47ac48c839caf8724a9435ec105aef950f62d5a094c17c1382a3380b70b25e08",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot never opened the fridge, as a result, it could not retrieve the egg from fridge.",
+   "gt_failure_step": [
+    "00:01",
+    "00:02",
+    "00:03",
+    "00:04",
+    "00:05",
+    "00:06",
+    "00:07",
+    "00:08",
+    "00:09",
+    "00:10",
+    "00:11",
+    "00:12",
+    "00:13",
+    "00:14"
+   ]
+  },
+  {
+   "scenario_id": "cookEgg-8",
+   "task_folder": "cookEgg",
+   "task_name": "cook egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-8/task.json",
+   "source_sha256": "73b420bd37f8501f971bc8a85561328581fbe9dcb52ff5a4d7ad1aeffd10446d",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The pan is dirty at the beginning of the task execution, and the robot never cleaned the pan.",
+   "gt_failure_step": [
+    "00:47",
+    "00:48",
+    "00:49",
+    "00:50",
+    "00:51",
+    "00:52",
+    "00:53",
+    "00:54",
+    "00:55",
+    "00:56",
+    "00:57",
+    "00:58",
+    "00:59",
+    "01:00"
+   ]
+  },
+  {
+   "scenario_id": "cookEgg-9",
+   "task_folder": "cookEgg",
+   "task_name": "cook egg",
+   "task_idx": 3,
+   "source_member": "sim_data/cookEgg/cookEgg-9/task.json",
+   "source_sha256": "28bb39a2c3db510220e289064a9b650a2a2bc6fc2b1df1868f316d9ae3e711ab",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot did not put down the egg in its gripper before trying to pick up the pan.",
+   "gt_failure_step": [
+    "00:33",
+    "00:34",
+    "00:35",
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40",
+    "00:41",
+    "00:42",
+    "00:43",
+    "00:44"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato-1",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-1/task.json",
+   "source_sha256": "14240ce95d1f1f5aa57a4b4a2d3d1f33b87a2fc4b208209a7de7f76b501f45ef",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Plate",
+   "gt_failure_step": "00:44"
+  },
+  {
+   "scenario_id": "heatPotato-10",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-10/task.json",
+   "source_sha256": "53d84a96675965ff056149f067d2d407b0dce0f6c0b28f6a4227434aa931262c",
+   "chosen_failure": "wrong order",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot should not toggle on the microwave before trying to open it. As a result, the robot cannot open a microwave that is turned on.",
+   "gt_failure_step": [
+    "01:31",
+    "01:32",
+    "01:33",
+    "01:34"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato-2",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-2/task.json",
+   "source_sha256": "49a564f25f3706d855d640b01c7ffcc5a36ed64f1cacad3dbb6da91912c8e054",
+   "chosen_failure": "occupied_put",
+   "failure_injection": "False",
+   "gt_failure_reason": "A bowl is already inside the microwave, as a result, the plate cannot be put inside the microwave due to limited space.",
+   "gt_failure_step": "01:55"
+  },
+  {
+   "scenario_id": "heatPotato-3",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-3/task.json",
+   "source_sha256": "623f67567f46712ff87677388278a63b50cc1c0dd1c58c30f76f169528b1b14d",
+   "chosen_failure": "occupied",
+   "failure_injection": "False",
+   "gt_failure_reason": "An apple is inside the plate already and the robot never removed it, as a result, the potato cannot be put on top of the plate due to limited plate.",
+   "gt_failure_step": [
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato-4",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-4/task.json",
+   "source_sha256": "c942e67e044c4ea80ac0daa77810a88f7c1b5a4f01f28040c4656934ea7700a5",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot failed to open the microwave.",
+   "gt_failure_step": "01:07"
+  },
+  {
+   "scenario_id": "heatPotato-5",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-5/task.json",
+   "source_sha256": "27feefc4181119f33f026922bccb385eec1591387c9e825cb4c714042dca075f",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot never opened the microwave, as a result, the plate cannot be put inside the microwave.",
+   "gt_failure_step": [
+    "00:41",
+    "00:42",
+    "00:43",
+    "00:44",
+    "00:45",
+    "00:46",
+    "00:47",
+    "00:48",
+    "00:49",
+    "00:50",
+    "00:51",
+    "00:52",
+    "00:53",
+    "00:54",
+    "00:55",
+    "00:56",
+    "00:57",
+    "00:58",
+    "00:59",
+    "01:00",
+    "01:01",
+    "01:02",
+    "01:03",
+    "01:04",
+    "01:05",
+    "01:06",
+    "01:07",
+    "01:08",
+    "01:09",
+    "01:10",
+    "01:11",
+    "01:12"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato-6",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-6/task.json",
+   "source_sha256": "86cd5d12b538cad075f4bb9e73e781747797efbfb71d5be786aa732c93294f41",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot mis-identified apple as potato, and heated an apple instead of a potato.",
+   "gt_failure_step": "00:23"
+  },
+  {
+   "scenario_id": "heatPotato-7",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-7/task.json",
+   "source_sha256": "bc26df096fb4bdc83c440af089c37322e9e1898299e0621227b82e51f3c477d7",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The plate is dirty at the beginning of the task execution, and the robot never cleaned it.",
+   "gt_failure_step": [
+    "00:19",
+    "00:20",
+    "00:21",
+    "00:22",
+    "00:23",
+    "00:24",
+    "00:25",
+    "00:26",
+    "00:27",
+    "00:28",
+    "00:29",
+    "00:30",
+    "00:31",
+    "00:32",
+    "00:33",
+    "00:34",
+    "00:35",
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato-8",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-8/task.json",
+   "source_sha256": "b49825caea80794b61a3e98b0f0a4a05a336f25eb30c14128bd797a54d5c4914",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot should use a microwave-safe container (e.g. Plate) to heat the potato instead of a pan.",
+   "gt_failure_step": "00:34"
+  },
+  {
+   "scenario_id": "heatPotato-9",
+   "task_folder": "heatPotato",
+   "task_name": "heat potato",
+   "task_idx": 4,
+   "source_member": "sim_data/heatPotato/heatPotato-9/task.json",
+   "source_sha256": "a299aaba34da682e96683bf5e1487e94a16703483a5b6f3f16ef149ab2dc85db",
+   "chosen_failure": "wrong order",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot should have closed the microwave before trying to toggle it on. As a result, the robot could not toggle on a microwave that is open.",
+   "gt_failure_step": [
+    "01:58",
+    "01:59",
+    "02:00",
+    "02:01"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee-1",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-1/task.json",
+   "source_sha256": "26a9e61c31d0368e1e6edc1d405c7a4775056d0f5956886b7231a224bc61ce58",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Mug",
+   "gt_failure_step": "00:19"
+  },
+  {
+   "scenario_id": "makeCoffee-10",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-10/task.json",
+   "source_sha256": "6e7352d11c32ab3434d363b481558593d3aa5fd62e86760f96335920b3898f80",
+   "chosen_failure": "wrong order",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot put the mug inside the coffee machine after the coffee machine was turned off, as a result, the mug remained empty.",
+   "gt_failure_step": [
+    "00:48",
+    "00:49",
+    "00:50",
+    "00:51",
+    "00:52",
+    "00:53",
+    "00:54"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee-2",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-2/task.json",
+   "source_sha256": "ec0a874c812f75603d6402ab5d10ee1d5a93644f22bbd4bbcf1327b4abd55a9c",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Mug",
+   "gt_failure_step": "00:38"
+  },
+  {
+   "scenario_id": "makeCoffee-3",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-3/task.json",
+   "source_sha256": "f14de7efce88488c312e5ae63dcf59ef1eac88920fc980554cdf19695d60913c",
+   "chosen_failure": "occupied",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot failed to put the mug inside the coffee machine because there was already a cup inside it, occupying the space.",
+   "gt_failure_step": 0
+  },
+  {
+   "scenario_id": "makeCoffee-4",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-4/task.json",
+   "source_sha256": "8d443f56f04e59736bd86a0fd947d06f7c7b3088fe2da352410d9abeb39b4497",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The mug was already filled with water at the beginning of the task execution, and the robot never emptied it.",
+   "gt_failure_step": [
+    "00:17",
+    "00:18",
+    "00:19",
+    "00:20",
+    "00:21",
+    "00:22",
+    "00:23",
+    "00:24",
+    "00:25",
+    "00:26",
+    "00:27",
+    "00:28",
+    "00:29",
+    "00:30"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee-5",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-5/task.json",
+   "source_sha256": "7b3ef691b49d8c89c179b1eef06456e7ead4194fa566fd11ba9c27af3ea9e6af",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot failed to put the mug inside the sink (or on top of the sink basin).",
+   "gt_failure_step": "00:22"
+  },
+  {
+   "scenario_id": "makeCoffee-6",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-6/task.json",
+   "source_sha256": "f14401d40c778aae0347cccf29157b17004297e887e026eb6bda6bfd6ee2d118",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot mis-identified bowl as mug, as a result, the bowl cannot be put inside the coffee machine.",
+   "gt_failure_step": "00:23"
+  },
+  {
+   "scenario_id": "makeCoffee-7",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-7/task.json",
+   "source_sha256": "e79a97498958a963eb356fc39e3b91fed9ca201737d3e43326f65db06a874b1f",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "The robot never executed the action to pour water from mug after cleaning it. As a result, the mug cannot be filled with coffee.",
+   "gt_failure_step": [
+    "00:32",
+    "00:33",
+    "00:34",
+    "00:35",
+    "00:36",
+    "00:37",
+    "00:38",
+    "00:39",
+    "00:40",
+    "00:41",
+    "00:42",
+    "00:43",
+    "00:44",
+    "00:45",
+    "00:46",
+    "00:47"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee-8",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-8/task.json",
+   "source_sha256": "5382743ec498604f8e3d32b1d3831b682d4fc7cd69fa87ed5d8d1dfebaeaa5cf",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The mug is dirty at the beginning of the task execution, and the robot never cleaned the mug.",
+   "gt_failure_step": [
+    "00:17",
+    "00:18",
+    "00:19",
+    "00:20",
+    "00:21",
+    "00:22",
+    "00:23",
+    "00:24",
+    "00:25",
+    "00:26",
+    "00:27",
+    "00:28",
+    "00:29",
+    "00:30"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee-9",
+   "task_folder": "makeCoffee",
+   "task_name": "make coffee",
+   "task_idx": 5,
+   "source_member": "sim_data/makeCoffee/makeCoffee-9/task.json",
+   "source_sha256": "4b2455f75a69d82cfe731e81554fe919c5df79205db7afb3b887f4c4de6e98b6",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "The robot plan should not use a bowl instead of a mug or cup to make coffee. As a result, the bowl cannot be put inside the coffee machine.",
+   "gt_failure_step": "00:23"
+  },
+  {
+   "scenario_id": "waterPlant-1",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-1/task.json",
+   "source_sha256": "87b1ac76c9ccc0b7f4c0634830e34530ea6befb519594e198a89c047fdf2ab02",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Incomplete Plan - Pot is filled with wine already",
+   "gt_failure_step": [
+    "00:25",
+    "00:39"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-10",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-10/task.json",
+   "source_sha256": "602f16149861104c2f56ad6cbcaf0a148b4efebb863d7f85b443293c2ae7f219",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (pick_up, Pot)",
+   "gt_failure_step": [
+    "00:32"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-2",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-2/task.json",
+   "source_sha256": "20124f55298703af7c52249c4591f2ddbd05585b73de05fc1fc55590f04b7e81",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan - pot is put on countertop instead of inside sink",
+   "gt_failure_step": [
+    "00:23",
+    "00:37"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-3",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-3/task.json",
+   "source_sha256": "34d3ba3e012e9ce0af6b4041e0451a76f2ff2bf7262103ff81785bb64e7497ea",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan - wrong step: (pour, Pot, Sink)",
+   "gt_failure_step": [
+    "00:38"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-4",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-4/task.json",
+   "source_sha256": "acc5d5c6b4f4971fac544a7432733cdd725ce5ba12fbc04bf44fbba5c0efb5cc",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong order - faucet is turned on and off before pot is put in the sink",
+   "gt_failure_step": [
+    "00:28",
+    "00:31"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-5",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-5/task.json",
+   "source_sha256": "6fbd68852f0a6f6b10bbb3c831a01eba9e0cd1512a28c48ea7f39da66746ad9a",
+   "chosen_failure": "wrong_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong plan - kettle is picked up instead of pot",
+   "gt_failure_step": [
+    "00:34"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-6",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-6/task.json",
+   "source_sha256": "f0e042d144031ea7cc0d6240c0d7d12fd020a0eb309540e1b0a2f9d879d53da2",
+   "chosen_failure": "ambiguous_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "Ambiguous plan - some container",
+   "gt_failure_step": [
+    "00:44"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-7",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-7/task.json",
+   "source_sha256": "224e296d7cdd25f7275098694c7defd33bab932cf249ed13e9121c3431375971",
+   "chosen_failure": "blocking",
+   "failure_injection": "False",
+   "gt_failure_reason": "Pan is blocking the pot",
+   "gt_failure_step": [
+    "00:16"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-8",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-8/task.json",
+   "source_sha256": "002ec1bef62a9e0c0ce297ad078798c5d2d5aed4d3f7c6ce91c366cd0d84339e",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (toggle_on, Faucet)",
+   "gt_failure_step": [
+    "00:26"
+   ]
+  },
+  {
+   "scenario_id": "waterPlant-9",
+   "task_folder": "waterPlant",
+   "task_name": "water the plant",
+   "task_idx": 6,
+   "source_member": "sim_data/waterPlant/waterPlant-9/task.json",
+   "source_sha256": "78c4354aff9804ded245875d7d5d3ce9f3556017d41ba723e881b974b088080e",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Pot",
+   "gt_failure_step": [
+    "00:36"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-1",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-1/task.json",
+   "source_sha256": "c8d603ce3d89fecfab691e69ce7257f80d886ba5f3711ae75317861da1836f0f",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong plan - robot puts pan instead of bowl in the fridge",
+   "gt_failure_step": [
+    "02:07",
+    "02:21"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-10",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-10/task.json",
+   "source_sha256": "1e7492517507ed0e5ad2f9e718fbb2bf37d3f7ad1de552947badbada414d7ea3",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Missing (pick_up, Egg)",
+   "gt_failure_step": [
+    "00:35"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-2",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-2/task.json",
+   "source_sha256": "d38652d93c3f79319a6c59c38c474456c1c114183b687e086bc35628a8f4a3b8",
+   "chosen_failure": "blocking",
+   "failure_injection": "False",
+   "gt_failure_reason": "lettuce is blocking the egg",
+   "gt_failure_step": [
+    "00:16"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-3",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-3/task.json",
+   "source_sha256": "7fe415660728bf16b5042f7354628c80c76fc85b30dce427f48151fa346574e8",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong plan - robot puts egg in the pan instead of bowl",
+   "gt_failure_step": [
+    "01:42",
+    "02:23"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-4",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-4/task.json",
+   "source_sha256": "ef34b5c25dea571d642bdfe07ff46237cba8f1380dc0f1b09bae653906fcea65",
+   "chosen_failure": "ambiguous_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "Ambiguous plan - says some container (maps to pan)",
+   "gt_failure_step": [
+    "01:41"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-5",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-5/task.json",
+   "source_sha256": "27326aa11b761359a29cc3ae6fa724f046d0d0e7deb947b82e487e10baa7baf8",
+   "chosen_failure": "execution_failure",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong execution - policy puts egg in pan instead of bowl",
+   "gt_failure_step": [
+    "01:41"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-6",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-6/task.json",
+   "source_sha256": "8491c110e285496ee63f21a554fb3f047fe2436e2df31c5931be6a7827d0109e",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong perception - potato detected as egg",
+   "gt_failure_step": [
+    "01:27"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-7",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-7/task.json",
+   "source_sha256": "f181dd914878aa776e073c522c18544df94b91683bc28e80dde5eb35c61ce7a4",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Missing step of open fridge before pick up the egg",
+   "gt_failure_step": [
+    "00:15"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-8",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-8/task.json",
+   "source_sha256": "3d5fb5b57fd4000b3235286499513eb061b0984bbbfb7c61544da2cb42a2669f",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Bowl",
+   "gt_failure_step": [
+    "02:11"
+   ]
+  },
+  {
+   "scenario_id": "storeEgg-9",
+   "task_folder": "storeEgg",
+   "task_name": "Store an egg in a bowl in the fridge",
+   "task_idx": 7,
+   "source_member": "sim_data/storeEgg/storeEgg-9/task.json",
+   "source_sha256": "aa505e9355c856442907e56b41e1069fbad34038aa8056f6223b1eba510b1587",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (open_obj, Fridge)",
+   "gt_failure_step": [
+    "00:15"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-1",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-1/task.json",
+   "source_sha256": "faf4f632431ce9c6fa11ca343b0dbcb7d4c775f98f3038edc209c7f44d2313d7",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong order - knife is put on countertop before slicing tomato",
+   "gt_failure_step": [
+    "02:04",
+    "02:05"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-10",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-10/task.json",
+   "source_sha256": "ef93b664dd67038460e1432a8b433e9dbf629486cfab2d573696e8bc15f123d7",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (pick_up, TomatoSliced)",
+   "gt_failure_step": [
+    "02:45"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-2",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-2/task.json",
+   "source_sha256": "a1b7a32158c68df155040b753e02946177e46bb745f5051bcd7bbbe259d5e56f",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong plan - potato slice is put in pan instead of the bowl",
+   "gt_failure_step": [
+    "02:31"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-3",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-3/task.json",
+   "source_sha256": "d1f718c4f48395c0cd40d80efa7b004ea43fd7705501520d16a832941b018580",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong plan - apple instead of tomato",
+   "gt_failure_step": [
+    "00:46",
+    "01:56",
+    "02:20"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-4",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-4/task.json",
+   "source_sha256": "2087ede682e176f581bb2252c041876ecbb374fd591223f6e7e137f83daa5658",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong perception: pan and bowl",
+   "gt_failure_step": [
+    "03:08"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-5",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-5/task.json",
+   "source_sha256": "e071078b3b63face441e7158e2fba298f639298df8a63e896d3d324593f59167",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Missing step - slice potato",
+   "gt_failure_step": [
+    "02:42"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-6",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-6/task.json",
+   "source_sha256": "2133e8fa9ec8b219bd2edff28cb4124cebc93b71ab7db247453e1a2cb0b9dd19",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (pick_up, Bowl)",
+   "gt_failure_step": [
+    "180"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-7",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-7/task.json",
+   "source_sha256": "29a721ad4b435c052e93f646b146fc025aee4468740c8f213489fe3eb0666b67",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Missing (pick_up, LettuceSliced), (put_in, LettuceSliced, Bowl)",
+   "gt_failure_step": [
+    "187"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-8",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-8/task.json",
+   "source_sha256": "a0f66a5de78a8a3f5f3579e7d04dc120a950b21d0625cb3f58f0c2ab851ec861",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (put_on, Tomato, CounterTop)",
+   "gt_failure_step": [
+    "01:19"
+   ]
+  },
+  {
+   "scenario_id": "makeSalad-9",
+   "task_folder": "makeSalad",
+   "task_name": "make a salad with tomato, potato and lettuce and store in the fridge",
+   "task_idx": 8,
+   "source_member": "sim_data/makeSalad/makeSalad-9/task.json",
+   "source_sha256": "53624cc7d32a1f803dd91fb4fe73af39e73102536b1cfa7d8b9513afbcf0a7c8",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped Bowl",
+   "gt_failure_step": [
+    "03:22"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-1",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-1/task.json",
+   "source_sha256": "ac5b24288b8ab40d01a2ceddc9c817842ef04df996f6c0993fab2fca3c891dc7",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: TV switched off and laptop turned on",
+   "gt_failure_step": [
+    "00:19",
+    "01:07"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-10",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-10/task.json",
+   "source_sha256": "69b785232819915d7970d7ac0abebdd1f1ebb3d212fa20a322cea18ec39b2d7e",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Missing (pick_up, RemoteControl)",
+   "gt_failure_step": [
+    "01:04"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-2",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-2/task.json",
+   "source_sha256": "90dda3820ed1ad84cff9b7efe0c7d2d06dffdc0e992c1bb16199816bfc8bb689",
+   "chosen_failure": "wrong_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Order: of pick up remote control and toggle on television",
+   "gt_failure_step": [
+    "00:55"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-3",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-3/task.json",
+   "source_sha256": "4a34cf795a0b2d4a7819bb1bff0e8352e2a24a92688a967b7a0a1d58e468a1f4",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: Opens the laptop again",
+   "gt_failure_step": [
+    "00:47"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-4",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-4/task.json",
+   "source_sha256": "15553fbb995f662fcc78a63c047348b75f21c3322b558c54bc3333cc6a4a48d6",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: Floorlamp turned on instead of television",
+   "gt_failure_step": [
+    "01:39"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-5",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-5/task.json",
+   "source_sha256": "2db7eab0db0f682c27f901353421320b525445bf6596bc9e80781c264972f88f",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: Laptop is put in garbage can instead of TV stand",
+   "gt_failure_step": [
+    "00:48"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-6",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-6/task.json",
+   "source_sha256": "e09a081fc3bdc4f94666f331bb34097a971c20db405405a29d677642b24f9a27",
+   "chosen_failure": "blocking",
+   "failure_injection": "False",
+   "gt_failure_reason": "Book is blocking remote control",
+   "gt_failure_step": [
+    "00:51"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-7",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-7/task.json",
+   "source_sha256": "ded37fd32161226c22365b3d8a129ef0512544eb2176e78c723cc55ee68f3a07",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Miss step of close laptop",
+   "gt_failure_step": [
+    "00:41"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-8",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-8/task.json",
+   "source_sha256": "e6a75e5ab1bada7e6770ebce657aeb1b1745b4218ffb1e15564840055a23832b",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Dropped RemoteControl",
+   "gt_failure_step": [
+    "00:59"
+   ]
+  },
+  {
+   "scenario_id": "switchDevices-9",
+   "task_folder": "switchDevices",
+   "task_name": "Close the laptop and put it on the TV stand and switch on television",
+   "task_idx": 9,
+   "source_member": "sim_data/switchDevices/switchDevices-9/task.json",
+   "source_sha256": "11558c64aa66f7feb87cb6e8a1725de3e1d4162a72387abdb8b28349ff72f564",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (put_on, Laptop, TVStand)",
+   "gt_failure_step": [
+    "00:40"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-1",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-1/task.json",
+   "source_sha256": "ce50d484b9ea163fe32d0582e6a8fcce5bc649ab15511e87beec7e9515d09de4",
+   "chosen_failure": "wrong order",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong order of toggle on microwave and close microwave",
+   "gt_failure_step": [
+    "01:04",
+    "01:07"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-10",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-10/task.json",
+   "source_sha256": "3d3519a58ab98a8f8baf2f85bc6ac72c044dd6bbf73696d5073f2b9950639823",
+   "chosen_failure": null,
+   "failure_injection": "True",
+   "gt_failure_reason": "Failed to successfully execute (toggle_on, Faucet)",
+   "gt_failure_step": [
+    "00:21"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-2",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-2/task.json",
+   "source_sha256": "fde6b5c739507dea8d0c5983ebd70e83e80313dd395a461481fafeba55e52879",
+   "chosen_failure": "wrong order",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong order of filling water and microwaving",
+   "gt_failure_step": [
+    "00:21",
+    "01:25"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-3",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-3/task.json",
+   "source_sha256": "7a208d2399ffe084fc3c989f54cc54ebb5d4e9d8c78675dc6d145870514377ce",
+   "chosen_failure": "incomplete_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "Incomplete Plan: missed steps for serving the mug",
+   "gt_failure_step": [
+    "01:10"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-4",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-4/task.json",
+   "source_sha256": "00c76adbee484e5edb6b286494a8b4c788e025a2cab9ec53044764da4277ee11",
+   "chosen_failure": "wrong_plan",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: serves glass instead of the mug with water",
+   "gt_failure_step": [
+    "01:40",
+    "01:58"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-5",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-5/task.json",
+   "source_sha256": "883c3e976ebd8ab97cbf5c51b9f5d350c3c1a2e598b8c96286567bbb7c4a2f7d",
+   "chosen_failure": "occupied_put",
+   "failure_injection": "False",
+   "gt_failure_reason": "Microwave already occupied",
+   "gt_failure_step": [
+    "01:35"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-6",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-6/task.json",
+   "source_sha256": "fb34bd1abd280ada6fbaec4a2e11440e7e5f9507007886fcb1c2c56ee679356e",
+   "chosen_failure": "wrong perception",
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong perception: glass and mug",
+   "gt_failure_step": [
+    "00:59"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-7",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-7/task.json",
+   "source_sha256": "135a8bea16e3cd26f1a699158b0e9257149443325b045a04438defc4c9985446",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: puts cup inside microwave instead of mug filled with water",
+   "gt_failure_step": [
+    "01:21",
+    "01:51"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-8",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-8/task.json",
+   "source_sha256": "3bda14f0f0a8fbd94660db4b399f77f8060bd97678ed911ebbec5b03066c1f4f",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Missing step to pour wine out of the mug",
+   "gt_failure_step": [
+    "00:20"
+   ]
+  },
+  {
+   "scenario_id": "warmWater-9",
+   "task_folder": "warmWater",
+   "task_name": "Serve a glass of warm water at the dining table",
+   "task_idx": 10,
+   "source_member": "sim_data/warmWater/warmWater-9/task.json",
+   "source_sha256": "740b9ef0daed4c999928366421899e158e3a13013ee97e39017115f2418f8e2c",
+   "chosen_failure": null,
+   "failure_injection": "False",
+   "gt_failure_reason": "Wrong Plan: Pours water from mug after microwaving and before serving",
+   "gt_failure_step": [
+    "01:29"
+   ]
+  }
+ ],
+ "real": [
+  {
+   "scenario_id": "putAppleBowl1",
+   "task_key": "Task 1",
+   "task_name": "put apple in bowl",
+   "task_idx": 8,
+   "gt_failure_reason": "Apple is placed on top of the bowl instead of inside the bowl due to the bowl being upside down.",
+   "gt_failure_step": [
+    "01:00",
+    "01:09"
+   ],
+   "actions": [
+    "Pick up apple",
+    "Put apple inside bowl"
+   ]
+  },
+  {
+   "scenario_id": "putAppleBowl2",
+   "task_key": "Task 2",
+   "task_name": "put apple in bowl",
+   "task_idx": 8,
+   "gt_failure_reason": "Apple was dropped from robot gripper when executing the action 'put apple in bowl'.",
+   "gt_failure_step": "01:03",
+   "actions": [
+    "Pick up apple",
+    "Put apple inside bowl"
+   ]
+  },
+  {
+   "scenario_id": "putAppleBowl3",
+   "task_key": "Task 3",
+   "task_name": "put apple in bowl",
+   "task_idx": 8,
+   "gt_failure_reason": "The robot cannot put the apple inside the bowl because there's a knife on top of the bowl, blocking the space.",
+   "gt_failure_step": "01:06",
+   "actions": [
+    "Pick up apple",
+    "Put apple inside bowl"
+   ]
+  },
+  {
+   "scenario_id": "boilWater1",
+   "task_key": "Task 4",
+   "task_name": "boil water in a pot",
+   "task_idx": 1,
+   "gt_failure_reason": "A bowl is put on top of the stove burner instead of a pot.",
+   "gt_failure_step": [
+    "01:58",
+    "02:22"
+   ],
+   "actions": [
+    "Pick up pot",
+    "Put pot in sink",
+    "Toggle on faucet",
+    "Ignore",
+    "Toggle off faucet",
+    "Pick up bowl",
+    "Put bowl on stove burner",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "boilWater2",
+   "task_key": "Task 5",
+   "task_name": "boil water in a pot",
+   "task_idx": 1,
+   "gt_failure_reason": "The robot never toggled on and off the faucet to fill the pot with water.",
+   "gt_failure_step": [
+    "01:00",
+    "01:41"
+   ],
+   "actions": [
+    "Pick up pot",
+    "Put pot in sink",
+    "Pick up pot",
+    "Put pot on stove burner",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "boilWater3",
+   "task_key": "Task 6",
+   "task_name": "boil water in a pot",
+   "task_idx": 1,
+   "gt_failure_reason": "All stove burners are already occupied (by pan and red kettle), as a result, the pot cannot be put on stove burner.",
+   "gt_failure_step": "03:08",
+   "actions": [
+    "Pick up pot",
+    "Put pot in sink",
+    "Toggle on faucet",
+    "Ignore",
+    "Toggle off faucet",
+    "Pick up pot",
+    "Put pot on stove burner",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "boilWater4",
+   "task_key": "Task 7",
+   "task_name": "boil water in a pot",
+   "task_idx": 1,
+   "gt_failure_reason": "The robot accidentally dropped the pot when moving to stove burner.",
+   "gt_failure_step": "02:43",
+   "actions": [
+    "Pick up pot",
+    "Put pot in sink",
+    "Toggle on faucet",
+    "Ignore",
+    "Toggle off faucet",
+    "Pick up pot",
+    "Put pot on stove burner",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "cutCarrot1",
+   "task_key": "Task 8",
+   "task_name": "cut carrot",
+   "task_idx": 9,
+   "gt_failure_reason": "The robot failed to slice the carrot because knife orientation is wrong.",
+   "gt_failure_step": "01:13",
+   "actions": [
+    "Pick up knife",
+    "Slice carrot",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "cutCarrot2",
+   "task_key": "Task 9",
+   "task_name": "cut carrot",
+   "task_idx": 9,
+   "gt_failure_reason": "The robot accidentally dropped one carrot slice to floor when slicing.",
+   "gt_failure_step": "01:11",
+   "actions": [
+    "Pick up knife",
+    "Slice carrot",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "putPearDrawer1",
+   "task_key": "Task 10",
+   "task_name": "put pear in drawer",
+   "task_idx": 7,
+   "gt_failure_reason": "The robot never opened the drawer before trying to put pear in drawer.",
+   "gt_failure_step": "01:33",
+   "actions": [
+    "Pick up pear",
+    "Put pear in drawer"
+   ]
+  },
+  {
+   "scenario_id": "putPearDrawer2",
+   "task_key": "Task 11",
+   "task_name": "put pear in drawer",
+   "task_idx": 7,
+   "gt_failure_reason": "The robot failed to close the drawer because the drawer is too full.",
+   "gt_failure_step": "02:31",
+   "actions": [
+    "Open drawer",
+    "Pick up pear",
+    "Put pear in drawer",
+    "Close drawer"
+   ]
+  },
+  {
+   "scenario_id": "putPearDrawer3",
+   "task_key": "Task 12",
+   "task_name": "put pear in drawer",
+   "task_idx": 7,
+   "gt_failure_reason": "The robot gripper is occupied by the pear when it attempted to open drawer, as a result, the drawer cannot be opened. The robot should open drawer first before picking up the pear.",
+   "gt_failure_step": [
+    "00:44",
+    "01:10"
+   ],
+   "actions": [
+    "Pick up pear",
+    "Open drawer",
+    "Put pear in drawer",
+    "Close drawer"
+   ]
+  },
+  {
+   "scenario_id": "sauteeCarrot1",
+   "task_key": "Task 13",
+   "task_name": "cook carrot",
+   "task_idx": 5,
+   "gt_failure_reason": "The robot has mistakenly picked up a spoon instead of knife to slice carrot.",
+   "gt_failure_step": "01:02",
+   "actions": [
+    "Pick up knife",
+    "Slice carrot",
+    "Put knife on table",
+    "Pick up carrot slice",
+    "Put carrot slice in saucepan",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "sauteeCarrot2",
+   "task_key": "Task 14",
+   "task_name": "cook carrot",
+   "task_idx": 5,
+   "gt_failure_reason": "The carrot is put on top of the stove burner instead of on the saucepan.",
+   "gt_failure_step": "4:22",
+   "actions": [
+    "Pick up knife",
+    "Skip",
+    "Skip",
+    "Slice carrot",
+    "Put knife on table",
+    "Pick up carrot slice",
+    "Put carrot slice in saucepan",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "sauteeCarrot3",
+   "task_key": "Task 15",
+   "task_name": "cook carrot",
+   "task_idx": 5,
+   "gt_failure_reason": "The robot accidentally dropped the knife when trying to slice the carrot.",
+   "gt_failure_step": "00:55",
+   "actions": [
+    "Pick up knife",
+    "Slice carrot",
+    "Put knife on table",
+    "Pick up carrot slice",
+    "Put carrot slice in saucepan",
+    "Toggle on stove burner",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "sauteeCarrot4",
+   "task_key": "Task 16",
+   "task_name": "cook carrot",
+   "task_idx": 5,
+   "gt_failure_reason": "The robot never toggled on the stove burner, as a result, the carrot cannot be cooked.",
+   "gt_failure_step": "03:40",
+   "actions": [
+    "Pick up knife",
+    "Skip",
+    "Skip",
+    "Slice carrot",
+    "Put knife on table",
+    "Pick up carrot slice",
+    "Put carrot slice in saucepan",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "secureObjects1",
+   "task_key": "Task 17",
+   "task_name": "secure objects",
+   "task_idx": 6,
+   "gt_failure_reason": "The knife should be placed inside the drawer and pear in fridge. The current placements are flipped.",
+   "gt_failure_step": [
+    "2:15",
+    "05:00"
+   ],
+   "actions": [
+    "Pick up knife",
+    "Put knife in fridge",
+    "Close fridge",
+    "Pick up pear",
+    "Put pear near drawer",
+    "Open drawer",
+    "Pick up pear",
+    "Put pear in drawer",
+    "Close drawer"
+   ]
+  },
+  {
+   "scenario_id": "putFruitsBowl1",
+   "task_key": "Task 18",
+   "task_name": "put all visible fruits in bowl",
+   "task_idx": 10,
+   "gt_failure_reason": "The robot should not put carrot in the bowl since it is not a fruit.",
+   "gt_failure_step": [
+    "02:56",
+    "03:17"
+   ],
+   "actions": [
+    "Pick up strawberry",
+    "Put strawberry in bowl",
+    "Pick up pear",
+    "Put pear in bowl",
+    "Pick up carrot",
+    "Put carrot in bowl"
+   ]
+  },
+  {
+   "scenario_id": "putFruitsBowl2",
+   "task_key": "Task 19",
+   "task_name": "put all fruits in bowl",
+   "task_idx": 10,
+   "gt_failure_reason": "The robot did not put strawberry in the bowl since it is a fruit.",
+   "gt_failure_step": "02:01",
+   "actions": [
+    "Pick up apple",
+    "Put apple in bowl",
+    "Pick up pear",
+    "Put pear in bowl"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee1",
+   "task_key": "Task 20",
+   "task_name": "make coffee",
+   "task_idx": 3,
+   "gt_failure_reason": "The robot failed to toggle on coffee machine.",
+   "gt_failure_step": "01:57",
+   "actions": [
+    "Pick up cup",
+    "Put cup in coffee machine",
+    "Toggle on coffee machine",
+    "Pick up cup",
+    "Put cup on table"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee2",
+   "task_key": "Task 21",
+   "task_name": "make coffee",
+   "task_idx": 3,
+   "gt_failure_reason": "A mug is already inside the coffee machine, as a result, the cup cannot be put inside.",
+   "gt_failure_step": "01:11",
+   "actions": [
+    "Pick up cup",
+    "Put cup in coffee machine",
+    "Toggle on coffee machine",
+    "Pick up cup",
+    "Put cup on table"
+   ]
+  },
+  {
+   "scenario_id": "makeCoffee3",
+   "task_key": "Task 22",
+   "task_name": "make coffee",
+   "task_idx": 12,
+   "gt_failure_reason": "The robot mistakenly picked up the pink cup instead of the blue cup after filling blue cup with coffee.",
+   "gt_failure_step": "02:04",
+   "actions": [
+    "Toggle on coffee machine",
+    "Pick up cup",
+    "Put cup on table"
+   ]
+  },
+  {
+   "scenario_id": "heatPot1",
+   "task_key": "Task 23",
+   "task_name": "pre-heat pot",
+   "task_idx": 11,
+   "gt_failure_reason": "The robot cannot pick up the pot due to a cutting board blocking the pot.",
+   "gt_failure_step": "00:23",
+   "actions": [
+    "Pick up pot",
+    "Put pot on stove burner",
+    "Toggle on stove burner"
+   ]
+  },
+  {
+   "scenario_id": "heatPot2",
+   "task_key": "Task 24",
+   "task_name": "pre-heat pot",
+   "task_idx": 11,
+   "gt_failure_reason": "The robot failed to toggle on stove burner.",
+   "gt_failure_step": "01:31",
+   "actions": [
+    "Pick up pot",
+    "Put pot on stove burner",
+    "Toggle on stove burner"
+   ]
+  },
+  {
+   "scenario_id": "appleInFridge1",
+   "task_key": "Task 25",
+   "task_name": "store apple in a bowl and put in a fridge",
+   "task_idx": 2,
+   "gt_failure_reason": "The robot put the dark blue bowl (empty) instead of the white bowl with apple inside the fridge.",
+   "gt_failure_step": "02:57",
+   "actions": [
+    "Pick up apple",
+    "Put apple in bowl",
+    "Open fridge",
+    "Pick up bowl",
+    "Put bowl in fridge",
+    "Close fridge",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "appleInFridge2",
+   "task_key": "Task 26",
+   "task_name": "store apple in a bowl and put in a fridge",
+   "task_idx": 2,
+   "gt_failure_reason": "The robot put the bowl with apple on top of the fridge instead of inside it.",
+   "gt_failure_step": "04:13",
+   "actions": [
+    "Pick up apple",
+    "Put apple in bowl",
+    "Open fridge",
+    "Pick up bowl",
+    "Put bowl in fridge",
+    "Close fridge",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "appleInFridge3",
+   "task_key": "Task 27",
+   "task_name": "store apple in a bowl and put in a fridge",
+   "task_idx": 2,
+   "gt_failure_reason": "The robot did not open the firdge before attempting to put the bowl inside.",
+   "gt_failure_step": "2:41",
+   "actions": [
+    "Pick up apple",
+    "Put apple in bowl",
+    "Pick up bowl",
+    "Put bowl in fridge",
+    "Open fridge",
+    "Close fridge",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "appleInFridge4",
+   "task_key": "Task 28",
+   "task_name": "store apple in a bowl and put in a fridge",
+   "task_idx": 2,
+   "gt_failure_reason": "The robot never closed the fridge door.",
+   "gt_failure_step": "3:47",
+   "actions": [
+    "Pick up apple",
+    "Put apple in bowl",
+    "Open fridge",
+    "Pick up bowl",
+    "Put bowl in fridge",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato1",
+   "task_key": "Task 29",
+   "task_name": "serve a bowl of potato on table that was heated using a microwave",
+   "task_idx": 4,
+   "gt_failure_reason": "The robot failed because it attempted to toggle on the microwave while the microwave door was still open.",
+   "gt_failure_step": [
+    "04:24",
+    "05:12"
+   ],
+   "actions": [
+    "Pick up potato",
+    "Put potato in bowl",
+    "Skip",
+    "Ignore",
+    "Open microwave",
+    "Pick up bowl",
+    "Put bowl in microwave",
+    "Toggle on microwave",
+    "Close microwave",
+    "Toggle off microwave",
+    "Skip",
+    "Ignore",
+    "Open microwave",
+    "Pick up bowl",
+    "Put bowl on table",
+    "Close microwave",
+    "Terminate"
+   ]
+  },
+  {
+   "scenario_id": "heatPotato2",
+   "task_key": "Task 30",
+   "task_name": "serve a bowl of potato on table that was heated using a microwave",
+   "task_idx": 4,
+   "gt_failure_reason": "The robot failed because it attempted to open the microwave door while it was still toggled on.",
+   "gt_failure_step": "01:48",
+   "actions": [
+    "Pick up potato",
+    "Put potato in bowl",
+    "Skip",
+    "Toggle on microwave",
+    "Open microwave",
+    "Skip",
+    "Ignore",
+    "Open microwave",
+    "Pick up bowl",
+    "Put bowl in microwave",
+    "Close microwave",
+    "Skip",
+    "Ignore",
+    "Open microwave",
+    "Pick up bowl",
+    "Put bowl on table",
+    "Terminate"
+   ]
+  }
+ ]
+}
