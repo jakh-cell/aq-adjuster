@@ -428,14 +428,23 @@ To test what the bottleneck-adjusted formula adds beyond simpler scoring rules, 
 - **Against Plain average**, AQ Adjusted wins on voraus-AD (+0.0008, significant; TPR at 1% FPR rises from 50.60% to 54.04%), edges ahead on NASA (+0.0012, non-significant; TPR at 5% FPR rises from 24.76% to 28.57%), ties on UAV (0.9500), and **loses clearly on DROID** (−0.1193 AUC; continuous Spearman ρ across 76 lab-months −0.3841 vs −0.5425, across 13 labs −0.5989 vs −0.6264) because single-collector months trip the Diversity & independence safeguard on low-failure months (9 of 19, 47.37%).
 - **Weight calibration:** Equal weights slightly outperform v1.0 weights on UAV, NASA and DROID, while v1.0 weights rank in the 90.4th percentile of random weights on voraus-AD. Neutral-50 placeholder dimensions (2 in voraus-AD and NASA, 1 in DROID) make weights on those dimensions rank-invariant. MAD/MAST is a consistency check only because scores derive from its labels.
 
+### 8.4 Pre-registered v1.1 candidate (experimental) LODO weight calibration
+
+To test whether data-fitted weights improve out-of-domain generalization over the provisional v1.0 weights `[18, 12, 22, 18, 16, 14]`, we pre-registered a leave-one-dataset-out (LODO) protocol in `calibration/PREREGISTRATION.md` (commit `928c65a`, SHA-256 `8670e927f3ec4f6adcdc4a31f24382af5e217c3f0d874da819f87f4d6cf7fda4`) before writing or running `aq_calibration_lodo.py` (`examples/calibration_lodo.json`). Across the 4 independent binary datasets (MAD/MAST excluded as circular), each fold fits weights on 3 datasets (5,254 candidates: 5,000 seeded Dirichlet + 252 simplex grid + v1.0 + equal, maximizing equal-dataset-weighted mean training Adjusted AQ AUC) and tests on the unseen 4th dataset with 2,000 paired stratified bootstrap resamples.
+
+**Pre-registered verdict: `not supported; keep v1.0`.** The tuned `v1_1_weights_candidate` won only 1 of 4 held-out folds (NASA SMAP/MSL `+0.0005` [−0.0027, +0.0034]) and lost on 3 of 4 (CMU ALFA UAV `−0.0556` [−0.1389, +0.0056], voraus-AD `−0.0235` [−0.0337, −0.0142], DROID `−0.2211` [−0.3193, −0.1386]), giving a 4-fold mean ΔAUC of **`−0.0749`** (95% CI `[−0.1061, −0.0490]`). Jointly tuning threshold and slope also failed (`not supported; keep v1.0`, 1 win / 3 losses, mean ΔAUC `−0.0575` `[−0.0802, −0.0379]`). Fitted weights were unstable across folds (mean pairwise L1 distance `88.13`, cosine similarity `0.6090`), concentrating 67%–75% weight on Useful function whenever DROID was in training and collapsing to 4.1% when DROID was held out. By contrast, equal-weight Adjusted AQ beat v1.0 on 3 of 4 folds (mean ΔAUC `+0.0119` `[+0.0030, +0.0244]`) and beat tuned weights on all 4 folds.
+
+**Separate pre-declared experiment (DROID Diversity safeguard rule):** Exempting DROID's collector-count `diversity_independence` score from triggering the `< 35` bottleneck safeguard (while keeping it at weight 18 in Linear AQ) increased DROID binary ROC AUC from **0.7228 to 0.8474** (ΔAUC `+0.1246` `[+0.0491, +0.2229]`), reduced low-failure false alarms from **47.37% (9/19) to 5.26% (1/19)**, and improved 76-month Spearman ρ from **−0.3841 to −0.5529** (Δρ `−0.1688` `[−0.2716, −0.0839]`; 13-lab ρ unchanged at `−0.5989`). AQ v1.0 in `aq_formula.py` remains unchanged.
+
 ## 9. Reproducibility and Provenance
 
 Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 226 tests
+python3 -m unittest discover -s tests -v          # 233 tests
 python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary
+python3 aq_calibration_lodo.py --out examples/calibration_lodo.json --print-summary
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-0.5b_2026-12-21.json
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-1.5b_2026-12-21.json
 python3 aq_validation_suite.py --out examples/validation_suite_report.json
@@ -444,7 +453,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 226 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 233 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|

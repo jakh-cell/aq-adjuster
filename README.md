@@ -551,7 +551,7 @@ Physical failures, such as moving, dropping, crashing or worn joints, mostly bre
 - The weights, the threshold of 35 and the penalty are provisional and not calibrated.
 - Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
 
-The repository test suite now has **226 unit tests** (`python3 -m unittest discover -s tests`).
+The repository test suite now has **233 unit tests** (`python3 -m unittest discover -s tests`).
 
 ## Head-to-head: AQ vs simpler scores
 
@@ -584,6 +584,30 @@ To test what the AQ formula actually adds, we ran a fair head-to-head contest on
 - **AQ loses clearly on DROID lab-months (−0.1193 AUC; Spearman ρ −0.3841 vs −0.5425 across all 76 lab-months; −0.5989 vs −0.6264 across 13 labs).** Why: 9 of 19 low-failure months had only 1 human collector, which tripped Diversity & independence below 35 (47.4% false alarms) even when the robot rarely failed.
 - **The v1.0 weights are still provisional.** AQ beats 90.4% of random weight sets on voraus-AD, sits near the middle on drones (42.2%) and NASA (45.7%), and falls below median on DROID (29.0%). Equal weights slightly beat v1.0 weights on drones, NASA and DROID.
 - **Limits:** Neutral-50 placeholder scores (2 skills in voraus-AD and NASA, 1 in DROID) make weights on those skills affect score level but not ranking. Standardizing the mean gap (Cohen's *d*) shows that while the safeguard widens the raw score gap, it also increases spread inside the faulty group (mean *d* across the 4 independent sets: 1.24 for AQ Adjusted vs 1.46 for Plain average).
+
+## v1.1 candidate: does tuning the weights help? (pre-registered)
+
+**Verdict: Not supported — keep AQ v1.0 unchanged.**
+
+To test whether data-tuned weights (an experimental **v1.1 candidate**) beat the published v1.0 weights `[18, 12, 22, 18, 16, 14]` on unseen data, we locked the rules first in [`calibration/PREREGISTRATION.md`](calibration/PREREGISTRATION.md) (commit `928c65a`, SHA-256 `8670e927f3ec4f6adcdc4a31f24382af5e217c3f0d874da819f87f4d6cf7fda4`) before writing or running [`aq_calibration_lodo.py`](aq_calibration_lodo.py).
+
+We used leave-one-dataset-out (LODO) testing across the 4 independent labeled datasets (MAD/MAST excluded as circular): fit weights on 3 datasets (5,254 candidates: 5,000 seeded Dirichlet + 252 simplex grid + v1.0 + equal) and test on the 4th unseen dataset, rotating through all four. Pre-registered pass rule: v1.1 must win on at least 3 of 4 unseen datasets **and** have a mean held-out ΔAUC strictly above 0 (95% CI excluding 0).
+
+**Held-out ROC AUC on unseen data (2,000 paired bootstrap resamples):**
+
+| Unseen dataset | v1.0 (published) | v1.1 candidate (tuned) | ΔAUC (v1.1 − v1.0) [95% CI] | Equal-wt Adj | Plain avg (v1.0) |
+|---|---|---|---|---|---|
+| **CMU ALFA drones** (46) | **0.9500** | 0.8944 | −0.0556 [−0.1389, +0.0056] (loss) | **0.9611** | 0.9500 |
+| **voraus-AD robot arm** (1,174) | **0.9014** | 0.8779 | −0.0235 [−0.0337, −0.0142] (loss) | 0.8929 | 0.9007 |
+| **NASA SMAP/MSL** (210) | 0.7169 | **0.7173** | +0.0005 [−0.0027, +0.0034] (win) | **0.7181** | 0.7157 |
+| **DROID lab-months** (49) | **0.7228** | 0.5018 | −0.2211 [−0.3193, −0.1386] (loss) | **0.7667** | 0.8421 |
+| **4-fold mean** | **0.8228** | 0.7479 | **−0.0749 [−0.1061, −0.0490]** (1 win, 3 losses) | **0.8347** | 0.8521 |
+
+- **Why tuning failed:** Fitted weights overfitted the 3 training sets and swung wildly across folds (mean pairwise L1 distance 88.13, cosine similarity 0.609). Whenever DROID was in training (folds 1–3), the optimizer put 67%–75% of all weight on Useful function; when DROID was held out (fold 4), Useful function dropped to 4.1% and held-out AUC collapsed to 0.5018 (coin flip).
+- **Joint tuning check (weights + threshold + slope):** Also failed (**not supported; keep v1.0**; 1 win, 3 losses; mean ΔAUC −0.0575 [−0.0802, −0.0379]).
+- **Equal weights:** Simple equal weights with the `< 35` safeguard beat v1.0 on 3 of 4 datasets (+0.0119 [+0.0030, +0.0244]) and beat tuned v1.1 on all 4 (+0.0868).
+- **Separate pre-declared check — DROID Diversity rule (not mixed into the LODO verdict):** In DROID, Diversity & independence counts human collectors rather than robot faults. Keeping Diversity in the linear sum (weight 18) but exempting it from triggering the `< 35` safeguard raised DROID binary ROC AUC from **0.7228 to 0.8474** (+0.1246 [+0.0491, +0.2229]), cut healthy false alarms from **47.4% (9/19) to 5.3% (1/19)**, and strengthened 76-month Spearman ρ from **−0.3841 to −0.5529**.
+- **Limits:** Only 4 independent labeled datasets exist here, and neutral-50 placeholder scores leave Collective learning and Failure detection varying in only 2 of 4 datasets. Full output: [`examples/calibration_lodo.json`](examples/calibration_lodo.json).
 
 ## Fifth evidence type: AI assistant self-test (self-tested, not independent)
 
