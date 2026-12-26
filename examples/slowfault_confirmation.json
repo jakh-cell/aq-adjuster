@@ -1,0 +1,601 @@
+{
+  "report": "AQ Adjuster slow-fault drift check (candidate) \u2014 pre-registered confirmation report",
+  "script_version": "1.0.0-slowfault-candidate",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public data, not a safety or certification result. AQ v1.0 in aq_formula.py remains unchanged as the published formula; the slow-fault drift check is a candidate input.",
+  "preregistration": {
+    "path": "calibration/PREREGISTRATION_SLOWFAULT.md",
+    "commit": "cbf863b706fead0e40e08d9c12d7ecba911fe12c",
+    "sha256": "5b3576a6a32afe1657d940f810771dc059463708a0a0f44346e08f40e85f7bbd",
+    "verified_sha256": "5b3576a6a32afe1657d940f810771dc059463708a0a0f44346e08f40e85f7bbd"
+  },
+  "v1_0_formula_untouched": {
+    "weights": {
+      "failure_detection": 18,
+      "containment": 12,
+      "recovery": 22,
+      "diversity_independence": 18,
+      "collective_learning": 16,
+      "useful_function": 14
+    },
+    "bottleneck_threshold": 35.0,
+    "bottleneck_slope": 0.55
+  },
+  "fresh_datasets": {
+    "ims_bearing": {
+      "n_units": 228,
+      "n_healthy": 114,
+      "n_degraded": 114,
+      "v1_0_summary": {
+        "faulty_detection_lt35": {
+          "hits": 69,
+          "total": 114,
+          "rate": 0.6053,
+          "wilson_ci95": [
+            0.5135,
+            0.6902
+          ]
+        },
+        "healthy_false_alarm_lt35": {
+          "hits": 15,
+          "total": 114,
+          "rate": 0.1316,
+          "wilson_ci95": [
+            0.0814,
+            0.2058
+          ]
+        },
+        "hidden_risk_catches_faulty": 0,
+        "hidden_risk_catches_healthy": 0,
+        "mean_linear_healthy": 85.42,
+        "mean_linear_faulty": 46.94,
+        "linear_gap_healthy_minus_faulty": 38.48,
+        "mean_adjusted_healthy": 84.7,
+        "mean_adjusted_faulty": 39.62,
+        "adjusted_gap_healthy_minus_faulty": 45.08,
+        "trigger_dimension_counts": {
+          "Containment": 32,
+          "Diversity & independence": 25,
+          "Failure detection": 27
+        }
+      },
+      "slowfault_candidate_summary": {
+        "faulty_detection_lt35": {
+          "hits": 69,
+          "total": 114,
+          "rate": 0.6053,
+          "wilson_ci95": [
+            0.5135,
+            0.6902
+          ]
+        },
+        "healthy_false_alarm_lt35": {
+          "hits": 15,
+          "total": 114,
+          "rate": 0.1316,
+          "wilson_ci95": [
+            0.0814,
+            0.2058
+          ]
+        },
+        "hidden_risk_catches_faulty": 0,
+        "hidden_risk_catches_healthy": 0,
+        "mean_linear_healthy": 85.39,
+        "mean_linear_faulty": 46.25,
+        "linear_gap_healthy_minus_faulty": 39.14,
+        "mean_adjusted_healthy": 84.67,
+        "mean_adjusted_faulty": 38.97,
+        "adjusted_gap_healthy_minus_faulty": 45.7,
+        "trigger_dimension_counts": {
+          "Containment": 9,
+          "Diversity & independence": 24,
+          "Failure detection": 51
+        }
+      },
+      "head_to_head": {
+        "bootstrap_resamples": 2000,
+        "seed": 20261250,
+        "aucs": {
+          "aq_v1_0_adjusted": 0.8658,
+          "aq_v1_0_adjusted_ci95": [
+            0.8166,
+            0.9086
+          ],
+          "slowfault_drift_adjusted": 0.8642,
+          "slowfault_drift_adjusted_ci95": [
+            0.8145,
+            0.907
+          ],
+          "plain_average_v1_linear": 0.8655,
+          "plain_average_v1_linear_ci95": [
+            0.8173,
+            0.9079
+          ],
+          "lowest_skill_v1": 0.7749,
+          "lowest_skill_v1_ci95": [
+            0.7231,
+            0.8255
+          ],
+          "slowfault_drift_linear": 0.8638
+        },
+        "paired_comparisons": {
+          "slowfault_vs_v1_0": {
+            "auc_a": 0.8642,
+            "auc_a_ci95": [
+              0.8145,
+              0.907
+            ],
+            "auc_b": 0.8658,
+            "auc_b_ci95": [
+              0.8166,
+              0.9086
+            ],
+            "delta_auc": -0.0017,
+            "delta_ci95": [
+              -0.0051,
+              0.0
+            ],
+            "win": false,
+            "loss": true
+          },
+          "v1_0_vs_plain_average": {
+            "auc_a": 0.8658,
+            "auc_a_ci95": [
+              0.818,
+              0.9081
+            ],
+            "auc_b": 0.8655,
+            "auc_b_ci95": [
+              0.8173,
+              0.9079
+            ],
+            "delta_auc": 0.0004,
+            "delta_ci95": [
+              0.0,
+              0.0014
+            ],
+            "win": true,
+            "loss": false
+          },
+          "v1_0_vs_lowest_skill": {
+            "auc_a": 0.8658,
+            "auc_a_ci95": [
+              0.8182,
+              0.9079
+            ],
+            "auc_b": 0.7749,
+            "auc_b_ci95": [
+              0.7231,
+              0.8255
+            ],
+            "delta_auc": 0.0909,
+            "delta_ci95": [
+              0.0577,
+              0.1265
+            ],
+            "win": true,
+            "loss": false
+          },
+          "slowfault_vs_plain_average": {
+            "auc_a": 0.8642,
+            "auc_a_ci95": [
+              0.8132,
+              0.9061
+            ],
+            "auc_b": 0.8655,
+            "auc_b_ci95": [
+              0.8143,
+              0.9078
+            ],
+            "delta_auc": -0.0013,
+            "delta_ci95": [
+              -0.0047,
+              0.0008
+            ],
+            "win": false,
+            "loss": true
+          },
+          "slowfault_vs_lowest_skill": {
+            "auc_a": 0.8642,
+            "auc_a_ci95": [
+              0.8175,
+              0.9071
+            ],
+            "auc_b": 0.7749,
+            "auc_b_ci95": [
+              0.7237,
+              0.8275
+            ],
+            "delta_auc": 0.0892,
+            "delta_ci95": [
+              0.0575,
+              0.1255
+            ],
+            "win": true,
+            "loss": false
+          }
+        }
+      }
+    },
+    "femto_bearing": {
+      "n_units": 486,
+      "n_healthy": 243,
+      "n_degraded": 243,
+      "v1_0_summary": {
+        "faulty_detection_lt35": {
+          "hits": 138,
+          "total": 243,
+          "rate": 0.5679,
+          "wilson_ci95": [
+            0.505,
+            0.6287
+          ]
+        },
+        "healthy_false_alarm_lt35": {
+          "hits": 70,
+          "total": 243,
+          "rate": 0.2881,
+          "wilson_ci95": [
+            0.2348,
+            0.348
+          ]
+        },
+        "hidden_risk_catches_faulty": 0,
+        "hidden_risk_catches_healthy": 4,
+        "mean_linear_healthy": 70.2,
+        "mean_linear_faulty": 40.99,
+        "linear_gap_healthy_minus_faulty": 29.21,
+        "mean_adjusted_healthy": 65.79,
+        "mean_adjusted_faulty": 33.81,
+        "adjusted_gap_healthy_minus_faulty": 31.98,
+        "trigger_dimension_counts": {
+          "Containment": 59,
+          "Diversity & independence": 74,
+          "Failure detection": 75
+        }
+      },
+      "slowfault_candidate_summary": {
+        "faulty_detection_lt35": {
+          "hits": 177,
+          "total": 243,
+          "rate": 0.7284,
+          "wilson_ci95": [
+            0.6692,
+            0.7804
+          ]
+        },
+        "healthy_false_alarm_lt35": {
+          "hits": 76,
+          "total": 243,
+          "rate": 0.3128,
+          "wilson_ci95": [
+            0.2578,
+            0.3736
+          ]
+        },
+        "hidden_risk_catches_faulty": 0,
+        "hidden_risk_catches_healthy": 4,
+        "mean_linear_healthy": 69.32,
+        "mean_linear_faulty": 39.37,
+        "linear_gap_healthy_minus_faulty": 29.95,
+        "mean_adjusted_healthy": 64.73,
+        "mean_adjusted_faulty": 31.42,
+        "adjusted_gap_healthy_minus_faulty": 33.3,
+        "trigger_dimension_counts": {
+          "Containment": 22,
+          "Diversity & independence": 69,
+          "Failure detection": 162
+        }
+      },
+      "head_to_head": {
+        "bootstrap_resamples": 2000,
+        "seed": 20261251,
+        "aucs": {
+          "aq_v1_0_adjusted": 0.8053,
+          "aq_v1_0_adjusted_ci95": [
+            0.7673,
+            0.8431
+          ],
+          "slowfault_drift_adjusted": 0.8112,
+          "slowfault_drift_adjusted_ci95": [
+            0.7743,
+            0.8482
+          ],
+          "plain_average_v1_linear": 0.8124,
+          "plain_average_v1_linear_ci95": [
+            0.776,
+            0.8476
+          ],
+          "lowest_skill_v1": 0.6924,
+          "lowest_skill_v1_ci95": [
+            0.6492,
+            0.735
+          ],
+          "slowfault_drift_linear": 0.8188
+        },
+        "paired_comparisons": {
+          "slowfault_vs_v1_0": {
+            "auc_a": 0.8112,
+            "auc_a_ci95": [
+              0.7743,
+              0.8482
+            ],
+            "auc_b": 0.8053,
+            "auc_b_ci95": [
+              0.7673,
+              0.8431
+            ],
+            "delta_auc": 0.0059,
+            "delta_ci95": [
+              0.0002,
+              0.0119
+            ],
+            "win": true,
+            "loss": false
+          },
+          "v1_0_vs_plain_average": {
+            "auc_a": 0.8053,
+            "auc_a_ci95": [
+              0.7682,
+              0.841
+            ],
+            "auc_b": 0.8124,
+            "auc_b_ci95": [
+              0.776,
+              0.8476
+            ],
+            "delta_auc": -0.0071,
+            "delta_ci95": [
+              -0.0121,
+              -0.0027
+            ],
+            "win": false,
+            "loss": true
+          },
+          "v1_0_vs_lowest_skill": {
+            "auc_a": 0.8053,
+            "auc_a_ci95": [
+              0.7671,
+              0.8416
+            ],
+            "auc_b": 0.6924,
+            "auc_b_ci95": [
+              0.6492,
+              0.735
+            ],
+            "delta_auc": 0.1129,
+            "delta_ci95": [
+              0.0918,
+              0.1343
+            ],
+            "win": true,
+            "loss": false
+          },
+          "slowfault_vs_plain_average": {
+            "auc_a": 0.8112,
+            "auc_a_ci95": [
+              0.7742,
+              0.8482
+            ],
+            "auc_b": 0.8124,
+            "auc_b_ci95": [
+              0.7765,
+              0.8483
+            ],
+            "delta_auc": -0.0013,
+            "delta_ci95": [
+              -0.0083,
+              0.0053
+            ],
+            "win": false,
+            "loss": true
+          },
+          "slowfault_vs_lowest_skill": {
+            "auc_a": 0.8112,
+            "auc_a_ci95": [
+              0.7708,
+              0.8495
+            ],
+            "auc_b": 0.6924,
+            "auc_b_ci95": [
+              0.6462,
+              0.7367
+            ],
+            "delta_auc": 0.1187,
+            "delta_ci95": [
+              0.0963,
+              0.1408
+            ],
+            "win": true,
+            "loss": false
+          }
+        }
+      }
+    },
+    "pooled_macro_delta_auc": {
+      "delta_auc": 0.0021,
+      "ci95": [
+        -0.0011,
+        0.0053
+      ]
+    }
+  },
+  "replication_known_weakness": {
+    "nasa_telemanom": {
+      "label": "REPLICATION ON A KNOWN WEAKNESS (NOT FRESH \u2014 KEPT SEPARATE FROM S1)",
+      "derived_table": "examples/nasa_telemanom_drift_derived.json",
+      "derived_table_sha256": "ccc714128322bec8d7f5d00d7fa076b4e0462f1677622e9fc9cf8f2212a15d1a",
+      "counts": {
+        "total_windows": 105,
+        "contextual_windows": 43,
+        "point_windows": 62
+      },
+      "contextual": {
+        "v1_0_detection_lt35": {
+          "hits": 1,
+          "total": 43,
+          "rate": 0.0233,
+          "wilson_ci95": [
+            0.0041,
+            0.1206
+          ]
+        },
+        "slowfault_detection_lt35": {
+          "hits": 11,
+          "total": 43,
+          "rate": 0.2558,
+          "wilson_ci95": [
+            0.1493,
+            0.4024
+          ]
+        },
+        "v1_0_matched_normal_far_lt35": {
+          "hits": 0,
+          "total": 43,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.082
+          ]
+        },
+        "slowfault_matched_normal_far_lt35": {
+          "hits": 0,
+          "total": 43,
+          "rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.082
+          ]
+        },
+        "auc_slowfault_vs_v1_0": {
+          "auc_a": 0.7488,
+          "auc_a_ci95": [
+            0.6517,
+            0.8421
+          ],
+          "auc_b": 0.537,
+          "auc_b_ci95": [
+            0.4673,
+            0.6074
+          ],
+          "delta_auc": 0.2117,
+          "delta_ci95": [
+            0.1201,
+            0.3034
+          ],
+          "win": true,
+          "loss": false
+        }
+      },
+      "point": {
+        "v1_0_detection_lt35": {
+          "hits": 31,
+          "total": 62,
+          "rate": 0.5,
+          "wilson_ci95": [
+            0.3792,
+            0.6208
+          ]
+        },
+        "slowfault_detection_lt35": {
+          "hits": 43,
+          "total": 62,
+          "rate": 0.6935,
+          "wilson_ci95": [
+            0.5703,
+            0.7942
+          ]
+        }
+      },
+      "all_105": {
+        "v1_0_detection_lt35": {
+          "hits": 32,
+          "total": 105,
+          "rate": 0.3048,
+          "wilson_ci95": [
+            0.2249,
+            0.3984
+          ]
+        },
+        "slowfault_detection_lt35": {
+          "hits": 54,
+          "total": 105,
+          "rate": 0.5143,
+          "wilson_ci95": [
+            0.4199,
+            0.6077
+          ]
+        },
+        "v1_0_matched_normal_far_lt35": {
+          "hits": 5,
+          "total": 105,
+          "rate": 0.0476,
+          "wilson_ci95": [
+            0.0205,
+            0.1067
+          ]
+        },
+        "slowfault_matched_normal_far_lt35": {
+          "hits": 10,
+          "total": 105,
+          "rate": 0.0952,
+          "wilson_ci95": [
+            0.0526,
+            0.1665
+          ]
+        },
+        "auc_slowfault_vs_v1_0": {
+          "auc_a": 0.8006,
+          "auc_a_ci95": [
+            0.7398,
+            0.8588
+          ],
+          "auc_b": 0.7169,
+          "auc_b_ci95": [
+            0.6531,
+            0.7763
+          ],
+          "delta_auc": 0.0837,
+          "delta_ci95": [
+            0.0415,
+            0.1297
+          ],
+          "win": true,
+          "loss": false
+        }
+      }
+    }
+  },
+  "verdicts": {
+    "S1_fresh_bearings": {
+      "verdict": "NOT_CONFIRMED",
+      "criteria": {
+        "both_datasets_auc_win": false,
+        "ims_delta_auc": -0.0017,
+        "femto_delta_auc": 0.0059,
+        "pooled_delta_auc": 0.0021,
+        "pooled_delta_auc_ci95": [
+          -0.0011,
+          0.0053
+        ],
+        "pooled_ci95_low_gt_0": false,
+        "ims_far_change": 0.0,
+        "femto_far_change": 0.0247,
+        "far_increase_le_2pp_both": false
+      }
+    },
+    "S2_nasa_contextual_replication": {
+      "verdict": "CONFIRMED",
+      "note": "Replication on a known weakness \u2014 kept strictly separate from the S1 fresh-data verdict.",
+      "criteria": {
+        "v1_0_contextual_detected": 1,
+        "slowfault_contextual_detected": 11,
+        "contextual_total": 43,
+        "detected_gt_1_of_43": true,
+        "contextual_matched_normal_far": 0.0,
+        "all_105_matched_normal_far": 0.0952,
+        "matched_normal_far_le_10pct": true
+      }
+    }
+  }
+}

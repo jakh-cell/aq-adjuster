@@ -1,0 +1,2848 @@
+{
+  "description": "Compact derived drift statistics for NASA SMAP/MSL 105 anomaly and 105 matched-normal windows (replication on known weakness).",
+  "derived_from": {
+    "archive_url": "https://www.kaggle.com/api/v1/datasets/download/patrickfleith/nasa-anomaly-detection-dataset-smap-msl",
+    "archive_bytes": 86004011,
+    "archive_sha256": "6084d3ee3906381f2c98aa3773b6b2d77c82413503faa78f962196582e873733",
+    "labels_sha256": "057ce2d6c8875982bf4e5404aefea14efdcbce413d80826d2b737c95b59b7539",
+    "telemanom_commit": "2e6c5b6c3558e7835601519b7bdef37c649bdbdc"
+  },
+  "n_windows": 105,
+  "windows": [
+    {
+      "window_id": "A-1_w01",
+      "channel": "A-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4690,
+        "end": 4774,
+        "length": 85,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 0.490118,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 263345.798889,
+        "e_drift": 86497.228959
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 85,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 0.02,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 9217.979208,
+        "e_drift": 3026.725824
+      }
+    },
+    {
+      "window_id": "A-2_w01",
+      "channel": "A-2",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4450,
+        "end": 4560,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.667022,
+        "d_raw": 2.619646,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.667022,
+        "d_raw": 2.515664,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "A-3_w01",
+      "channel": "A-3",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4575,
+        "end": 4760,
+        "length": 186,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.922608,
+        "d_raw": 5.238144,
+        "e_drift": 0.335373
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 186,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.922608,
+        "d_raw": 4.246014,
+        "e_drift": 0.082447
+      }
+    },
+    {
+      "window_id": "A-4_w01",
+      "channel": "A-4",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4550,
+        "end": 4660,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.215019,
+        "d_raw": 5.543265,
+        "e_drift": 0.315122
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.215019,
+        "d_raw": 3.821758,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "A-5_w01",
+      "channel": "A-5",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 2750,
+        "end": 2800,
+        "length": 51,
+        "outside_fraction": 0.862745,
+        "mean_normalized_excess": 28.110528,
+        "post_outside_fraction": 1.0,
+        "tau": 6.54424,
+        "d_raw": 142049.801638,
+        "e_drift": 21705.082215
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.313725,
+        "mean_normalized_excess": 0.00285,
+        "post_outside_fraction": 0.0,
+        "tau": 6.54424,
+        "d_raw": 55.70507,
+        "e_drift": 7.512077
+      }
+    },
+    {
+      "window_id": "A-6_w01",
+      "channel": "A-6",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 1890,
+        "end": 1930,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 32.990678,
+        "e_drift": 9.836076
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 20.9344,
+        "e_drift": 5.876087
+      }
+    },
+    {
+      "window_id": "A-7_w01",
+      "channel": "A-7",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 6200,
+        "end": 8600,
+        "length": 2401,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.434678,
+        "d_raw": 18.277327,
+        "e_drift": 11.739671
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 2401,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.434678,
+        "d_raw": 0.969297,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "A-8_w01",
+      "channel": "A-8",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4569,
+        "end": 8374,
+        "length": 3806,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": null,
+        "tau": 12.610501,
+        "d_raw": 9.947302,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 3806,
+        "outside_fraction": 0.000263,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.610501,
+        "d_raw": 3.438133,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "A-9_w01",
+      "channel": "A-9",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4569,
+        "end": 8433,
+        "length": 3865,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": null,
+        "tau": 12.610291,
+        "d_raw": 39.841707,
+        "e_drift": 2.15946
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 3865,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.610291,
+        "d_raw": 6.130919,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "B-1_w01",
+      "channel": "B-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5060,
+        "end": 5130,
+        "length": 71,
+        "outside_fraction": 0.760563,
+        "mean_normalized_excess": 30.422535,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 13788680.883898,
+        "e_drift": 4529011.732193
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 71,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "C-1_w01",
+      "channel": "C-1",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 550,
+        "end": 750,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 10.985475,
+        "d_raw": 7.749076,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 10.985475,
+        "d_raw": 4.613643,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "C-1_w02",
+      "channel": "C-1",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 2100,
+        "end": 2210,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 15.482746,
+        "d_raw": 1.485118,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 15.482746,
+        "d_raw": 3.977374,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "C-2_w01",
+      "channel": "C-2",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 290,
+        "end": 390,
+        "length": 101,
+        "outside_fraction": 0.930693,
+        "mean_normalized_excess": 18.772403,
+        "post_outside_fraction": 0.930693,
+        "tau": 3.044522,
+        "d_raw": 9754664.347119,
+        "e_drift": 3204003.748414
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "C-2_w02",
+      "channel": "C-2",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1540,
+        "end": 1575,
+        "length": 36,
+        "outside_fraction": 0.916667,
+        "mean_normalized_excess": 3.950225,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 1475430.734175,
+        "e_drift": 484617.118065
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 36,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-1_w01",
+      "channel": "D-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5250,
+        "end": 8508,
+        "length": 3259,
+        "outside_fraction": 0.894139,
+        "mean_normalized_excess": 2.231482,
+        "post_outside_fraction": null,
+        "tau": 2.870623,
+        "d_raw": 984.115764,
+        "e_drift": 341.823043
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 3259,
+        "outside_fraction": 0.006444,
+        "mean_normalized_excess": 0.000154,
+        "post_outside_fraction": 0.005023,
+        "tau": 2.870623,
+        "d_raw": 30.587972,
+        "e_drift": 9.655516
+      }
+    },
+    {
+      "window_id": "D-11_w01",
+      "channel": "D-11",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4270,
+        "end": 4330,
+        "length": 61,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 16.673117,
+        "d_raw": 8.006904,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 61,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 16.673117,
+        "d_raw": 9.855584,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-12_w01",
+      "channel": "D-12",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5178,
+        "end": 7917,
+        "length": 2740,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 18.25211,
+        "post_outside_fraction": null,
+        "tau": 3.044522,
+        "d_raw": 48773980.01205,
+        "e_drift": 16020238.958724
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 2740,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-13_w01",
+      "channel": "D-13",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5070,
+        "end": 5230,
+        "length": 161,
+        "outside_fraction": 0.863354,
+        "mean_normalized_excess": 23.354037,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 15733690.285618,
+        "e_drift": 5167867.067145
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 161,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-14_w01",
+      "channel": "D-14",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1630,
+        "end": 1650,
+        "length": 21,
+        "outside_fraction": 0.52381,
+        "mean_normalized_excess": 17.959184,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 4364328.990751,
+        "e_drift": 1433500.995806
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 21,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-14_w02",
+      "channel": "D-14",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1800,
+        "end": 2000,
+        "length": 201,
+        "outside_fraction": 0.870647,
+        "mean_normalized_excess": 34.825871,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 24769281.969103,
+        "e_drift": 8135686.11539
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-15_w01",
+      "channel": "D-15",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1500,
+        "end": 2140,
+        "length": 641,
+        "outside_fraction": 0.556942,
+        "mean_normalized_excess": 0.021845,
+        "post_outside_fraction": 0.764706,
+        "tau": 1.3189,
+        "d_raw": 0.78874,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 641,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.3189,
+        "d_raw": 1.475546,
+        "e_drift": 0.11877
+      }
+    },
+    {
+      "window_id": "D-16_w01",
+      "channel": "D-16",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 600,
+        "end": 1250,
+        "length": 651,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 8.854528,
+        "d_raw": 3.951235,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 1251,
+        "length": 651,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 8.854528,
+        "d_raw": 0.842371,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-2_w01",
+      "channel": "D-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4319,
+        "end": 8536,
+        "length": 4218,
+        "outside_fraction": 0.902086,
+        "mean_normalized_excess": 36.083452,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 117486010.719618,
+        "e_drift": 38589305.902093
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 4218,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-3_w01",
+      "channel": "D-3",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5225,
+        "end": 8500,
+        "length": 3276,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 20.413415,
+        "post_outside_fraction": 1.0,
+        "tau": 23.319456,
+        "d_raw": 6874.764019,
+        "e_drift": 293.808074
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 3276,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.107234,
+        "tau": 23.319456,
+        "d_raw": 21.541848,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-4_w01",
+      "channel": "D-4",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5225,
+        "end": 8472,
+        "length": 3248,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 21.140949,
+        "post_outside_fraction": null,
+        "tau": 23.072542,
+        "d_raw": 6593.544942,
+        "e_drift": 284.77453
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 3248,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.004047,
+        "tau": 23.072542,
+        "d_raw": 23.073387,
+        "e_drift": 3.7e-05
+      }
+    },
+    {
+      "window_id": "D-5_w01",
+      "channel": "D-5",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4800,
+        "end": 4850,
+        "length": 51,
+        "outside_fraction": 0.921569,
+        "mean_normalized_excess": 36.823322,
+        "post_outside_fraction": 1.0,
+        "tau": 12.187221,
+        "d_raw": 59286.379509,
+        "e_drift": 4863.634679
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 39.958493,
+        "post_outside_fraction": 1.0,
+        "tau": 12.187221,
+        "d_raw": 62799.171623,
+        "e_drift": 5151.870367
+      }
+    },
+    {
+      "window_id": "D-6_w01",
+      "channel": "D-6",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4870,
+        "end": 4950,
+        "length": 81,
+        "outside_fraction": 0.111111,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.227058,
+        "d_raw": 12.660348,
+        "e_drift": 0.035437
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 81,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.227058,
+        "d_raw": 16.696457,
+        "e_drift": 0.365534
+      }
+    },
+    {
+      "window_id": "D-7_w01",
+      "channel": "D-7",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4940,
+        "end": 7641,
+        "length": 2702,
+        "outside_fraction": 0.963731,
+        "mean_normalized_excess": 20.930792,
+        "post_outside_fraction": null,
+        "tau": 3.044522,
+        "d_raw": 55434892.036072,
+        "e_drift": 18208073.72108
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 2702,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-8_w01",
+      "channel": "D-8",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4370,
+        "end": 4420,
+        "length": 51,
+        "outside_fraction": 0.019608,
+        "mean_normalized_excess": 0.784314,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 360068.430845,
+        "e_drift": 118266.62266
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "D-9_w01",
+      "channel": "D-9",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 6250,
+        "end": 7405,
+        "length": 1156,
+        "outside_fraction": 0.790657,
+        "mean_normalized_excess": 31.626298,
+        "post_outside_fraction": null,
+        "tau": 3.044522,
+        "d_raw": 54470588.354648,
+        "e_drift": 17891339.750104
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1156,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-1_w01",
+      "channel": "E-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5000,
+        "end": 5030,
+        "length": 31,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.603908,
+        "d_raw": 7.358819,
+        "e_drift": 0.114313
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 31,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.603908,
+        "d_raw": 3.101804,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-1_w02",
+      "channel": "E-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5610,
+        "end": 6086,
+        "length": 477,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.243338,
+        "d_raw": 8.643309,
+        "e_drift": 5.951697
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 477,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.243338,
+        "d_raw": 1.354597,
+        "e_drift": 0.089484
+      }
+    },
+    {
+      "window_id": "E-10_w01",
+      "channel": "E-10",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5000,
+        "end": 5050,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.661569,
+        "d_raw": 6.362673,
+        "e_drift": 0.364921
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.661569,
+        "d_raw": 3.117983,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-10_w02",
+      "channel": "E-10",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5601,
+        "end": 5871,
+        "length": 271,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.695229,
+        "d_raw": 21.258204,
+        "e_drift": 11.54002
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 271,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.695229,
+        "d_raw": 1.513602,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-11_w01",
+      "channel": "E-11",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5000,
+        "end": 5050,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.660432,
+        "d_raw": 6.28308,
+        "e_drift": 0.348175
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.660432,
+        "d_raw": 3.11797,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-11_w02",
+      "channel": "E-11",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5614,
+        "end": 5857,
+        "length": 244,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.955768,
+        "d_raw": 22.115986,
+        "e_drift": 10.308085
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 244,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.955768,
+        "d_raw": 1.52494,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-12_w01",
+      "channel": "E-12",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5000,
+        "end": 5050,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.660757,
+        "d_raw": 6.361189,
+        "e_drift": 0.36484
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.660757,
+        "d_raw": 3.117994,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-12_w02",
+      "channel": "E-12",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5610,
+        "end": 6141,
+        "length": 532,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.23832,
+        "d_raw": 1.296315,
+        "e_drift": 0.046834
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 532,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.23832,
+        "d_raw": 1.391757,
+        "e_drift": 0.123907
+      }
+    },
+    {
+      "window_id": "E-13_w01",
+      "channel": "E-13",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5309,
+        "end": 5410,
+        "length": 102,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.505707,
+        "d_raw": 3.525348,
+        "e_drift": 0.005602
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 102,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.505707,
+        "d_raw": 3.388299,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-13_w02",
+      "channel": "E-13",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5600,
+        "end": 5640,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.250862,
+        "d_raw": 1.232424,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.250862,
+        "d_raw": 1.944747,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-13_w03",
+      "channel": "E-13",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 6449,
+        "end": 6569,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.431813,
+        "d_raw": 5.125632,
+        "e_drift": 0.493564
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.431813,
+        "d_raw": 3.082109,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-2_w01",
+      "channel": "E-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5598,
+        "end": 6995,
+        "length": 1398,
+        "outside_fraction": 0.01216,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.346987,
+        "d_raw": 12.008833,
+        "e_drift": 4.116703
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1398,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.346987,
+        "d_raw": 1.043001,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-3_w01",
+      "channel": "E-3",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5094,
+        "end": 8306,
+        "length": 3213,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": null,
+        "tau": 10.408214,
+        "d_raw": 35.383822,
+        "e_drift": 2.399606
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 3213,
+        "outside_fraction": 0.005602,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 10.408214,
+        "d_raw": 65.207825,
+        "e_drift": 5.265035
+      }
+    },
+    {
+      "window_id": "E-4_w01",
+      "channel": "E-4",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5450,
+        "end": 8261,
+        "length": 2812,
+        "outside_fraction": 0.000356,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.322318,
+        "d_raw": 2.631243,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 2812,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.322318,
+        "d_raw": 15.879387,
+        "e_drift": 3.77961
+      }
+    },
+    {
+      "window_id": "E-5_w01",
+      "channel": "E-5",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5600,
+        "end": 5920,
+        "length": 321,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.595383,
+        "d_raw": 0.989955,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 321,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.595383,
+        "d_raw": 1.095134,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-6_w01",
+      "channel": "E-6",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5610,
+        "end": 5675,
+        "length": 66,
+        "outside_fraction": 0.181818,
+        "mean_normalized_excess": 7.236364,
+        "post_outside_fraction": 0.0,
+        "tau": 3.576346,
+        "d_raw": 1101.727715,
+        "e_drift": 307.059616
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 66,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.576346,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-7_w01",
+      "channel": "E-7",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5394,
+        "end": 5674,
+        "length": 281,
+        "outside_fraction": 0.13879,
+        "mean_normalized_excess": 0.99442,
+        "post_outside_fraction": 0.0,
+        "tau": 1.27746,
+        "d_raw": 73.264734,
+        "e_drift": 56.351888
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 281,
+        "outside_fraction": 0.003559,
+        "mean_normalized_excess": 0.00019,
+        "post_outside_fraction": 0.0,
+        "tau": 1.27746,
+        "d_raw": 1.106689,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-8_w01",
+      "channel": "E-8",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5400,
+        "end": 6022,
+        "length": 623,
+        "outside_fraction": 0.016051,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.344838,
+        "d_raw": 15.292659,
+        "e_drift": 3.572018
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 623,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.344838,
+        "d_raw": 1.313202,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "E-9_w01",
+      "channel": "E-9",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5550,
+        "end": 5900,
+        "length": 351,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.852805,
+        "d_raw": 7.985607,
+        "e_drift": 0.165305
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 351,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.852805,
+        "d_raw": 1.373376,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-1_w01",
+      "channel": "F-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5392,
+        "end": 5492,
+        "length": 101,
+        "outside_fraction": 0.029703,
+        "mean_normalized_excess": 0.00491,
+        "post_outside_fraction": 0.0,
+        "tau": 2.808616,
+        "d_raw": 0.757659,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.009901,
+        "tau": 2.808616,
+        "d_raw": 0.823084,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-2_w01",
+      "channel": "F-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5669,
+        "end": 8625,
+        "length": 2957,
+        "outside_fraction": 0.658776,
+        "mean_normalized_excess": 0.044467,
+        "post_outside_fraction": null,
+        "tau": 1.005831,
+        "d_raw": 13.194152,
+        "e_drift": 12.117657
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 2957,
+        "outside_fraction": 0.218803,
+        "mean_normalized_excess": 0.000554,
+        "post_outside_fraction": 0.213496,
+        "tau": 1.005831,
+        "d_raw": 0.551088,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-3_w01",
+      "channel": "F-3",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 5600,
+        "end": 5640,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 10.49635,
+        "d_raw": 2.973856,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 10.49635,
+        "d_raw": 10.795112,
+        "e_drift": 0.028463
+      }
+    },
+    {
+      "window_id": "F-4_w01",
+      "channel": "F-4",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 2700,
+        "end": 2770,
+        "length": 71,
+        "outside_fraction": 0.366197,
+        "mean_normalized_excess": 0.021437,
+        "post_outside_fraction": 0.0,
+        "tau": 12.566801,
+        "d_raw": 19.250295,
+        "e_drift": 0.531837
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 71,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.566801,
+        "d_raw": 2.753677,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-5_w01",
+      "channel": "F-5",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 3550,
+        "end": 3700,
+        "length": 151,
+        "outside_fraction": 0.536424,
+        "mean_normalized_excess": 0.236559,
+        "post_outside_fraction": 0.0,
+        "tau": 24.061683,
+        "d_raw": 49.648679,
+        "e_drift": 1.063392
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 151,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 24.061683,
+        "d_raw": 1.811642,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-7_w01",
+      "channel": "F-7",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1250,
+        "end": 1450,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.642537,
+        "d_raw": 8.187702,
+        "e_drift": 1.247802
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.642537,
+        "d_raw": 1.184322,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-7_w02",
+      "channel": "F-7",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 2670,
+        "end": 2790,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.619602,
+        "d_raw": 10.495324,
+        "e_drift": 1.899579
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.619602,
+        "d_raw": 1.504519,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-7_w03",
+      "channel": "F-7",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 3325,
+        "end": 3425,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.900645,
+        "d_raw": 9.113374,
+        "e_drift": 0.859628
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.900645,
+        "d_raw": 1.797156,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "F-8_w01",
+      "channel": "F-8",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1950,
+        "end": 2486,
+        "length": 537,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": null,
+        "tau": 1.321192,
+        "d_raw": 7.34529,
+        "e_drift": 4.559594
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 537,
+        "outside_fraction": 0.003724,
+        "mean_normalized_excess": 0.000228,
+        "post_outside_fraction": 0.0,
+        "tau": 1.321192,
+        "d_raw": 2.880059,
+        "e_drift": 1.179895
+      }
+    },
+    {
+      "window_id": "G-1_w01",
+      "channel": "G-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4770,
+        "end": 4890,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 8.189488,
+        "d_raw": 1.837862,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 8.189488,
+        "d_raw": 12.673991,
+        "e_drift": 0.547593
+      }
+    },
+    {
+      "window_id": "G-2_w01",
+      "channel": "G-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4030,
+        "end": 4070,
+        "length": 41,
+        "outside_fraction": 0.02439,
+        "mean_normalized_excess": 0.97561,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 412360.036426,
+        "e_drift": 135442.257477
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "G-3_w01",
+      "channel": "G-3",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4200,
+        "end": 4250,
+        "length": 51,
+        "outside_fraction": 0.019608,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 19.743175,
+        "d_raw": 2.787637,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 19.743175,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "G-4_w01",
+      "channel": "G-4",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4690,
+        "end": 4720,
+        "length": 31,
+        "outside_fraction": 0.064516,
+        "mean_normalized_excess": 2.554839,
+        "post_outside_fraction": 0.0,
+        "tau": 5.777832,
+        "d_raw": 113.439907,
+        "e_drift": 18.633647
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 31,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 5.777832,
+        "d_raw": 3.630693,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "G-6_w01",
+      "channel": "G-6",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5600,
+        "end": 5700,
+        "length": 101,
+        "outside_fraction": 0.009901,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 14.172403,
+        "d_raw": 10.242497,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 14.172403,
+        "d_raw": 6.748327,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "G-7_w01",
+      "channel": "G-7",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 3650,
+        "end": 3750,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 22.955285,
+        "e_drift": 6.539864
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "G-7_w02",
+      "channel": "G-7",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5050,
+        "end": 5100,
+        "length": 51,
+        "outside_fraction": 0.235294,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.688872,
+        "d_raw": 23.937932,
+        "e_drift": 4.105265
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 51,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.688872,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "G-7_w03",
+      "channel": "G-7",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 7560,
+        "end": 7675,
+        "length": 116,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 27.129121,
+        "e_drift": 7.910797
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 116,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "M-1_w01",
+      "channel": "M-1",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1110,
+        "end": 2250,
+        "length": 1141,
+        "outside_fraction": 0.023663,
+        "mean_normalized_excess": 0.00035,
+        "post_outside_fraction": 0.0,
+        "tau": 6.754956,
+        "d_raw": 2.007453,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1110,
+        "outside_fraction": 0.321622,
+        "mean_normalized_excess": 0.005713,
+        "post_outside_fraction": null,
+        "tau": 6.754956,
+        "d_raw": 7.002995,
+        "e_drift": 0.03672
+      }
+    },
+    {
+      "window_id": "M-2_w01",
+      "channel": "M-2",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1110,
+        "end": 2250,
+        "length": 1141,
+        "outside_fraction": 0.545136,
+        "mean_normalized_excess": 0.033242,
+        "post_outside_fraction": 0.153846,
+        "tau": 12.21963,
+        "d_raw": 104.110115,
+        "e_drift": 7.519907
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1110,
+        "outside_fraction": 0.001802,
+        "mean_normalized_excess": 6e-06,
+        "post_outside_fraction": null,
+        "tau": 12.21963,
+        "d_raw": 20.733534,
+        "e_drift": 0.69674
+      }
+    },
+    {
+      "window_id": "M-3_w01",
+      "channel": "M-3",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1250,
+        "end": 1500,
+        "length": 251,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 11.853893,
+        "d_raw": 11.242701,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 251,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 11.853893,
+        "d_raw": 1.228601,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "M-4_w01",
+      "channel": "M-4",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1250,
+        "end": 1500,
+        "length": 251,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.298758,
+        "d_raw": 15.125801,
+        "e_drift": 0.229864
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 251,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.298758,
+        "d_raw": 0.808525,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "M-5_w01",
+      "channel": "M-5",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1250,
+        "end": 1550,
+        "length": 301,
+        "outside_fraction": 0.116279,
+        "mean_normalized_excess": 0.002767,
+        "post_outside_fraction": 0.0,
+        "tau": 6.125994,
+        "d_raw": 2.106363,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 301,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.125994,
+        "d_raw": 1.013875,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "M-6_w01",
+      "channel": "M-6",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1850,
+        "end": 2030,
+        "length": 181,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 2447.155443,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 1663318539.206259,
+        "e_drift": 546331508.532255
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 181,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "M-7_w01",
+      "channel": "M-7",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 940,
+        "end": 1040,
+        "length": 101,
+        "outside_fraction": 0.475248,
+        "mean_normalized_excess": 0.198588,
+        "post_outside_fraction": 0.0,
+        "tau": 5.679127,
+        "d_raw": 89.177852,
+        "e_drift": 14.702741
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 5.679127,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-1_w01",
+      "channel": "P-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 2149,
+        "end": 2349,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.178269,
+        "d_raw": 3.004885,
+        "e_drift": 0.379483
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.178269,
+        "d_raw": 1.268297,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-1_w02",
+      "channel": "P-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 3539,
+        "end": 3779,
+        "length": 241,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.24239,
+        "d_raw": 2.598097,
+        "e_drift": 0.158628
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 241,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.24239,
+        "d_raw": 1.265685,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-1_w03",
+      "channel": "P-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4536,
+        "end": 4844,
+        "length": 309,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.838599,
+        "d_raw": 1.481558,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 309,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.838599,
+        "d_raw": 1.312857,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-10_w01",
+      "channel": "P-10",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 4590,
+        "end": 4720,
+        "length": 131,
+        "outside_fraction": 0.793893,
+        "mean_normalized_excess": 14.936096,
+        "post_outside_fraction": 1.0,
+        "tau": 1.133381,
+        "d_raw": 7471.128307,
+        "e_drift": 6590.897047
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 131,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.133381,
+        "d_raw": 1.145903,
+        "e_drift": 0.011048
+      }
+    },
+    {
+      "window_id": "P-11_w01",
+      "channel": "P-11",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1238,
+        "end": 1344,
+        "length": 107,
+        "outside_fraction": 0.261682,
+        "mean_normalized_excess": 0.047535,
+        "post_outside_fraction": 0.0,
+        "tau": 15.374625,
+        "d_raw": 33.769972,
+        "e_drift": 1.196474
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 107,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 15.374625,
+        "d_raw": 6.606515,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-11_w02",
+      "channel": "P-11",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1778,
+        "end": 1898,
+        "length": 121,
+        "outside_fraction": 0.008264,
+        "mean_normalized_excess": 0.016189,
+        "post_outside_fraction": 0.0,
+        "tau": 13.187537,
+        "d_raw": 14.121105,
+        "e_drift": 0.070792
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 13.187537,
+        "d_raw": 6.509518,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-14_w01",
+      "channel": "P-14",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 4575,
+        "end": 4755,
+        "length": 181,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 18.02938,
+        "post_outside_fraction": 1.0,
+        "tau": 0.863042,
+        "d_raw": 161620.715417,
+        "e_drift": 187267.692832
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 181,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 0.104772,
+        "post_outside_fraction": 1.0,
+        "tau": 0.863042,
+        "d_raw": 940.223959,
+        "e_drift": 1088.430345
+      }
+    },
+    {
+      "window_id": "P-15_w01",
+      "channel": "P-15",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1390,
+        "end": 1410,
+        "length": 21,
+        "outside_fraction": 0.666667,
+        "mean_normalized_excess": 4.169097,
+        "post_outside_fraction": 1.0,
+        "tau": 8.481015,
+        "d_raw": 202.849821,
+        "e_drift": 22.918108
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 21,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 8.481015,
+        "d_raw": 1.62696,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-2_w01",
+      "channel": "P-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5300,
+        "end": 6420,
+        "length": 1121,
+        "outside_fraction": 0.484389,
+        "mean_normalized_excess": 3.64816,
+        "post_outside_fraction": null,
+        "tau": 1.473538,
+        "d_raw": 778.972349,
+        "e_drift": 527.640992
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.473538,
+        "d_raw": 0.966676,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-2_w02",
+      "channel": "P-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5350,
+        "end": 6575,
+        "length": 1226,
+        "outside_fraction": 0.448613,
+        "mean_normalized_excess": 3.329379,
+        "post_outside_fraction": 0.042414,
+        "tau": 1.473538,
+        "d_raw": 760.789438,
+        "e_drift": 515.30136
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1226,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.473538,
+        "d_raw": 0.933763,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-3_w01",
+      "channel": "P-3",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5401,
+        "end": 6736,
+        "length": 1336,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.055401,
+        "d_raw": 1.114023,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1336,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 2.055401,
+        "d_raw": 1.595277,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-4_w01",
+      "channel": "P-4",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 950,
+        "end": 1080,
+        "length": 131,
+        "outside_fraction": 0.045802,
+        "mean_normalized_excess": 1.832061,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 1230275.682407,
+        "e_drift": 404093.798962
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 131,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-4_w02",
+      "channel": "P-4",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 2150,
+        "end": 2350,
+        "length": 201,
+        "outside_fraction": 0.034826,
+        "mean_normalized_excess": 1.393035,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 1046501.659754,
+        "e_drift": 343731.615266
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 201,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-4_w03",
+      "channel": "P-4",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4770,
+        "end": 4880,
+        "length": 111,
+        "outside_fraction": 0.018018,
+        "mean_normalized_excess": 0.720721,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 452402.77124,
+        "e_drift": 148594.64365
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 111,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "P-7_w01",
+      "channel": "P-7",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 4950,
+        "end": 6600,
+        "length": 1651,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.781197,
+        "d_raw": 4.393587,
+        "e_drift": 1.466648
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1651,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.781197,
+        "d_raw": 3.037669,
+        "e_drift": 0.705408
+      }
+    },
+    {
+      "window_id": "R-1_w01",
+      "channel": "R-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 4510,
+        "end": 4590,
+        "length": 81,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 0.513333,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 270903.799792,
+        "e_drift": 88979.720403
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 81,
+        "outside_fraction": 1.0,
+        "mean_normalized_excess": 0.02,
+        "post_outside_fraction": 1.0,
+        "tau": 3.044522,
+        "d_raw": 8998.544522,
+        "e_drift": 2954.650584
+      }
+    },
+    {
+      "window_id": "S-1_w01",
+      "channel": "S-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5300,
+        "end": 5747,
+        "length": 448,
+        "outside_fraction": 0.535714,
+        "mean_normalized_excess": 0.224392,
+        "post_outside_fraction": 0.002232,
+        "tau": 0.5,
+        "d_raw": 14.836736,
+        "e_drift": 28.673471
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 448,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 0.5,
+        "d_raw": 0.372352,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "S-2_w01",
+      "channel": "S-2",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 900,
+        "end": 910,
+        "length": 11,
+        "outside_fraction": 0.272727,
+        "mean_normalized_excess": 10.909091,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 2809081.266199,
+        "e_drift": 922666.28975
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 11,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-1_w01",
+      "channel": "T-1",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 2399,
+        "end": 3898,
+        "length": 1500,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.219211,
+        "d_raw": 0.80796,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1500,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.219211,
+        "d_raw": 0.829973,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-1_w02",
+      "channel": "T-1",
+      "spacecraft": "SMAP",
+      "class": "contextual",
+      "anomaly": {
+        "start": 6550,
+        "end": 6585,
+        "length": 36,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.963915,
+        "d_raw": 4.370578,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 36,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 6.963915,
+        "d_raw": 2.624748,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-12_w01",
+      "channel": "T-12",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 630,
+        "end": 750,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 11.574169,
+        "d_raw": 2.455986,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 121,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 11.574169,
+        "d_raw": 8.987396,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-13_w01",
+      "channel": "T-13",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 690,
+        "end": 790,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 13.889055,
+        "d_raw": 3.118959,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 13.889055,
+        "d_raw": 16.587189,
+        "e_drift": 0.194263
+      }
+    },
+    {
+      "window_id": "T-13_w02",
+      "channel": "T-13",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1900,
+        "end": 2050,
+        "length": 151,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 15.528415,
+        "d_raw": 11.286586,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 151,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 15.528415,
+        "d_raw": 19.110209,
+        "e_drift": 0.230661
+      }
+    },
+    {
+      "window_id": "T-2_w01",
+      "channel": "T-2",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 6840,
+        "end": 8624,
+        "length": 1785,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": null,
+        "tau": 1.217667,
+        "d_raw": 0.805406,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 1785,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 1.217667,
+        "d_raw": 0.760564,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-3_w01",
+      "channel": "T-3",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 2098,
+        "end": 2180,
+        "length": 83,
+        "outside_fraction": 0.012048,
+        "mean_normalized_excess": 0.46988,
+        "post_outside_fraction": 0.0,
+        "tau": 4.919811,
+        "d_raw": 19.628427,
+        "e_drift": 2.989671
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 83,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.919811,
+        "d_raw": 3.210289,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-3_w02",
+      "channel": "T-3",
+      "spacecraft": "SMAP",
+      "class": "point",
+      "anomaly": {
+        "start": 5200,
+        "end": 5300,
+        "length": 101,
+        "outside_fraction": 0.009901,
+        "mean_normalized_excess": 0.386139,
+        "post_outside_fraction": 0.0,
+        "tau": 4.278927,
+        "d_raw": 17.92194,
+        "e_drift": 3.18842
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 101,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 4.278927,
+        "d_raw": 3.898737,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-4_w01",
+      "channel": "T-4",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1172,
+        "end": 1240,
+        "length": 69,
+        "outside_fraction": 0.057971,
+        "mean_normalized_excess": 0.057971,
+        "post_outside_fraction": 0.0,
+        "tau": 5.291025,
+        "d_raw": 2.866665,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 69,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 5.291025,
+        "d_raw": 2.347866,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-5_w01",
+      "channel": "T-5",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 1200,
+        "end": 1225,
+        "length": 26,
+        "outside_fraction": 0.192308,
+        "mean_normalized_excess": 7.252747,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 2354602.482574,
+        "e_drift": 773388.761691
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 26,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 3.044522,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-8_w01",
+      "channel": "T-8",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 870,
+        "end": 930,
+        "length": 61,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 4.040415,
+        "e_drift": 0.32711
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 61,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 1.280007,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-8_w02",
+      "channel": "T-8",
+      "spacecraft": "MSL",
+      "class": "contextual",
+      "anomaly": {
+        "start": 1330,
+        "end": 1370,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 2.410491,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 41,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 3.044522,
+        "d_raw": 1.816157,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-9_w01",
+      "channel": "T-9",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 780,
+        "end": 810,
+        "length": 31,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.596609,
+        "d_raw": 5.031209,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 31,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.596609,
+        "d_raw": 10.327455,
+        "e_drift": 0.0
+      }
+    },
+    {
+      "window_id": "T-9_w02",
+      "channel": "T-9",
+      "spacecraft": "MSL",
+      "class": "point",
+      "anomaly": {
+        "start": 890,
+        "end": 970,
+        "length": 81,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.157413,
+        "d_raw": 11.013331,
+        "e_drift": 0.0
+      },
+      "matched_normal": {
+        "start": 0,
+        "length": 81,
+        "outside_fraction": 0.0,
+        "mean_normalized_excess": 0.0,
+        "post_outside_fraction": 0.0,
+        "tau": 12.157413,
+        "d_raw": 14.826129,
+        "e_drift": 0.219513
+      }
+    }
+  ]
+}
