@@ -1,0 +1,4706 @@
+{
+  "report": "AQ Adjuster v1.0 - NHTSA SGO 2021-01 ADS incident report validation",
+  "script_version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public data, not a safety or certification result. Source: NHTSA Standing General Order 2021-01 ADS incident reports. NHTSA states that reports may be incomplete or unverified, that the same crash may have multiple reports, and that the data are not normalized by miles driven. Scores are within-dataset relative measures and are not a judgement of any company.",
+  "source": {
+    "dataset": "NHTSA Standing General Order 2021-01, ADS incident reports",
+    "landing_page": "https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting",
+    "files": {
+      "current": {
+        "url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Incident_Reports_ADS.csv",
+        "sha256": "0256261c37ca9149325205cd73afe8e84d9569a6b2d0c735736d082c6688c8f5",
+        "bytes": 3514546
+      },
+      "archive": {
+        "url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/Archive-2021-2025/SGO-2021-01_Incident_Reports_ADS.csv",
+        "sha256": "cb2b38a21e2ce5c2337dfa0cffe8d6fce5e422cf93fe4c78942eec5cf72f41ba",
+        "bytes": 3943732
+      }
+    },
+    "data_dictionary": {
+      "url": "https://static.nhtsa.gov/odi/ffdd/sgo-2021-01/SGO-2021-01_Data_Element_Definitions.pdf",
+      "sha256": "26a810752bc811b2be1f2413e5f917199dc54bc5b7263eb4ad80b0a036eb866a",
+      "bytes": 531914,
+      "dated": "December 15, 2026 (data release of reports received through November 16, 2026)"
+    },
+    "loaded_from": "pinned NHTSA SGO 2021-01 ADS CSV files (current + 2021-2025 archive), or the committed derived table built from them",
+    "license": "U.S. Government public data; NHTSA asks users to read the SGO and its limitations.",
+    "citation": "National Highway Traffic Safety Administration. Standing General Order 2021-01 Incident Reports for Automated Driving Systems, current and 2021-2025 archive CSV files, data dictionary dated December 15, 2026. U.S. Department of Transportation.",
+    "nhtsa_caveats": [
+      "Incident report data may be incomplete or unverified.",
+      "The same crash may have multiple reports.",
+      "Summary incident report data are not normalized (no miles driven), so no rates are computed.",
+      "Fields differ between the archive (reports under earlier amendments) and the current file (third amendment): injury labels, tow and airbag fields, and engagement fields are harmonized.",
+      "Reporting thresholds and access to crash data differ by entity, so incident counts are not comparable exposure measures."
+    ]
+  },
+  "dedupe": {
+    "rows_archive": 2295,
+    "rows_current": 2008,
+    "rows_total": 4303,
+    "report_ids_in_both_files": 0,
+    "same_incident_ids_in_both_files": 0,
+    "rows_blank_same_incident_id": 15,
+    "placeholder_rows_dropped": 0,
+    "older_versions_dropped": 456,
+    "linked_groups": 3464,
+    "incidents": 3464,
+    "incidents_with_reports_from_more_than_one_entity": 355,
+    "multi_report_incidents_disagreeing": {
+      "injury": 5,
+      "crash_with": 6,
+      "tow": 2
+    },
+    "incidents_dated_by_submission_date": 1,
+    "method": [
+      "Pool archive and current rows.",
+      "Link rows sharing a Report ID (report versions) or a non-blank Same Incident ID (same crash, possibly reported by several entities).",
+      "Keep only the highest Report Version of each Report ID.",
+      "Drop 'No New or Updated Incident Reports' placeholder rows.",
+      "Represent each incident by one report: the operator's own filing if present, then highest version, then latest submission month, then lowest Report ID.",
+      "Rows with a blank Same Incident ID stay linked through their Report ID; otherwise they count as their own incident."
+    ]
+  },
+  "records": {
+    "deduplicated_incidents": 3464,
+    "operators": 46,
+    "incidents_by_operator": {
+      "Waymo": 2705,
+      "Zoox": 193,
+      "Cruise": 156,
+      "Avride": 94,
+      "Tesla": 66,
+      "May Mobility": 51,
+      "Motional": 30,
+      "Aurora": 26,
+      "Argo AI": 20,
+      "Nuro": 17,
+      "Beep": 14,
+      "WeRide": 13,
+      "VW ADMT": 10,
+      "Pony.ai": 7,
+      "Kodiak Robotics": 6,
+      "MOIA America LLC": 5,
+      "Gatik": 4,
+      "Torc Robotics": 4,
+      "Apollo Autonomous Driving USA": 3,
+      "Apple Inc.": 3,
+      "Stack AV": 3,
+      "VinFast": 3,
+      "Waabi": 3,
+      "Colorado School of Mines": 2,
+      "Ghost Autonomy Inc.": 2,
+      "Mercedes-Benz Research and Development North America": 2,
+      "NVIDIA": 2,
+      "PlusAI": 2,
+      "AutoX Technologies, Inc.": 1,
+      "Bot Auto": 1,
+      "Chrysler (FCA US)": 1,
+      "First Transit, Inc.": 1,
+      "Hyundai Motor America": 1,
+      "International Motors": 1,
+      "Kia": 1,
+      "Lucid": 1,
+      "MBUS": 1,
+      "Mercedes-Benz RD NA": 1,
+      "Mercedes-Benz Research and Development NA": 1,
+      "NAVYA": 1,
+      "Navistar": 1,
+      "Ohmio": 1,
+      "Polestar": 1,
+      "Robotic Research": 1,
+      "TuSimple": 1,
+      "VisLab, SRL (subsidiary of Ambarella, Inc.)": 1
+    }
+  },
+  "cohort_constants": {
+    "mean_severity": 0.13,
+    "incidents_with_known_severity": 3405,
+    "subject_vehicle_tow_share": 0.38,
+    "incidents_with_known_tow_status": 3461,
+    "crash_with_categories": 16,
+    "crash_with_category_list": [
+      "Animal",
+      "Bus",
+      "First Responder Vehicle",
+      "Heavy Truck",
+      "Motorcycle",
+      "Non-Motorist: Cyclist",
+      "Non-Motorist: Other",
+      "Non-Motorist: Pedestrian",
+      "Non-Motorist: Scooter - Skateboard",
+      "Other Fixed Object",
+      "Other, see Narrative",
+      "Passenger Car",
+      "Pickup Truck",
+      "Pole / Tree",
+      "SUV",
+      "Van"
+    ],
+    "by_source_file": {
+      "archive": {
+        "incidents": 1517,
+        "mean_severity": 0.12,
+        "incidents_with_known_severity": 1489,
+        "subject_vehicle_tow_share": 0.25,
+        "incidents_with_known_tow_status": 1517
+      },
+      "current": {
+        "incidents": 1947,
+        "mean_severity": 0.13,
+        "incidents_with_known_severity": 1916,
+        "subject_vehicle_tow_share": 0.48,
+        "incidents_with_known_tow_status": 1944
+      }
+    }
+  },
+  "mapping": {
+    "failure_detection": {
+      "weight": 18,
+      "observable": false,
+      "proxy": "Not observable. Crash reports do not record whether the ADS detected the hazard, and there are no disengagement records in this file.",
+      "formula": "50 (neutral default)"
+    },
+    "containment": {
+      "weight": 12,
+      "observable": true,
+      "proxy": "Mean harmonized 'Highest Injury Severity Alleged' of the unit's incidents (0 = no injury, 1 = minor, 2 = moderate, 3 = serious, 4 = fatality), compared with the era-matched cohort mean (each incident is compared with the mean of its own source file, archive or current). Unknown severity is left out of the mean.",
+      "formula": "clamp(100 * (1 - unit_mean_severity / (2 * era_matched_cohort_mean_severity))); matched cohort = 50"
+    },
+    "recovery": {
+      "weight": 22,
+      "observable": true,
+      "proxy": "Share of the unit's incidents in which the subject vehicle was towed ('SV Was Vehicle Towed?' in the archive; subject-vehicle part of 'Was Any Vehicle Towed?' in the current file), among incidents with a known tow status, compared with the era-matched cohort share (each incident is compared with the share of its own source file, because towing is recorded about twice as often in the current file).",
+      "formula": "clamp(100 * (1 - unit_tow_share / (2 * era_matched_cohort_tow_share))); matched cohort = 50"
+    },
+    "diversity_independence": {
+      "weight": 18,
+      "observable": true,
+      "proxy": "How evenly the unit's incidents are spread across 'Crash With' categories (normalized Shannon entropy, divided by ln of the number of categories in the pooled data). Blank/Unknown left out.",
+      "formula": "100 * H / ln(K), H = -sum(p_c * ln(p_c)), K = crash-with categories in pooled data"
+    },
+    "collective_learning": {
+      "weight": 16,
+      "observable": true,
+      "proxy": "Change in mean harmonized injury severity from an earlier to a later period. Operator unit: first half vs second half of its incidents in date order. Operator half-year: that half-year vs the operator's previous scored half-year. 50 = unchanged. Injury severity is used instead of towing because the subject-vehicle tow share differs strongly between the archive and current files. This is a change in reported outcomes, not proof of learning.",
+      "formula": "clamp(50 + 50 * (severity_earlier - severity_later) / max(severity_earlier, severity_later)); 50 if no earlier period or both are 0"
+    },
+    "useful_function": {
+      "weight": 14,
+      "observable": false,
+      "proxy": "Not observable. The files contain no miles, trips or mission-completion records, so continued useful operation cannot be measured.",
+      "formula": "50 (neutral default)"
+    },
+    "notes": [
+      "All scores are within-dataset relative measures built only from recorded fields. No rates per mile are computed because the SGO files contain no mileage.",
+      "Failure detection and Useful function are set to the neutral value 50 for every unit. They never trigger the <35 safeguard and never become the weakest observed dimension, but they pull Linear AQ toward 50.",
+      "Descriptive only (not scored): 'SV Pre-Crash Movement', 'CP Pre-Crash Movement', 'Automation System Engaged?' / 'Engagement Status', 'Driver / Operator Type' and 'Within ODD?'. Being stopped or struck by another road user does not show whether the ADS detected anything, operator type describes the operating mode, and 'Within ODD?' is often redacted or unknown (especially for Cruise).",
+      "Units with fewer than 10 deduplicated incidents are listed with their counts but not scored, because shares from a handful of incidents are too noisy.",
+      "Evidence Confidence is reported separately (incident count and share of known injury values) and is never multiplied into AQ."
+    ]
+  },
+  "formula": {
+    "weights": {
+      "Failure detection": 18,
+      "Containment": 12,
+      "Recovery": 22,
+      "Diversity & independence": 18,
+      "Collective learning": 16,
+      "Useful function": 14
+    },
+    "bottleneck_threshold": 35.0,
+    "bottleneck_slope": 0.55,
+    "min_incidents_per_scored_unit": 10
+  },
+  "operators": [
+    {
+      "unit": "Waymo",
+      "operator": "Waymo",
+      "period": "all",
+      "incidents": 2705,
+      "first_month": "2021-07",
+      "last_month": "2026-11",
+      "source_files": {
+        "current": 1608,
+        "archive": 1097
+      },
+      "raw": {
+        "mean_severity": 0.12,
+        "incidents_with_known_severity": 2667,
+        "severity_counts": {
+          "no injury reported": 2419,
+          "minor": 204,
+          "moderate": 30,
+          "serious": 11,
+          "fatality": 3
+        },
+        "unknown_severity": 38,
+        "subject_vehicle_tow_share": 0.43,
+        "incidents_with_known_tow_status": 2702,
+        "crash_with_categories_seen": 16,
+        "crash_with_counts": {
+          "Passenger Car": 928,
+          "SUV": 644,
+          "Pickup Truck": 265,
+          "Other, see Narrative": 234,
+          "Heavy Truck": 220,
+          "Other Fixed Object": 102,
+          "Van": 96,
+          "Bus": 83,
+          "Motorcycle": 32,
+          "Animal": 29,
+          "Non-Motorist: Cyclist": 28,
+          "First Responder Vehicle": 17,
+          "Non-Motorist: Other": 7,
+          "Non-Motorist: Scooter - Skateboard": 7,
+          "Pole / Tree": 7,
+          "Non-Motorist: Pedestrian": 6
+        },
+        "collective_learning_basis": "first 1352 vs last 1353 incidents in date order: mean injury severity 0.11 -> 0.13"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 1304,
+          "Proceeding Straight": 808,
+          "Parked": 268,
+          "Making Left Turn": 101,
+          "Making Right Turn": 59,
+          "Changing Lanes": 44,
+          "Backing": 37,
+          "Passing": 30,
+          "Other, see Narrative": 20,
+          "Lane / Road Departure": 14,
+          "Parking Maneuver": 10,
+          "Entering Traffic": 7,
+          "Crossing into Opposing Lane": 1,
+          "Making U-Turn": 1,
+          "Unknown": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 1556,
+          "ADS": 1096,
+          "ADS / Verified Not Engaged": 50,
+          "ADS / Alleged Engaged": 2,
+          "ADAS": 1
+        },
+        "operator_type": {
+          "None": 2424,
+          "In-Vehicle (Commercial / Test)": 260,
+          "In-Vehicle and Remote (Commercial / Test)": 16,
+          "Other, see Narrative": 4,
+          "Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 2705
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 53.99,
+        "Recovery": 44.66,
+        "Diversity & independence": 70.01,
+        "Collective learning": 41.7,
+        "Useful function": 50.0
+      },
+      "linear_aq": 51.58,
+      "bottleneck_adjusted_aq": 51.58,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 99.3
+    },
+    {
+      "unit": "Zoox",
+      "operator": "Zoox",
+      "period": "all",
+      "incidents": 193,
+      "first_month": "2021-07",
+      "last_month": "2026-11",
+      "source_files": {
+        "current": 99,
+        "archive": 94
+      },
+      "raw": {
+        "mean_severity": 0.2,
+        "incidents_with_known_severity": 182,
+        "severity_counts": {
+          "no injury reported": 147,
+          "minor": 34,
+          "moderate": 1
+        },
+        "unknown_severity": 11,
+        "subject_vehicle_tow_share": 0.28,
+        "incidents_with_known_tow_status": 193,
+        "crash_with_categories_seen": 14,
+        "crash_with_counts": {
+          "Passenger Car": 79,
+          "SUV": 43,
+          "Pickup Truck": 21,
+          "Heavy Truck": 11,
+          "Non-Motorist: Cyclist": 8,
+          "Other, see Narrative": 8,
+          "Motorcycle": 5,
+          "Non-Motorist: Other": 5,
+          "Other Fixed Object": 4,
+          "Van": 4,
+          "Animal": 2,
+          "Bus": 1,
+          "Non-Motorist: Pedestrian": 1,
+          "Pole / Tree": 1
+        },
+        "collective_learning_basis": "first 96 vs last 97 incidents in date order: mean injury severity 0.27 -> 0.12"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 74,
+          "Proceeding Straight": 73,
+          "Making Right Turn": 22,
+          "Making Left Turn": 10,
+          "Changing Lanes": 5,
+          "Merging": 2,
+          "Other, see Narrative": 2,
+          "Parked": 2,
+          "Backing": 1,
+          "Lane / Road Departure": 1,
+          "Parking Maneuver": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 98,
+          "ADS": 92,
+          "ADAS": 2,
+          "ADS / Verified Not Engaged": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 118,
+          "None": 73,
+          "Other, see Narrative": 1,
+          "Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 191,
+          "No, see Narrative": 2
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 21.05,
+        "Recovery": 62.17,
+        "Diversity & independence": 66.65,
+        "Collective learning": 76.5,
+        "Useful function": 50.0
+      },
+      "linear_aq": 56.44,
+      "bottleneck_adjusted_aq": 48.77,
+      "linear_minus_adjusted": 7.67,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (21.05/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 96.82
+    },
+    {
+      "unit": "Cruise",
+      "operator": "Cruise",
+      "period": "all",
+      "incidents": 156,
+      "first_month": "2021-07",
+      "last_month": "2024-11",
+      "source_files": {
+        "archive": 156
+      },
+      "raw": {
+        "mean_severity": 0.26,
+        "incidents_with_known_severity": 151,
+        "severity_counts": {
+          "no injury reported": 124,
+          "minor": 18,
+          "moderate": 6,
+          "serious": 3
+        },
+        "unknown_severity": 5,
+        "subject_vehicle_tow_share": 0.29,
+        "incidents_with_known_tow_status": 156,
+        "crash_with_categories_seen": 14,
+        "crash_with_counts": {
+          "Passenger Car": 63,
+          "SUV": 24,
+          "Heavy Truck": 20,
+          "Pickup Truck": 13,
+          "Other, see Narrative": 11,
+          "Non-Motorist: Cyclist": 7,
+          "Van": 6,
+          "Non-Motorist: Pedestrian": 3,
+          "Other Fixed Object": 3,
+          "Motorcycle": 2,
+          "Animal": 1,
+          "Bus": 1,
+          "First Responder Vehicle": 1,
+          "Non-Motorist: Other": 1
+        },
+        "collective_learning_basis": "first 78 vs last 78 incidents in date order: mean injury severity 0.23 -> 0.29"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 82,
+          "Stopped": 49,
+          "Other, see Narrative": 9,
+          "Making Left Turn": 6,
+          "Backing": 3,
+          "Changing Lanes": 3,
+          "Making Right Turn": 2,
+          "Lane / Road Departure": 1,
+          "Merging": 1
+        },
+        "automation_engaged": {
+          "ADS": 156
+        },
+        "operator_type": {
+          "Remote (Commercial / Test)": 122,
+          "In-Vehicle and Remote (Commercial / Test)": 31,
+          "In-Vehicle (Commercial / Test)": 3
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 155,
+          "Unknown, see Narrative": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 41.3,
+        "Diversity & independence": 69.01,
+        "Collective learning": 40.2,
+        "Useful function": 50.0
+      },
+      "linear_aq": 43.94,
+      "bottleneck_adjusted_aq": 24.69,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 96.07
+    },
+    {
+      "unit": "Avride",
+      "operator": "Avride",
+      "period": "all",
+      "incidents": 94,
+      "first_month": "2023-10",
+      "last_month": "2026-10",
+      "source_files": {
+        "current": 91,
+        "archive": 3
+      },
+      "raw": {
+        "mean_severity": 0.17,
+        "incidents_with_known_severity": 94,
+        "severity_counts": {
+          "no injury reported": 79,
+          "minor": 14,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.15,
+        "incidents_with_known_tow_status": 94,
+        "crash_with_categories_seen": 10,
+        "crash_with_counts": {
+          "SUV": 30,
+          "Passenger Car": 29,
+          "Pickup Truck": 19,
+          "Heavy Truck": 3,
+          "Other Fixed Object": 3,
+          "Other, see Narrative": 3,
+          "Van": 3,
+          "Non-Motorist: Cyclist": 2,
+          "Animal": 1,
+          "Non-Motorist: Scooter - Skateboard": 1
+        },
+        "collective_learning_basis": "first 47 vs last 47 incidents in date order: mean injury severity 0.13 -> 0.21"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 49,
+          "Stopped": 23,
+          "Changing Lanes": 8,
+          "Making Left Turn": 6,
+          "Backing": 2,
+          "Merging": 2,
+          "Other, see Narrative": 2,
+          "Making Right Turn": 1,
+          "Unknown": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 91,
+          "Unknown, see Narrative": 2,
+          "ADS": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 94
+        },
+        "within_odd": {
+          "Yes": 93,
+          "Exiting ODD": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 33.61,
+        "Recovery": 84.33,
+        "Diversity & independence": 60.19,
+        "Collective learning": 30.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 54.22,
+      "bottleneck_adjusted_aq": 51.47,
+      "linear_minus_adjusted": 2.75,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (30.0/100)",
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 92.93
+    },
+    {
+      "unit": "Tesla",
+      "operator": "Tesla",
+      "period": "all",
+      "incidents": 66,
+      "first_month": "2025-07",
+      "last_month": "2026-11",
+      "source_files": {
+        "current": 66
+      },
+      "raw": {
+        "mean_severity": 0.06,
+        "incidents_with_known_severity": 64,
+        "severity_counts": {
+          "no injury reported": 60,
+          "minor": 4
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.2,
+        "incidents_with_known_tow_status": 66,
+        "crash_with_categories_seen": 10,
+        "crash_with_counts": {
+          "Other Fixed Object": 22,
+          "SUV": 13,
+          "Pickup Truck": 11,
+          "Passenger Car": 7,
+          "Heavy Truck": 3,
+          "Other, see Narrative": 3,
+          "Pole / Tree": 3,
+          "Bus": 2,
+          "Animal": 1,
+          "Non-Motorist: Cyclist": 1
+        },
+        "collective_learning_basis": "first 33 vs last 33 incidents in date order: mean injury severity 0.06 -> 0.06"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 24,
+          "Proceeding Straight": 18,
+          "Making Left Turn": 11,
+          "Making Right Turn": 6,
+          "Backing": 4,
+          "Lane / Road Departure": 1,
+          "Other, see Narrative": 1,
+          "Parked": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 66
+        },
+        "operator_type": {
+          "None": 58,
+          "In-Vehicle (Commercial / Test)": 4,
+          "Remote (Commercial / Test)": 4
+        },
+        "within_odd": {
+          "Yes": 66
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 75.66,
+        "Recovery": 79.59,
+        "Diversity & independence": 67.71,
+        "Collective learning": 46.97,
+        "Useful function": 50.0
+      },
+      "linear_aq": 62.29,
+      "bottleneck_adjusted_aq": 62.29,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 88.13
+    },
+    {
+      "unit": "May Mobility",
+      "operator": "May Mobility",
+      "period": "all",
+      "incidents": 51,
+      "first_month": "2021-07",
+      "last_month": "2026-10",
+      "source_files": {
+        "archive": 28,
+        "current": 23
+      },
+      "raw": {
+        "mean_severity": 0.08,
+        "incidents_with_known_severity": 51,
+        "severity_counts": {
+          "no injury reported": 47,
+          "minor": 4
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.06,
+        "incidents_with_known_tow_status": 51,
+        "crash_with_categories_seen": 9,
+        "crash_with_counts": {
+          "Passenger Car": 16,
+          "Other Fixed Object": 9,
+          "SUV": 9,
+          "Other, see Narrative": 5,
+          "Pickup Truck": 4,
+          "Van": 3,
+          "Motorcycle": 2,
+          "Non-Motorist: Cyclist": 2,
+          "Non-Motorist: Other": 1
+        },
+        "collective_learning_basis": "first 25 vs last 26 incidents in date order: mean injury severity 0.0 -> 0.15"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 21,
+          "Stopped": 16,
+          "Making Right Turn": 6,
+          "Backing": 2,
+          "Changing Lanes": 2,
+          "Entering Traffic": 1,
+          "Lane / Road Departure": 1,
+          "Other, see Narrative": 1,
+          "Parking Maneuver": 1
+        },
+        "automation_engaged": {
+          "ADS": 26,
+          "ADS / Verified Engaged": 23,
+          "Unknown, see Narrative": 2
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 47,
+          "In-Vehicle and Remote (Commercial / Test)": 2,
+          "Remote (Commercial / Test)": 2
+        },
+        "within_odd": {
+          "Yes": 48,
+          "No, see Narrative": 2,
+          "Unknown, see Narrative": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 68.63,
+        "Recovery": 91.73,
+        "Diversity & independence": 68.56,
+        "Collective learning": 0.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 56.76,
+      "bottleneck_adjusted_aq": 37.51,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (0.0/100)",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 87.25
+    },
+    {
+      "unit": "Motional",
+      "operator": "Motional",
+      "period": "all",
+      "incidents": 30,
+      "first_month": "2022-05",
+      "last_month": "2026-09",
+      "source_files": {
+        "current": 16,
+        "archive": 14
+      },
+      "raw": {
+        "mean_severity": 0.17,
+        "incidents_with_known_severity": 30,
+        "severity_counts": {
+          "no injury reported": 26,
+          "minor": 3,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.13,
+        "incidents_with_known_tow_status": 30,
+        "crash_with_categories_seen": 9,
+        "crash_with_counts": {
+          "Passenger Car": 12,
+          "Other Fixed Object": 4,
+          "SUV": 4,
+          "Other, see Narrative": 3,
+          "Non-Motorist: Cyclist": 2,
+          "Van": 2,
+          "Heavy Truck": 1,
+          "Pickup Truck": 1,
+          "Pole / Tree": 1
+        },
+        "collective_learning_basis": "first 15 vs last 15 incidents in date order: mean injury severity 0.2 -> 0.13"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 8,
+          "Stopped": 6,
+          "Other, see Narrative": 5,
+          "Changing Lanes": 4,
+          "Making Left Turn": 4,
+          "Making Right Turn": 1,
+          "Parking Maneuver": 1,
+          "Passing": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 15,
+          "ADS": 13,
+          "ADAS": 1,
+          "ADS / Verified Not Engaged": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 30
+        },
+        "within_odd": {
+          "Yes": 24,
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 6
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 33.61,
+        "Recovery": 82.2,
+        "Diversity & independence": 66.19,
+        "Collective learning": 66.67,
+        "Useful function": 50.0
+      },
+      "linear_aq": 60.7,
+      "bottleneck_adjusted_aq": 59.93,
+      "linear_minus_adjusted": 0.77,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (33.61/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 82.38
+    },
+    {
+      "unit": "Aurora",
+      "operator": "Aurora",
+      "period": "all",
+      "incidents": 26,
+      "first_month": "2022-10",
+      "last_month": "2026-10",
+      "source_files": {
+        "archive": 17,
+        "current": 9
+      },
+      "raw": {
+        "mean_severity": 0.04,
+        "incidents_with_known_severity": 26,
+        "severity_counts": {
+          "no injury reported": 25,
+          "minor": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.08,
+        "incidents_with_known_tow_status": 26,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Other, see Narrative": 16,
+          "Heavy Truck": 3,
+          "Animal": 2,
+          "Passenger Car": 2,
+          "Pickup Truck": 2,
+          "Other Fixed Object": 1
+        },
+        "collective_learning_basis": "first 13 vs last 13 incidents in date order: mean injury severity 0.0 -> 0.08"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 23,
+          "Changing Lanes": 1,
+          "Lane / Road Departure": 1,
+          "Merging": 1
+        },
+        "automation_engaged": {
+          "ADS": 16,
+          "ADS / Verified Engaged": 8,
+          "ADAS": 1,
+          "ADS / Verified Not Engaged": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 20,
+          "In-Vehicle and Remote (Commercial / Test)": 6
+        },
+        "within_odd": {
+          "Yes": 25,
+          "No, see Narrative": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 84.54,
+        "Recovery": 88.39,
+        "Diversity & independence": 45.63,
+        "Collective learning": 0.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.8,
+      "bottleneck_adjusted_aq": 34.55,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (0.0/100)",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 81.07
+    },
+    {
+      "unit": "Argo AI",
+      "operator": "Argo AI",
+      "period": "all",
+      "incidents": 20,
+      "first_month": "2021-07",
+      "last_month": "2022-10",
+      "source_files": {
+        "archive": 20
+      },
+      "raw": {
+        "mean_severity": 0.2,
+        "incidents_with_known_severity": 20,
+        "severity_counts": {
+          "no injury reported": 17,
+          "minor": 2,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.15,
+        "incidents_with_known_tow_status": 20,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Passenger Car": 8,
+          "SUV": 5,
+          "Heavy Truck": 2,
+          "Non-Motorist: Cyclist": 2,
+          "Pickup Truck": 2,
+          "Other, see Narrative": 1
+        },
+        "collective_learning_basis": "first 10 vs last 10 incidents in date order: mean injury severity 0.4 -> 0.0"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 12,
+          "Making Right Turn": 4,
+          "Proceeding Straight": 4
+        },
+        "automation_engaged": {
+          "ADS": 20
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 20
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 20
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 18.19,
+        "Recovery": 70.14,
+        "Diversity & independence": 56.04,
+        "Collective learning": 100.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 59.7,
+      "bottleneck_adjusted_aq": 50.46,
+      "linear_minus_adjusted": 9.24,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (18.19/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 78.7
+    },
+    {
+      "unit": "Nuro",
+      "operator": "Nuro",
+      "period": "all",
+      "incidents": 17,
+      "first_month": "2024-01",
+      "last_month": "2026-10",
+      "source_files": {
+        "current": 9,
+        "archive": 8
+      },
+      "raw": {
+        "mean_severity": 0.12,
+        "incidents_with_known_severity": 17,
+        "severity_counts": {
+          "no injury reported": 15,
+          "minor": 2
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.18,
+        "incidents_with_known_tow_status": 17,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Passenger Car": 9,
+          "Other Fixed Object": 2,
+          "Other, see Narrative": 2,
+          "SUV": 2,
+          "Motorcycle": 1,
+          "Non-Motorist: Pedestrian": 1
+        },
+        "collective_learning_basis": "first 8 vs last 9 incidents in date order: mean injury severity 0.12 -> 0.11"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 6,
+          "Stopped": 5,
+          "Making Left Turn": 4,
+          "Backing": 1,
+          "Other, see Narrative": 1
+        },
+        "automation_engaged": {
+          "ADS": 8,
+          "ADS / Verified Not Engaged": 5,
+          "ADS / Verified Engaged": 4
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 17
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 9,
+          "Yes": 8
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 53.13,
+        "Recovery": 76.38,
+        "Diversity & independence": 51.41,
+        "Collective learning": 55.56,
+        "Useful function": 50.0
+      },
+      "linear_aq": 57.32,
+      "bottleneck_adjusted_aq": 57.32,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Failure detection",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 77.25
+    },
+    {
+      "unit": "Beep",
+      "operator": "Beep",
+      "period": "all",
+      "incidents": 14,
+      "first_month": "2021-08",
+      "last_month": "2026-01",
+      "source_files": {
+        "archive": 9,
+        "current": 5
+      },
+      "raw": {
+        "mean_severity": 0.0,
+        "incidents_with_known_severity": 14,
+        "severity_counts": {
+          "no injury reported": 14
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.07,
+        "incidents_with_known_tow_status": 14,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 8,
+          "Bus": 3,
+          "Pole / Tree": 1,
+          "SUV": 1,
+          "Van": 1
+        },
+        "collective_learning_basis": "first 7 vs last 7 incidents in date order: mean injury severity 0.0 -> 0.0"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 8,
+          "Other, see Narrative": 2,
+          "Stopped": 2,
+          "Lane / Road Departure": 1,
+          "Making Left Turn": 1
+        },
+        "automation_engaged": {
+          "ADS": 8,
+          "ADS / Verified Engaged": 4,
+          "ADS / Verified Not Engaged": 1,
+          "Unknown, see Narrative": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 11,
+          "Other, see Narrative": 3
+        },
+        "within_odd": {
+          "Yes": 12,
+          "No, see Narrative": 1,
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 100.0,
+        "Recovery": 89.3,
+        "Diversity & independence": 43.84,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 63.54,
+      "bottleneck_adjusted_aq": 63.54,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Diversity & independence",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 75.53
+    },
+    {
+      "unit": "WeRide",
+      "operator": "WeRide",
+      "period": "all",
+      "incidents": 13,
+      "first_month": "2021-07",
+      "last_month": "2026-03",
+      "source_files": {
+        "archive": 12,
+        "current": 1
+      },
+      "raw": {
+        "mean_severity": 0.15,
+        "incidents_with_known_severity": 13,
+        "severity_counts": {
+          "no injury reported": 12,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.08,
+        "incidents_with_known_tow_status": 13,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 4,
+          "SUV": 4,
+          "Pickup Truck": 3,
+          "Heavy Truck": 1,
+          "Non-Motorist: Cyclist": 1
+        },
+        "collective_learning_basis": "first 6 vs last 7 incidents in date order: mean injury severity 0.33 -> 0.0"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 6,
+          "Proceeding Straight": 2,
+          "Making Left Turn": 1,
+          "Making Right Turn": 1,
+          "Making U-Turn": 1,
+          "Other, see Narrative": 1,
+          "Parked": 1
+        },
+        "automation_engaged": {
+          "ADS": 10,
+          "Unknown, see Narrative": 2,
+          "ADS / Verified Engaged": 1
+        },
+        "operator_type": {
+          "In-Vehicle and Remote (Commercial / Test)": 7,
+          "In-Vehicle (Commercial / Test)": 6
+        },
+        "within_odd": {
+          "Yes": 13
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 37.31,
+        "Recovery": 85.7,
+        "Diversity & independence": 52.6,
+        "Collective learning": 100.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 64.8,
+      "bottleneck_adjusted_aq": 64.8,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 74.88
+    },
+    {
+      "unit": "VW ADMT",
+      "operator": "VW ADMT",
+      "period": "all",
+      "incidents": 10,
+      "first_month": "2024-01",
+      "last_month": "2024-06",
+      "source_files": {
+        "archive": 10
+      },
+      "raw": {
+        "mean_severity": 0.0,
+        "incidents_with_known_severity": 10,
+        "severity_counts": {
+          "no injury reported": 10
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.0,
+        "incidents_with_known_tow_status": 10,
+        "crash_with_categories_seen": 2,
+        "crash_with_counts": {
+          "Passenger Car": 8,
+          "SUV": 2
+        },
+        "collective_learning_basis": "first 5 vs last 5 incidents in date order: mean injury severity 0.0 -> 0.0"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 8,
+          "Proceeding Straight": 2
+        },
+        "automation_engaged": {
+          "ADS": 10
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 10
+        },
+        "within_odd": {
+          "Unknown, see Narrative": 5,
+          "Yes": 5
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 100.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 18.05,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 61.25,
+      "bottleneck_adjusted_aq": 51.93,
+      "linear_minus_adjusted": 9.32,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Diversity & independence (18.05/100)",
+      "dimensions_below_35": [
+        "Diversity & independence"
+      ],
+      "weakest_dimension": "Diversity & independence",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 72.61
+    }
+  ],
+  "excluded_operators": [
+    {
+      "operator": "Pony.ai",
+      "incidents": 7
+    },
+    {
+      "operator": "Kodiak Robotics",
+      "incidents": 6
+    },
+    {
+      "operator": "MOIA America LLC",
+      "incidents": 5
+    },
+    {
+      "operator": "Gatik",
+      "incidents": 4
+    },
+    {
+      "operator": "Torc Robotics",
+      "incidents": 4
+    },
+    {
+      "operator": "Apollo Autonomous Driving USA",
+      "incidents": 3
+    },
+    {
+      "operator": "Apple Inc.",
+      "incidents": 3
+    },
+    {
+      "operator": "Stack AV",
+      "incidents": 3
+    },
+    {
+      "operator": "VinFast",
+      "incidents": 3
+    },
+    {
+      "operator": "Waabi",
+      "incidents": 3
+    },
+    {
+      "operator": "Colorado School of Mines",
+      "incidents": 2
+    },
+    {
+      "operator": "Ghost Autonomy Inc.",
+      "incidents": 2
+    },
+    {
+      "operator": "Mercedes-Benz Research and Development North America",
+      "incidents": 2
+    },
+    {
+      "operator": "NVIDIA",
+      "incidents": 2
+    },
+    {
+      "operator": "PlusAI",
+      "incidents": 2
+    },
+    {
+      "operator": "AutoX Technologies, Inc.",
+      "incidents": 1
+    },
+    {
+      "operator": "Bot Auto",
+      "incidents": 1
+    },
+    {
+      "operator": "Chrysler (FCA US)",
+      "incidents": 1
+    },
+    {
+      "operator": "First Transit, Inc.",
+      "incidents": 1
+    },
+    {
+      "operator": "Hyundai Motor America",
+      "incidents": 1
+    },
+    {
+      "operator": "International Motors",
+      "incidents": 1
+    },
+    {
+      "operator": "Kia",
+      "incidents": 1
+    },
+    {
+      "operator": "Lucid",
+      "incidents": 1
+    },
+    {
+      "operator": "MBUS",
+      "incidents": 1
+    },
+    {
+      "operator": "Mercedes-Benz RD NA",
+      "incidents": 1
+    },
+    {
+      "operator": "Mercedes-Benz Research and Development NA",
+      "incidents": 1
+    },
+    {
+      "operator": "NAVYA",
+      "incidents": 1
+    },
+    {
+      "operator": "Navistar",
+      "incidents": 1
+    },
+    {
+      "operator": "Ohmio",
+      "incidents": 1
+    },
+    {
+      "operator": "Polestar",
+      "incidents": 1
+    },
+    {
+      "operator": "Robotic Research",
+      "incidents": 1
+    },
+    {
+      "operator": "TuSimple",
+      "incidents": 1
+    },
+    {
+      "operator": "VisLab, SRL (subsidiary of Ambarella, Inc.)",
+      "incidents": 1
+    }
+  ],
+  "operator_half_years": [
+    {
+      "unit": "Waymo 2021-H2",
+      "operator": "Waymo",
+      "period": "2021-H2",
+      "incidents": 33,
+      "first_month": "2021-07",
+      "last_month": "2021-12",
+      "source_files": {
+        "archive": 33
+      },
+      "raw": {
+        "mean_severity": 0.0,
+        "incidents_with_known_severity": 31,
+        "severity_counts": {
+          "no injury reported": 31
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.3,
+        "incidents_with_known_tow_status": 33,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 20,
+          "SUV": 6,
+          "Pickup Truck": 3,
+          "Van": 3,
+          "Non-Motorist: Cyclist": 1
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 19,
+          "Proceeding Straight": 6,
+          "Making Left Turn": 3,
+          "Backing": 2,
+          "Changing Lanes": 1,
+          "Entering Traffic": 1,
+          "Parked": 1
+        },
+        "automation_engaged": {
+          "ADS": 33
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 27,
+          "None": 3,
+          "Other, see Narrative": 2,
+          "In-Vehicle and Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 33
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 100.0,
+        "Recovery": 39.67,
+        "Diversity & independence": 41.67,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 52.23,
+      "bottleneck_adjusted_aq": 52.23,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Recovery",
+      "weakest_observed_dimension": "Recovery",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 80.22
+    },
+    {
+      "unit": "Waymo 2022-H1",
+      "operator": "Waymo",
+      "period": "2022-H1",
+      "incidents": 42,
+      "first_month": "2022-01",
+      "last_month": "2022-06",
+      "source_files": {
+        "archive": 42
+      },
+      "raw": {
+        "mean_severity": 0.1,
+        "incidents_with_known_severity": 40,
+        "severity_counts": {
+          "no injury reported": 37,
+          "minor": 2,
+          "moderate": 1
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.4,
+        "incidents_with_known_tow_status": 42,
+        "crash_with_categories_seen": 9,
+        "crash_with_counts": {
+          "Passenger Car": 14,
+          "SUV": 10,
+          "Pickup Truck": 5,
+          "Other, see Narrative": 4,
+          "Heavy Truck": 3,
+          "Motorcycle": 3,
+          "Animal": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Van": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.0 -> 0.1 (from 2021-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 19,
+          "Proceeding Straight": 17,
+          "Making Left Turn": 3,
+          "Making Right Turn": 2,
+          "Other, see Narrative": 1
+        },
+        "automation_engaged": {
+          "ADS": 42
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 41,
+          "In-Vehicle and Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 42
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 59.09,
+        "Recovery": 19.42,
+        "Diversity & independence": 65.97,
+        "Collective learning": 0.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 39.24,
+      "bottleneck_adjusted_aq": 19.99,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (0.0/100)",
+      "dimensions_below_35": [
+        "Recovery",
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Low resilience",
+      "evidence_confidence_pct": 83.08
+    },
+    {
+      "unit": "Waymo 2022-H2",
+      "operator": "Waymo",
+      "period": "2022-H2",
+      "incidents": 35,
+      "first_month": "2022-07",
+      "last_month": "2022-12",
+      "source_files": {
+        "archive": 35
+      },
+      "raw": {
+        "mean_severity": 0.06,
+        "incidents_with_known_severity": 33,
+        "severity_counts": {
+          "no injury reported": 31,
+          "minor": 2
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.26,
+        "incidents_with_known_tow_status": 35,
+        "crash_with_categories_seen": 8,
+        "crash_with_counts": {
+          "Passenger Car": 16,
+          "SUV": 6,
+          "Other, see Narrative": 4,
+          "Heavy Truck": 2,
+          "Other Fixed Object": 2,
+          "Pickup Truck": 2,
+          "Van": 2,
+          "Animal": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.1 -> 0.06 (from 2022-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 18,
+          "Proceeding Straight": 10,
+          "Making Left Turn": 2,
+          "Making Right Turn": 2,
+          "Backing": 1,
+          "Changing Lanes": 1,
+          "Lane / Road Departure": 1
+        },
+        "automation_engaged": {
+          "ADS": 35
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 30,
+          "None": 4,
+          "In-Vehicle and Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 35
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 75.21,
+        "Recovery": 48.81,
+        "Diversity & independence": 60.01,
+        "Collective learning": 69.7,
+        "Useful function": 50.0
+      },
+      "linear_aq": 57.72,
+      "bottleneck_adjusted_aq": 57.72,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Recovery",
+      "weakest_observed_dimension": "Recovery",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 80.93
+    },
+    {
+      "unit": "Waymo 2023-H1",
+      "operator": "Waymo",
+      "period": "2023-H1",
+      "incidents": 45,
+      "first_month": "2023-01",
+      "last_month": "2023-06",
+      "source_files": {
+        "archive": 45
+      },
+      "raw": {
+        "mean_severity": 0.09,
+        "incidents_with_known_severity": 45,
+        "severity_counts": {
+          "no injury reported": 42,
+          "minor": 2,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.2,
+        "incidents_with_known_tow_status": 45,
+        "crash_with_categories_seen": 11,
+        "crash_with_counts": {
+          "Passenger Car": 15,
+          "Other, see Narrative": 7,
+          "SUV": 7,
+          "Heavy Truck": 4,
+          "Pickup Truck": 4,
+          "Other Fixed Object": 2,
+          "Van": 2,
+          "Animal": 1,
+          "First Responder Vehicle": 1,
+          "Motorcycle": 1,
+          "Non-Motorist: Cyclist": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.06 -> 0.09 (from 2022-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 18,
+          "Stopped": 15,
+          "Parked": 3,
+          "Changing Lanes": 2,
+          "Making Left Turn": 2,
+          "Making Right Turn": 2,
+          "Entering Traffic": 1,
+          "Other, see Narrative": 1,
+          "Parking Maneuver": 1
+        },
+        "automation_engaged": {
+          "ADS": 45
+        },
+        "operator_type": {
+          "None": 25,
+          "In-Vehicle (Commercial / Test)": 20
+        },
+        "within_odd": {
+          "Yes": 45
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 63.64,
+        "Recovery": 60.18,
+        "Diversity & independence": 71.79,
+        "Collective learning": 34.09,
+        "Useful function": 50.0
+      },
+      "linear_aq": 55.25,
+      "bottleneck_adjusted_aq": 54.75,
+      "linear_minus_adjusted": 0.5,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (34.09/100)",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 86.1
+    },
+    {
+      "unit": "Waymo 2023-H2",
+      "operator": "Waymo",
+      "period": "2023-H2",
+      "incidents": 78,
+      "first_month": "2023-07",
+      "last_month": "2023-12",
+      "source_files": {
+        "archive": 78
+      },
+      "raw": {
+        "mean_severity": 0.12,
+        "incidents_with_known_severity": 76,
+        "severity_counts": {
+          "no injury reported": 69,
+          "minor": 6,
+          "serious": 1
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.26,
+        "incidents_with_known_tow_status": 78,
+        "crash_with_categories_seen": 9,
+        "crash_with_counts": {
+          "Passenger Car": 35,
+          "Pickup Truck": 10,
+          "SUV": 10,
+          "Other, see Narrative": 9,
+          "Heavy Truck": 4,
+          "Non-Motorist: Cyclist": 4,
+          "Van": 4,
+          "Bus": 1,
+          "Motorcycle": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.09 -> 0.12 (from 2023-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 32,
+          "Proceeding Straight": 27,
+          "Parked": 7,
+          "Making Right Turn": 4,
+          "Other, see Narrative": 3,
+          "Backing": 1,
+          "Changing Lanes": 1,
+          "Lane / Road Departure": 1,
+          "Making Left Turn": 1,
+          "Parking Maneuver": 1
+        },
+        "automation_engaged": {
+          "ADS": 78
+        },
+        "operator_type": {
+          "None": 61,
+          "In-Vehicle (Commercial / Test)": 16,
+          "In-Vehicle and Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 78
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 51.56,
+        "Recovery": 48.95,
+        "Diversity & independence": 61.46,
+        "Collective learning": 37.53,
+        "Useful function": 50.0
+      },
+      "linear_aq": 50.02,
+      "bottleneck_adjusted_aq": 50.02,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 89.91
+    },
+    {
+      "unit": "Waymo 2024-H1",
+      "operator": "Waymo",
+      "period": "2024-H1",
+      "incidents": 133,
+      "first_month": "2024-01",
+      "last_month": "2024-06",
+      "source_files": {
+        "archive": 133
+      },
+      "raw": {
+        "mean_severity": 0.14,
+        "incidents_with_known_severity": 127,
+        "severity_counts": {
+          "no injury reported": 113,
+          "minor": 11,
+          "moderate": 2,
+          "serious": 1
+        },
+        "unknown_severity": 6,
+        "subject_vehicle_tow_share": 0.27,
+        "incidents_with_known_tow_status": 133,
+        "crash_with_categories_seen": 13,
+        "crash_with_counts": {
+          "Passenger Car": 49,
+          "SUV": 29,
+          "Other, see Narrative": 17,
+          "Heavy Truck": 11,
+          "Pickup Truck": 9,
+          "Other Fixed Object": 6,
+          "Motorcycle": 4,
+          "Animal": 2,
+          "Van": 2,
+          "Bus": 1,
+          "First Responder Vehicle": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Pole / Tree": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.12 -> 0.14 (from 2023-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 69,
+          "Proceeding Straight": 40,
+          "Making Left Turn": 8,
+          "Changing Lanes": 3,
+          "Making Right Turn": 3,
+          "Lane / Road Departure": 2,
+          "Parked": 2,
+          "Parking Maneuver": 2,
+          "Backing": 1,
+          "Entering Traffic": 1,
+          "Other, see Narrative": 1,
+          "Unknown": 1
+        },
+        "automation_engaged": {
+          "ADS": 132,
+          "ADAS": 1
+        },
+        "operator_type": {
+          "None": 119,
+          "In-Vehicle (Commercial / Test)": 14
+        },
+        "within_odd": {
+          "Yes": 133
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 42.02,
+        "Recovery": 46.11,
+        "Diversity & independence": 67.44,
+        "Collective learning": 41.78,
+        "Useful function": 50.0
+      },
+      "linear_aq": 50.01,
+      "bottleneck_adjusted_aq": 50.01,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 93.92
+    },
+    {
+      "unit": "Waymo 2024-H2",
+      "operator": "Waymo",
+      "period": "2024-H2",
+      "incidents": 328,
+      "first_month": "2024-07",
+      "last_month": "2024-12",
+      "source_files": {
+        "archive": 328
+      },
+      "raw": {
+        "mean_severity": 0.08,
+        "incidents_with_known_severity": 323,
+        "severity_counts": {
+          "no injury reported": 303,
+          "minor": 15,
+          "moderate": 4,
+          "serious": 1
+        },
+        "unknown_severity": 5,
+        "subject_vehicle_tow_share": 0.23,
+        "incidents_with_known_tow_status": 328,
+        "crash_with_categories_seen": 14,
+        "crash_with_counts": {
+          "Passenger Car": 120,
+          "SUV": 89,
+          "Other, see Narrative": 31,
+          "Pickup Truck": 25,
+          "Heavy Truck": 18,
+          "Van": 13,
+          "Other Fixed Object": 9,
+          "Bus": 7,
+          "Non-Motorist: Cyclist": 6,
+          "Animal": 4,
+          "First Responder Vehicle": 2,
+          "Non-Motorist: Other": 2,
+          "Motorcycle": 1,
+          "Non-Motorist: Pedestrian": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.14 -> 0.08 (from 2024-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 192,
+          "Proceeding Straight": 69,
+          "Parked": 36,
+          "Making Left Turn": 12,
+          "Making Right Turn": 6,
+          "Changing Lanes": 4,
+          "Backing": 3,
+          "Other, see Narrative": 3,
+          "Lane / Road Departure": 2,
+          "Crossing into Opposing Lane": 1
+        },
+        "automation_engaged": {
+          "ADS": 328
+        },
+        "operator_type": {
+          "None": 306,
+          "In-Vehicle (Commercial / Test)": 19,
+          "In-Vehicle and Remote (Commercial / Test)": 2,
+          "Other, see Narrative": 1
+        },
+        "within_odd": {
+          "Yes": 328
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 67.07,
+        "Recovery": 53.26,
+        "Diversity & independence": 66.13,
+        "Collective learning": 71.6,
+        "Useful function": 50.0
+      },
+      "linear_aq": 59.12,
+      "bottleneck_adjusted_aq": 59.12,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Failure detection",
+      "weakest_observed_dimension": "Recovery",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 99.24
+    },
+    {
+      "unit": "Waymo 2025-H1",
+      "operator": "Waymo",
+      "period": "2025-H1",
+      "incidents": 456,
+      "first_month": "2025-01",
+      "last_month": "2025-06",
+      "source_files": {
+        "archive": 403,
+        "current": 53
+      },
+      "raw": {
+        "mean_severity": 0.1,
+        "incidents_with_known_severity": 456,
+        "severity_counts": {
+          "no injury reported": 420,
+          "minor": 29,
+          "moderate": 5,
+          "fatality": 1,
+          "serious": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.3,
+        "incidents_with_known_tow_status": 456,
+        "crash_with_categories_seen": 13,
+        "crash_with_counts": {
+          "Passenger Car": 162,
+          "SUV": 120,
+          "Pickup Truck": 45,
+          "Other, see Narrative": 43,
+          "Heavy Truck": 29,
+          "Van": 16,
+          "Bus": 11,
+          "Other Fixed Object": 10,
+          "Non-Motorist: Cyclist": 6,
+          "Motorcycle": 5,
+          "Non-Motorist: Other": 5,
+          "Animal": 3,
+          "First Responder Vehicle": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.08 -> 0.1 (from 2024-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 213,
+          "Proceeding Straight": 115,
+          "Parked": 89,
+          "Making Left Turn": 12,
+          "Making Right Turn": 8,
+          "Changing Lanes": 5,
+          "Passing": 5,
+          "Backing": 4,
+          "Other, see Narrative": 4,
+          "Lane / Road Departure": 1
+        },
+        "automation_engaged": {
+          "ADS": 403,
+          "ADS / Verified Engaged": 52,
+          "ADS / Verified Not Engaged": 1
+        },
+        "operator_type": {
+          "None": 441,
+          "In-Vehicle (Commercial / Test)": 13,
+          "In-Vehicle and Remote (Commercial / Test)": 2
+        },
+        "within_odd": {
+          "Yes": 456
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 58.97,
+        "Recovery": 46.76,
+        "Diversity & independence": 66.33,
+        "Collective learning": 39.9,
+        "Useful function": 50.0
+      },
+      "linear_aq": 51.69,
+      "bottleneck_adjusted_aq": 51.69,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 100.0
+    },
+    {
+      "unit": "Waymo 2025-H2",
+      "operator": "Waymo",
+      "period": "2025-H2",
+      "incidents": 442,
+      "first_month": "2025-07",
+      "last_month": "2025-12",
+      "source_files": {
+        "current": 442
+      },
+      "raw": {
+        "mean_severity": 0.13,
+        "incidents_with_known_severity": 435,
+        "severity_counts": {
+          "no injury reported": 386,
+          "minor": 44,
+          "moderate": 4,
+          "fatality": 1
+        },
+        "unknown_severity": 7,
+        "subject_vehicle_tow_share": 0.53,
+        "incidents_with_known_tow_status": 442,
+        "crash_with_categories_seen": 14,
+        "crash_with_counts": {
+          "Passenger Car": 143,
+          "SUV": 88,
+          "Heavy Truck": 52,
+          "Pickup Truck": 43,
+          "Other, see Narrative": 35,
+          "Bus": 25,
+          "Other Fixed Object": 22,
+          "Van": 11,
+          "Motorcycle": 8,
+          "First Responder Vehicle": 5,
+          "Animal": 4,
+          "Non-Motorist: Cyclist": 3,
+          "Non-Motorist: Scooter - Skateboard": 2,
+          "Non-Motorist: Pedestrian": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.1 -> 0.13 (from 2025-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 221,
+          "Proceeding Straight": 136,
+          "Parked": 42,
+          "Making Left Turn": 12,
+          "Making Right Turn": 12,
+          "Changing Lanes": 7,
+          "Backing": 4,
+          "Passing": 4,
+          "Entering Traffic": 2,
+          "Making U-Turn": 1,
+          "Parking Maneuver": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 429,
+          "ADS / Verified Not Engaged": 12,
+          "ADS / Alleged Engaged": 1
+        },
+        "operator_type": {
+          "None": 422,
+          "In-Vehicle (Commercial / Test)": 13,
+          "In-Vehicle and Remote (Commercial / Test)": 5,
+          "Other, see Narrative": 1,
+          "Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 442
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 49.87,
+        "Recovery": 45.14,
+        "Diversity & independence": 72.4,
+        "Collective learning": 39.18,
+        "Useful function": 50.0
+      },
+      "linear_aq": 51.22,
+      "bottleneck_adjusted_aq": 51.22,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 99.21
+    },
+    {
+      "unit": "Waymo 2026-H1",
+      "operator": "Waymo",
+      "period": "2026-H1",
+      "incidents": 610,
+      "first_month": "2026-01",
+      "last_month": "2026-06",
+      "source_files": {
+        "current": 610
+      },
+      "raw": {
+        "mean_severity": 0.11,
+        "incidents_with_known_severity": 603,
+        "severity_counts": {
+          "no injury reported": 546,
+          "minor": 49,
+          "moderate": 7,
+          "serious": 1
+        },
+        "unknown_severity": 7,
+        "subject_vehicle_tow_share": 0.55,
+        "incidents_with_known_tow_status": 609,
+        "crash_with_categories_seen": 15,
+        "crash_with_counts": {
+          "Passenger Car": 202,
+          "SUV": 162,
+          "Pickup Truck": 69,
+          "Heavy Truck": 52,
+          "Other, see Narrative": 44,
+          "Van": 25,
+          "Bus": 19,
+          "Other Fixed Object": 16,
+          "Motorcycle": 5,
+          "Animal": 4,
+          "First Responder Vehicle": 4,
+          "Non-Motorist: Cyclist": 2,
+          "Non-Motorist: Pedestrian": 2,
+          "Non-Motorist: Scooter - Skateboard": 2,
+          "Pole / Tree": 2
+        },
+        "collective_learning_basis": "mean injury severity 0.13 -> 0.11 (from 2025-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 277,
+          "Proceeding Straight": 199,
+          "Parked": 53,
+          "Making Left Turn": 30,
+          "Changing Lanes": 14,
+          "Making Right Turn": 11,
+          "Backing": 8,
+          "Passing": 8,
+          "Lane / Road Departure": 4,
+          "Other, see Narrative": 3,
+          "Parking Maneuver": 2,
+          "Entering Traffic": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 597,
+          "ADS / Verified Not Engaged": 12,
+          "ADS / Alleged Engaged": 1
+        },
+        "operator_type": {
+          "None": 584,
+          "In-Vehicle (Commercial / Test)": 25,
+          "In-Vehicle and Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 610
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 57.38,
+        "Recovery": 43.51,
+        "Diversity & independence": 67.77,
+        "Collective learning": 57.49,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.85,
+      "bottleneck_adjusted_aq": 53.85,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Recovery",
+      "weakest_observed_dimension": "Recovery",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 99.43
+    },
+    {
+      "unit": "Waymo 2026-H2",
+      "operator": "Waymo",
+      "period": "2026-H2",
+      "incidents": 503,
+      "first_month": "2026-07",
+      "last_month": "2026-11",
+      "source_files": {
+        "current": 503
+      },
+      "raw": {
+        "mean_severity": 0.16,
+        "incidents_with_known_severity": 498,
+        "severity_counts": {
+          "no injury reported": 441,
+          "minor": 44,
+          "moderate": 6,
+          "serious": 6,
+          "fatality": 1
+        },
+        "unknown_severity": 5,
+        "subject_vehicle_tow_share": 0.56,
+        "incidents_with_known_tow_status": 501,
+        "crash_with_categories_seen": 15,
+        "crash_with_counts": {
+          "Passenger Car": 152,
+          "SUV": 117,
+          "Pickup Truck": 50,
+          "Heavy Truck": 45,
+          "Other, see Narrative": 40,
+          "Other Fixed Object": 35,
+          "Bus": 19,
+          "Van": 17,
+          "Animal": 9,
+          "Motorcycle": 4,
+          "Pole / Tree": 4,
+          "First Responder Vehicle": 3,
+          "Non-Motorist: Cyclist": 3,
+          "Non-Motorist: Scooter - Skateboard": 3,
+          "Non-Motorist: Pedestrian": 2
+        },
+        "collective_learning_basis": "mean injury severity 0.11 -> 0.16 (from 2026-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 229,
+          "Proceeding Straight": 171,
+          "Parked": 35,
+          "Making Left Turn": 16,
+          "Backing": 13,
+          "Passing": 13,
+          "Making Right Turn": 9,
+          "Changing Lanes": 6,
+          "Other, see Narrative": 4,
+          "Lane / Road Departure": 3,
+          "Parking Maneuver": 3,
+          "Entering Traffic": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 478,
+          "ADS / Verified Not Engaged": 25
+        },
+        "operator_type": {
+          "None": 459,
+          "In-Vehicle (Commercial / Test)": 42,
+          "In-Vehicle and Remote (Commercial / Test)": 2
+        },
+        "within_odd": {
+          "Yes": 503
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 39.0,
+        "Recovery": 41.47,
+        "Diversity & independence": 73.35,
+        "Collective learning": 34.94,
+        "Useful function": 50.0
+      },
+      "linear_aq": 48.6,
+      "bottleneck_adjusted_aq": 48.56,
+      "linear_minus_adjusted": 0.04,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (34.94/100)",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 99.5
+    },
+    {
+      "unit": "Zoox 2022-H1",
+      "operator": "Zoox",
+      "period": "2022-H1",
+      "incidents": 10,
+      "first_month": "2022-01",
+      "last_month": "2022-06",
+      "source_files": {
+        "archive": 10
+      },
+      "raw": {
+        "mean_severity": 0.4,
+        "incidents_with_known_severity": 10,
+        "severity_counts": {
+          "no injury reported": 7,
+          "minor": 2,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.0,
+        "incidents_with_known_tow_status": 10,
+        "crash_with_categories_seen": 4,
+        "crash_with_counts": {
+          "Passenger Car": 6,
+          "Non-Motorist: Other": 2,
+          "Non-Motorist: Cyclist": 1,
+          "SUV": 1
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 5,
+          "Proceeding Straight": 4,
+          "Parking Maneuver": 1
+        },
+        "automation_engaged": {
+          "ADS": 9,
+          "ADAS": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 10
+        },
+        "within_odd": {
+          "Yes": 10
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 39.27,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.07,
+      "bottleneck_adjusted_aq": 33.82,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 72.61
+    },
+    {
+      "unit": "Zoox 2022-H2",
+      "operator": "Zoox",
+      "period": "2022-H2",
+      "incidents": 11,
+      "first_month": "2022-07",
+      "last_month": "2022-11",
+      "source_files": {
+        "archive": 11
+      },
+      "raw": {
+        "mean_severity": 0.09,
+        "incidents_with_known_severity": 11,
+        "severity_counts": {
+          "no injury reported": 10,
+          "minor": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.09,
+        "incidents_with_known_tow_status": 11,
+        "crash_with_categories_seen": 4,
+        "crash_with_counts": {
+          "Passenger Car": 6,
+          "Van": 3,
+          "Non-Motorist: Cyclist": 1,
+          "Non-Motorist: Pedestrian": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.4 -> 0.09 (from 2022-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 4,
+          "Stopped": 3,
+          "Making Left Turn": 2,
+          "Changing Lanes": 1,
+          "Other, see Narrative": 1
+        },
+        "automation_engaged": {
+          "ADS": 11
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 11
+        },
+        "within_odd": {
+          "Yes": 11
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 62.81,
+        "Recovery": 81.9,
+        "Diversity & independence": 40.43,
+        "Collective learning": 88.64,
+        "Useful function": 50.0
+      },
+      "linear_aq": 63.02,
+      "bottleneck_adjusted_aq": 63.02,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Diversity & independence",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 73.43
+    },
+    {
+      "unit": "Zoox 2023-H1",
+      "operator": "Zoox",
+      "period": "2023-H1",
+      "incidents": 11,
+      "first_month": "2023-01",
+      "last_month": "2023-05",
+      "source_files": {
+        "archive": 11
+      },
+      "raw": {
+        "mean_severity": 0.27,
+        "incidents_with_known_severity": 11,
+        "severity_counts": {
+          "no injury reported": 8,
+          "minor": 3
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.0,
+        "incidents_with_known_tow_status": 11,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Passenger Car": 6,
+          "Non-Motorist: Cyclist": 1,
+          "Other Fixed Object": 1,
+          "Other, see Narrative": 1,
+          "Pickup Truck": 1,
+          "SUV": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.09 -> 0.27 (from 2022-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 4,
+          "Proceeding Straight": 3,
+          "Making Right Turn": 2,
+          "Merging": 2
+        },
+        "automation_engaged": {
+          "ADS": 11
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 11
+        },
+        "within_odd": {
+          "Yes": 11
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 51.24,
+        "Collective learning": 16.67,
+        "Useful function": 50.0
+      },
+      "linear_aq": 49.89,
+      "bottleneck_adjusted_aq": 30.64,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 73.43
+    },
+    {
+      "unit": "Zoox 2024-H1",
+      "operator": "Zoox",
+      "period": "2024-H1",
+      "incidents": 12,
+      "first_month": "2024-01",
+      "last_month": "2024-05",
+      "source_files": {
+        "archive": 12
+      },
+      "raw": {
+        "mean_severity": 0.42,
+        "incidents_with_known_severity": 12,
+        "severity_counts": {
+          "no injury reported": 7,
+          "minor": 5
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.08,
+        "incidents_with_known_tow_status": 12,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 5,
+          "Motorcycle": 2,
+          "Pickup Truck": 2,
+          "SUV": 2,
+          "Bus": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.27 -> 0.42 (from 2023-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 5,
+          "Making Right Turn": 4,
+          "Stopped": 3
+        },
+        "automation_engaged": {
+          "ADS": 12
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 11,
+          "None": 1
+        },
+        "within_odd": {
+          "Yes": 12
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 83.41,
+        "Diversity & independence": 52.94,
+        "Collective learning": 32.73,
+        "Useful function": 50.0
+      },
+      "linear_aq": 49.12,
+      "bottleneck_adjusted_aq": 29.87,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 74.18
+    },
+    {
+      "unit": "Zoox 2024-H2",
+      "operator": "Zoox",
+      "period": "2024-H2",
+      "incidents": 12,
+      "first_month": "2024-07",
+      "last_month": "2024-12",
+      "source_files": {
+        "archive": 12
+      },
+      "raw": {
+        "mean_severity": 0.27,
+        "incidents_with_known_severity": 11,
+        "severity_counts": {
+          "no injury reported": 8,
+          "minor": 3
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.08,
+        "incidents_with_known_tow_status": 12,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 5,
+          "SUV": 4,
+          "Motorcycle": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Non-Motorist: Other": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.42 -> 0.27 (from 2024-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 5,
+          "Stopped": 4,
+          "Making Left Turn": 1,
+          "Making Right Turn": 1,
+          "Other, see Narrative": 1
+        },
+        "automation_engaged": {
+          "ADS": 12
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 11,
+          "Other, see Narrative": 1
+        },
+        "within_odd": {
+          "Yes": 12
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 83.41,
+        "Diversity & independence": 48.77,
+        "Collective learning": 67.27,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.89,
+      "bottleneck_adjusted_aq": 34.64,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 70.02
+    },
+    {
+      "unit": "Zoox 2025-H1",
+      "operator": "Zoox",
+      "period": "2025-H1",
+      "incidents": 29,
+      "first_month": "2025-01",
+      "last_month": "2025-06",
+      "source_files": {
+        "archive": 27,
+        "current": 2
+      },
+      "raw": {
+        "mean_severity": 0.29,
+        "incidents_with_known_severity": 28,
+        "severity_counts": {
+          "no injury reported": 20,
+          "minor": 8
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.34,
+        "incidents_with_known_tow_status": 29,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Passenger Car": 18,
+          "Other, see Narrative": 4,
+          "SUV": 4,
+          "Non-Motorist: Cyclist": 1,
+          "Other Fixed Object": 1,
+          "Pickup Truck": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.27 -> 0.29 (from 2024-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 11,
+          "Proceeding Straight": 9,
+          "Making Right Turn": 5,
+          "Making Left Turn": 2,
+          "Changing Lanes": 1,
+          "Lane / Road Departure": 1
+        },
+        "automation_engaged": {
+          "ADS": 27,
+          "ADS / Verified Engaged": 1,
+          "ADS / Verified Not Engaged": 1
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 23,
+          "None": 6
+        },
+        "within_odd": {
+          "Yes": 29
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 35.45,
+        "Diversity & independence": 42.95,
+        "Collective learning": 47.73,
+        "Useful function": 50.0
+      },
+      "linear_aq": 39.17,
+      "bottleneck_adjusted_aq": 19.92,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Low resilience",
+      "evidence_confidence_pct": 80.34
+    },
+    {
+      "unit": "Zoox 2025-H2",
+      "operator": "Zoox",
+      "period": "2025-H2",
+      "incidents": 21,
+      "first_month": "2025-07",
+      "last_month": "2025-12",
+      "source_files": {
+        "current": 21
+      },
+      "raw": {
+        "mean_severity": 0.21,
+        "incidents_with_known_severity": 19,
+        "severity_counts": {
+          "no injury reported": 15,
+          "minor": 4
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.38,
+        "incidents_with_known_tow_status": 21,
+        "crash_with_categories_seen": 8,
+        "crash_with_counts": {
+          "Passenger Car": 5,
+          "SUV": 5,
+          "Pickup Truck": 4,
+          "Heavy Truck": 3,
+          "Animal": 1,
+          "Motorcycle": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Non-Motorist: Other": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.29 -> 0.21 (from 2025-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 9,
+          "Stopped": 7,
+          "Making Right Turn": 3,
+          "Making Left Turn": 2
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 21
+        },
+        "operator_type": {
+          "None": 11,
+          "In-Vehicle (Commercial / Test)": 9,
+          "Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 21
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 18.01,
+        "Recovery": 60.52,
+        "Diversity & independence": 66.98,
+        "Collective learning": 63.16,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.64,
+      "bottleneck_adjusted_aq": 44.29,
+      "linear_minus_adjusted": 9.35,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (18.01/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 74.38
+    },
+    {
+      "unit": "Zoox 2026-H1",
+      "operator": "Zoox",
+      "period": "2026-H1",
+      "incidents": 40,
+      "first_month": "2026-01",
+      "last_month": "2026-06",
+      "source_files": {
+        "current": 40
+      },
+      "raw": {
+        "mean_severity": 0.14,
+        "incidents_with_known_severity": 35,
+        "severity_counts": {
+          "no injury reported": 30,
+          "minor": 5
+        },
+        "unknown_severity": 5,
+        "subject_vehicle_tow_share": 0.53,
+        "incidents_with_known_tow_status": 40,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Passenger Car": 17,
+          "SUV": 8,
+          "Pickup Truck": 7,
+          "Heavy Truck": 5,
+          "Non-Motorist: Cyclist": 2,
+          "Non-Motorist: Other": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.21 -> 0.14 (from 2025-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 17,
+          "Stopped": 15,
+          "Changing Lanes": 3,
+          "Making Left Turn": 3,
+          "Making Right Turn": 2
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 40
+        },
+        "operator_type": {
+          "None": 27,
+          "In-Vehicle (Commercial / Test)": 13
+        },
+        "within_odd": {
+          "Yes": 40
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 44.37,
+        "Recovery": 45.6,
+        "Diversity & independence": 53.83,
+        "Collective learning": 66.07,
+        "Useful function": 50.0
+      },
+      "linear_aq": 51.62,
+      "bottleneck_adjusted_aq": 51.62,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 78.76
+    },
+    {
+      "unit": "Zoox 2026-H2",
+      "operator": "Zoox",
+      "period": "2026-H2",
+      "incidents": 36,
+      "first_month": "2026-07",
+      "last_month": "2026-11",
+      "source_files": {
+        "current": 36
+      },
+      "raw": {
+        "mean_severity": 0.06,
+        "incidents_with_known_severity": 34,
+        "severity_counts": {
+          "no injury reported": 32,
+          "minor": 2
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.33,
+        "incidents_with_known_tow_status": 36,
+        "crash_with_categories_seen": 9,
+        "crash_with_counts": {
+          "SUV": 15,
+          "Passenger Car": 6,
+          "Pickup Truck": 5,
+          "Heavy Truck": 3,
+          "Other Fixed Object": 2,
+          "Other, see Narrative": 2,
+          "Animal": 1,
+          "Motorcycle": 1,
+          "Pole / Tree": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.14 -> 0.06 (from 2026-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 19,
+          "Proceeding Straight": 12,
+          "Making Right Turn": 2,
+          "Parked": 2,
+          "Backing": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 36
+        },
+        "operator_type": {
+          "None": 28,
+          "In-Vehicle (Commercial / Test)": 8
+        },
+        "within_odd": {
+          "Yes": 36
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 77.09,
+        "Recovery": 65.46,
+        "Diversity & independence": 63.64,
+        "Collective learning": 79.41,
+        "Useful function": 50.0
+      },
+      "linear_aq": 63.81,
+      "bottleneck_adjusted_aq": 63.81,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Failure detection",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 81.27
+    },
+    {
+      "unit": "Cruise 2021-H2",
+      "operator": "Cruise",
+      "period": "2021-H2",
+      "incidents": 11,
+      "first_month": "2021-07",
+      "last_month": "2021-12",
+      "source_files": {
+        "archive": 11
+      },
+      "raw": {
+        "mean_severity": 0.2,
+        "incidents_with_known_severity": 10,
+        "severity_counts": {
+          "no injury reported": 8,
+          "minor": 2
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.09,
+        "incidents_with_known_tow_status": 11,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 6,
+          "Pickup Truck": 2,
+          "Non-Motorist: Cyclist": 1,
+          "Non-Motorist: Other": 1,
+          "SUV": 1
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 5,
+          "Stopped": 5,
+          "Making Left Turn": 1
+        },
+        "automation_engaged": {
+          "ADS": 11
+        },
+        "operator_type": {
+          "In-Vehicle and Remote (Commercial / Test)": 9,
+          "In-Vehicle (Commercial / Test)": 2
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 11
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 18.19,
+        "Recovery": 81.9,
+        "Diversity & independence": 46.69,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 52.61,
+      "bottleneck_adjusted_aq": 43.36,
+      "linear_minus_adjusted": 9.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (18.19/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 68.88
+    },
+    {
+      "unit": "Cruise 2022-H1",
+      "operator": "Cruise",
+      "period": "2022-H1",
+      "incidents": 16,
+      "first_month": "2022-01",
+      "last_month": "2022-06",
+      "source_files": {
+        "archive": 16
+      },
+      "raw": {
+        "mean_severity": 0.6,
+        "incidents_with_known_severity": 15,
+        "severity_counts": {
+          "no injury reported": 9,
+          "minor": 4,
+          "moderate": 1,
+          "serious": 1
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.25,
+        "incidents_with_known_tow_status": 16,
+        "crash_with_categories_seen": 5,
+        "crash_with_counts": {
+          "Passenger Car": 9,
+          "Non-Motorist: Cyclist": 3,
+          "SUV": 2,
+          "Non-Motorist: Pedestrian": 1,
+          "Pickup Truck": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.2 -> 0.6 (from 2021-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 7,
+          "Other, see Narrative": 4,
+          "Stopped": 3,
+          "Changing Lanes": 1,
+          "Making Left Turn": 1
+        },
+        "automation_engaged": {
+          "ADS": 16
+        },
+        "operator_type": {
+          "In-Vehicle and Remote (Commercial / Test)": 8,
+          "Remote (Commercial / Test)": 7,
+          "In-Vehicle (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 16
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.0,
+        "Recovery": 50.23,
+        "Diversity & independence": 44.87,
+        "Collective learning": 16.67,
+        "Useful function": 50.0
+      },
+      "linear_aq": 37.79,
+      "bottleneck_adjusted_aq": 18.54,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.0/100)",
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Low resilience",
+      "evidence_confidence_pct": 73.59
+    },
+    {
+      "unit": "Cruise 2022-H2",
+      "operator": "Cruise",
+      "period": "2022-H2",
+      "incidents": 12,
+      "first_month": "2022-07",
+      "last_month": "2022-12",
+      "source_files": {
+        "archive": 12
+      },
+      "raw": {
+        "mean_severity": 0.18,
+        "incidents_with_known_severity": 11,
+        "severity_counts": {
+          "no injury reported": 9,
+          "minor": 2
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.17,
+        "incidents_with_known_tow_status": 12,
+        "crash_with_categories_seen": 4,
+        "crash_with_counts": {
+          "Passenger Car": 9,
+          "Motorcycle": 1,
+          "Other, see Narrative": 1,
+          "SUV": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.6 -> 0.18 (from 2022-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 6,
+          "Stopped": 4,
+          "Other, see Narrative": 2
+        },
+        "automation_engaged": {
+          "ADS": 12
+        },
+        "operator_type": {
+          "Remote (Commercial / Test)": 8,
+          "In-Vehicle and Remote (Commercial / Test)": 4
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 12
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 25.62,
+        "Recovery": 66.82,
+        "Diversity & independence": 30.19,
+        "Collective learning": 84.85,
+        "Useful function": 50.0
+      },
+      "linear_aq": 52.78,
+      "bottleneck_adjusted_aq": 47.63,
+      "linear_minus_adjusted": 5.15,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (25.62/100)",
+      "dimensions_below_35": [
+        "Containment",
+        "Diversity & independence"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 70.02
+    },
+    {
+      "unit": "Cruise 2023-H1",
+      "operator": "Cruise",
+      "period": "2023-H1",
+      "incidents": 38,
+      "first_month": "2023-02",
+      "last_month": "2023-06",
+      "source_files": {
+        "archive": 38
+      },
+      "raw": {
+        "mean_severity": 0.11,
+        "incidents_with_known_severity": 37,
+        "severity_counts": {
+          "no injury reported": 33,
+          "minor": 4
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.34,
+        "incidents_with_known_tow_status": 38,
+        "crash_with_categories_seen": 7,
+        "crash_with_counts": {
+          "Passenger Car": 16,
+          "Other, see Narrative": 9,
+          "Heavy Truck": 5,
+          "SUV": 3,
+          "Van": 3,
+          "Bus": 1,
+          "Other Fixed Object": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.18 -> 0.11 (from 2022-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 22,
+          "Stopped": 12,
+          "Making Left Turn": 2,
+          "Making Right Turn": 1,
+          "Merging": 1
+        },
+        "automation_engaged": {
+          "ADS": 38
+        },
+        "operator_type": {
+          "Remote (Commercial / Test)": 35,
+          "In-Vehicle and Remote (Commercial / Test)": 3
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 38
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 55.78,
+        "Recovery": 31.89,
+        "Diversity & independence": 56.43,
+        "Collective learning": 70.27,
+        "Useful function": 50.0
+      },
+      "linear_aq": 51.11,
+      "bottleneck_adjusted_aq": 49.4,
+      "linear_minus_adjusted": 1.71,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Recovery (31.89/100)",
+      "dimensions_below_35": [
+        "Recovery"
+      ],
+      "weakest_dimension": "Recovery",
+      "weakest_observed_dimension": "Recovery",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 83.22
+    },
+    {
+      "unit": "Cruise 2023-H2",
+      "operator": "Cruise",
+      "period": "2023-H2",
+      "incidents": 75,
+      "first_month": "2023-07",
+      "last_month": "2023-10",
+      "source_files": {
+        "archive": 75
+      },
+      "raw": {
+        "mean_severity": 0.24,
+        "incidents_with_known_severity": 74,
+        "severity_counts": {
+          "no injury reported": 63,
+          "minor": 6,
+          "moderate": 3,
+          "serious": 2
+        },
+        "unknown_severity": 1,
+        "subject_vehicle_tow_share": 0.32,
+        "incidents_with_known_tow_status": 75,
+        "crash_with_categories_seen": 12,
+        "crash_with_counts": {
+          "Passenger Car": 22,
+          "SUV": 17,
+          "Heavy Truck": 14,
+          "Pickup Truck": 10,
+          "Van": 3,
+          "Non-Motorist: Cyclist": 2,
+          "Non-Motorist: Pedestrian": 2,
+          "Animal": 1,
+          "First Responder Vehicle": 1,
+          "Motorcycle": 1,
+          "Other Fixed Object": 1,
+          "Other, see Narrative": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.11 -> 0.24 (from 2023-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 41,
+          "Stopped": 24,
+          "Backing": 3,
+          "Changing Lanes": 2,
+          "Other, see Narrative": 2,
+          "Lane / Road Departure": 1,
+          "Making Left Turn": 1,
+          "Making Right Turn": 1
+        },
+        "automation_engaged": {
+          "ADS": 75
+        },
+        "operator_type": {
+          "Remote (Commercial / Test)": 72,
+          "In-Vehicle and Remote (Commercial / Test)": 3
+        },
+        "within_odd": {
+          "[REDACTED, MAY CONTAIN CONFIDENTIAL BUSINESS INFORMATION]": 74,
+          "Unknown, see Narrative": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 0.5,
+        "Recovery": 36.29,
+        "Diversity & independence": 68.1,
+        "Collective learning": 22.22,
+        "Useful function": 50.0
+      },
+      "linear_aq": 39.86,
+      "bottleneck_adjusted_aq": 20.88,
+      "linear_minus_adjusted": 18.98,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (0.5/100)",
+      "dimensions_below_35": [
+        "Containment",
+        "Collective learning"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Low resilience",
+      "evidence_confidence_pct": 90.16
+    },
+    {
+      "unit": "Avride 2025-H2",
+      "operator": "Avride",
+      "period": "2025-H2",
+      "incidents": 16,
+      "first_month": "2025-09",
+      "last_month": "2025-12",
+      "source_files": {
+        "current": 16
+      },
+      "raw": {
+        "mean_severity": 0.12,
+        "incidents_with_known_severity": 16,
+        "severity_counts": {
+          "no injury reported": 14,
+          "minor": 2
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.0,
+        "incidents_with_known_tow_status": 16,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Passenger Car": 6,
+          "SUV": 4,
+          "Heavy Truck": 2,
+          "Pickup Truck": 2,
+          "Other Fixed Object": 1,
+          "Van": 1
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 8,
+          "Changing Lanes": 3,
+          "Stopped": 3,
+          "Merging": 1,
+          "Other, see Narrative": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 16
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 16
+        },
+        "within_odd": {
+          "Yes": 15,
+          "Exiting ODD": 1
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 51.32,
+        "Recovery": 100.0,
+        "Diversity & independence": 57.02,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 62.42,
+      "bottleneck_adjusted_aq": 62.42,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Failure detection",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 76.71
+    },
+    {
+      "unit": "Avride 2026-H1",
+      "operator": "Avride",
+      "period": "2026-H1",
+      "incidents": 55,
+      "first_month": "2026-01",
+      "last_month": "2026-06",
+      "source_files": {
+        "current": 55
+      },
+      "raw": {
+        "mean_severity": 0.16,
+        "incidents_with_known_severity": 55,
+        "severity_counts": {
+          "no injury reported": 47,
+          "minor": 7,
+          "moderate": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.22,
+        "incidents_with_known_tow_status": 55,
+        "crash_with_categories_seen": 8,
+        "crash_with_counts": {
+          "SUV": 20,
+          "Passenger Car": 14,
+          "Pickup Truck": 13,
+          "Other, see Narrative": 3,
+          "Other Fixed Object": 2,
+          "Animal": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Van": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.12 -> 0.16 (from 2025-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 30,
+          "Stopped": 11,
+          "Making Left Turn": 5,
+          "Changing Lanes": 3,
+          "Backing": 2,
+          "Making Right Turn": 1,
+          "Merging": 1,
+          "Other, see Narrative": 1,
+          "Unknown": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 55
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 55
+        },
+        "within_odd": {
+          "Yes": 55
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 36.27,
+        "Recovery": 77.39,
+        "Diversity & independence": 56.08,
+        "Collective learning": 38.19,
+        "Useful function": 50.0
+      },
+      "linear_aq": 53.58,
+      "bottleneck_adjusted_aq": 53.58,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 87.95
+    },
+    {
+      "unit": "Avride 2026-H2",
+      "operator": "Avride",
+      "period": "2026-H2",
+      "incidents": 19,
+      "first_month": "2026-07",
+      "last_month": "2026-10",
+      "source_files": {
+        "current": 19
+      },
+      "raw": {
+        "mean_severity": 0.21,
+        "incidents_with_known_severity": 19,
+        "severity_counts": {
+          "no injury reported": 15,
+          "minor": 4
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.11,
+        "incidents_with_known_tow_status": 19,
+        "crash_with_categories_seen": 7,
+        "crash_with_counts": {
+          "SUV": 6,
+          "Passenger Car": 5,
+          "Pickup Truck": 4,
+          "Heavy Truck": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Non-Motorist: Scooter - Skateboard": 1,
+          "Van": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.16 -> 0.21 (from 2026-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 10,
+          "Stopped": 6,
+          "Changing Lanes": 2,
+          "Making Left Turn": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 19
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 19
+        },
+        "within_odd": {
+          "Yes": 19
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 18.01,
+        "Recovery": 89.09,
+        "Diversity & independence": 59.99,
+        "Collective learning": 38.86,
+        "Useful function": 50.0
+      },
+      "linear_aq": 54.78,
+      "bottleneck_adjusted_aq": 45.43,
+      "linear_minus_adjusted": 9.35,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (18.01/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 78.24
+    },
+    {
+      "unit": "Tesla 2025-H2",
+      "operator": "Tesla",
+      "period": "2025-H2",
+      "incidents": 10,
+      "first_month": "2025-07",
+      "last_month": "2025-12",
+      "source_files": {
+        "current": 10
+      },
+      "raw": {
+        "mean_severity": 0.2,
+        "incidents_with_known_severity": 10,
+        "severity_counts": {
+          "no injury reported": 8,
+          "minor": 2
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.2,
+        "incidents_with_known_tow_status": 10,
+        "crash_with_categories_seen": 6,
+        "crash_with_counts": {
+          "Other Fixed Object": 3,
+          "Other, see Narrative": 2,
+          "SUV": 2,
+          "Animal": 1,
+          "Non-Motorist: Cyclist": 1,
+          "Passenger Car": 1
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 4,
+          "Proceeding Straight": 3,
+          "Making Left Turn": 1,
+          "Making Right Turn": 1,
+          "Other, see Narrative": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 10
+        },
+        "operator_type": {
+          "None": 10
+        },
+        "within_odd": {
+          "Yes": 10
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 22.11,
+        "Recovery": 79.28,
+        "Diversity & independence": 61.16,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 55.1,
+      "bottleneck_adjusted_aq": 48.01,
+      "linear_minus_adjusted": 7.09,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Containment (22.11/100)",
+      "dimensions_below_35": [
+        "Containment"
+      ],
+      "weakest_dimension": "Containment",
+      "weakest_observed_dimension": "Containment",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 72.61
+    },
+    {
+      "unit": "Tesla 2026-H1",
+      "operator": "Tesla",
+      "period": "2026-H1",
+      "incidents": 14,
+      "first_month": "2026-01",
+      "last_month": "2026-06",
+      "source_files": {
+        "current": 14
+      },
+      "raw": {
+        "mean_severity": 0.0,
+        "incidents_with_known_severity": 14,
+        "severity_counts": {
+          "no injury reported": 14
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.07,
+        "incidents_with_known_tow_status": 14,
+        "crash_with_categories_seen": 7,
+        "crash_with_counts": {
+          "Other Fixed Object": 3,
+          "Heavy Truck": 2,
+          "Passenger Car": 2,
+          "Pickup Truck": 2,
+          "Pole / Tree": 2,
+          "SUV": 2,
+          "Bus": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.2 -> 0.0 (from 2025-H2)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 7,
+          "Backing": 3,
+          "Proceeding Straight": 2,
+          "Lane / Road Departure": 1,
+          "Making Right Turn": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 14
+        },
+        "operator_type": {
+          "None": 10,
+          "In-Vehicle (Commercial / Test)": 3,
+          "Remote (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 14
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 100.0,
+        "Recovery": 92.6,
+        "Diversity & independence": 68.84,
+        "Collective learning": 100.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 76.76,
+      "bottleneck_adjusted_aq": 76.76,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Failure detection",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Higher resilience",
+      "band_from_linear_only": "Higher resilience",
+      "evidence_confidence_pct": 75.53
+    },
+    {
+      "unit": "Tesla 2026-H2",
+      "operator": "Tesla",
+      "period": "2026-H2",
+      "incidents": 42,
+      "first_month": "2026-07",
+      "last_month": "2026-11",
+      "source_files": {
+        "current": 42
+      },
+      "raw": {
+        "mean_severity": 0.05,
+        "incidents_with_known_severity": 40,
+        "severity_counts": {
+          "no injury reported": 38,
+          "minor": 2
+        },
+        "unknown_severity": 2,
+        "subject_vehicle_tow_share": 0.24,
+        "incidents_with_known_tow_status": 42,
+        "crash_with_categories_seen": 8,
+        "crash_with_counts": {
+          "Other Fixed Object": 16,
+          "Pickup Truck": 9,
+          "SUV": 9,
+          "Passenger Car": 4,
+          "Bus": 1,
+          "Heavy Truck": 1,
+          "Other, see Narrative": 1,
+          "Pole / Tree": 1
+        },
+        "collective_learning_basis": "mean injury severity 0.0 -> 0.05 (from 2026-H1)"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 13,
+          "Stopped": 13,
+          "Making Left Turn": 10,
+          "Making Right Turn": 4,
+          "Backing": 1,
+          "Parked": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 42
+        },
+        "operator_type": {
+          "None": 38,
+          "Remote (Commercial / Test)": 3,
+          "In-Vehicle (Commercial / Test)": 1
+        },
+        "within_odd": {
+          "Yes": 42
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 80.53,
+        "Recovery": 75.33,
+        "Diversity & independence": 57.99,
+        "Collective learning": 0.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 52.67,
+      "bottleneck_adjusted_aq": 33.42,
+      "linear_minus_adjusted": 19.25,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Collective learning (0.0/100)",
+      "dimensions_below_35": [
+        "Collective learning"
+      ],
+      "weakest_dimension": "Collective learning",
+      "weakest_observed_dimension": "Collective learning",
+      "band_from_adjusted": "Low resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 83.08
+    },
+    {
+      "unit": "May Mobility 2025-H2",
+      "operator": "May Mobility",
+      "period": "2025-H2",
+      "incidents": 10,
+      "first_month": "2025-07",
+      "last_month": "2025-12",
+      "source_files": {
+        "current": 10
+      },
+      "raw": {
+        "mean_severity": 0.1,
+        "incidents_with_known_severity": 10,
+        "severity_counts": {
+          "no injury reported": 9,
+          "minor": 1
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.0,
+        "incidents_with_known_tow_status": 10,
+        "crash_with_categories_seen": 4,
+        "crash_with_counts": {
+          "Passenger Car": 5,
+          "Other Fixed Object": 3,
+          "Pickup Truck": 1,
+          "SUV": 1
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Proceeding Straight": 5,
+          "Making Right Turn": 3,
+          "Parking Maneuver": 1,
+          "Stopped": 1
+        },
+        "automation_engaged": {
+          "ADS / Verified Engaged": 10
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 8,
+          "Remote (Commercial / Test)": 2
+        },
+        "within_odd": {
+          "Yes": 10
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 61.06,
+        "Recovery": 100.0,
+        "Diversity & independence": 42.14,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 60.91,
+      "bottleneck_adjusted_aq": 60.91,
+      "linear_minus_adjusted": 0.0,
+      "bottleneck_triggered": false,
+      "bottleneck_alert": null,
+      "dimensions_below_35": [],
+      "weakest_dimension": "Diversity & independence",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 72.61
+    },
+    {
+      "unit": "VW ADMT 2024-H1",
+      "operator": "VW ADMT",
+      "period": "2024-H1",
+      "incidents": 10,
+      "first_month": "2024-01",
+      "last_month": "2024-06",
+      "source_files": {
+        "archive": 10
+      },
+      "raw": {
+        "mean_severity": 0.0,
+        "incidents_with_known_severity": 10,
+        "severity_counts": {
+          "no injury reported": 10
+        },
+        "unknown_severity": 0,
+        "subject_vehicle_tow_share": 0.0,
+        "incidents_with_known_tow_status": 10,
+        "crash_with_categories_seen": 2,
+        "crash_with_counts": {
+          "Passenger Car": 8,
+          "SUV": 2
+        },
+        "collective_learning_basis": "no earlier scored half-year"
+      },
+      "descriptive_not_scored": {
+        "sv_pre_crash_movement": {
+          "Stopped": 8,
+          "Proceeding Straight": 2
+        },
+        "automation_engaged": {
+          "ADS": 10
+        },
+        "operator_type": {
+          "In-Vehicle (Commercial / Test)": 10
+        },
+        "within_odd": {
+          "Unknown, see Narrative": 5,
+          "Yes": 5
+        }
+      },
+      "dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 100.0,
+        "Recovery": 100.0,
+        "Diversity & independence": 18.05,
+        "Collective learning": 50.0,
+        "Useful function": 50.0
+      },
+      "linear_aq": 61.25,
+      "bottleneck_adjusted_aq": 51.93,
+      "linear_minus_adjusted": 9.32,
+      "bottleneck_triggered": true,
+      "bottleneck_alert": "Diversity & independence (18.05/100)",
+      "dimensions_below_35": [
+        "Diversity & independence"
+      ],
+      "weakest_dimension": "Diversity & independence",
+      "weakest_observed_dimension": "Diversity & independence",
+      "band_from_adjusted": "Developing resilience",
+      "band_from_linear_only": "Developing resilience",
+      "evidence_confidence_pct": 72.61
+    }
+  ],
+  "excluded_operator_half_years": [
+    {
+      "unit": "Zoox 2021-H2",
+      "incidents": 7
+    },
+    {
+      "unit": "Zoox 2023-H2",
+      "incidents": 4
+    },
+    {
+      "unit": "Cruise 2024-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Cruise 2024-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "Avride 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Avride 2024-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Avride 2025-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "May Mobility 2021-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "May Mobility 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "May Mobility 2022-H2",
+      "incidents": 5
+    },
+    {
+      "unit": "May Mobility 2023-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "May Mobility 2023-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "May Mobility 2024-H1",
+      "incidents": 3
+    },
+    {
+      "unit": "May Mobility 2024-H2",
+      "incidents": 5
+    },
+    {
+      "unit": "May Mobility 2025-H1",
+      "incidents": 6
+    },
+    {
+      "unit": "May Mobility 2026-H1",
+      "incidents": 6
+    },
+    {
+      "unit": "May Mobility 2026-H2",
+      "incidents": 7
+    },
+    {
+      "unit": "Motional 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Motional 2023-H1",
+      "incidents": 3
+    },
+    {
+      "unit": "Motional 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Motional 2024-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Motional 2024-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Motional 2025-H1",
+      "incidents": 7
+    },
+    {
+      "unit": "Motional 2025-H2",
+      "incidents": 4
+    },
+    {
+      "unit": "Motional 2026-H1",
+      "incidents": 6
+    },
+    {
+      "unit": "Motional 2026-H2",
+      "incidents": 5
+    },
+    {
+      "unit": "Aurora 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Aurora 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Aurora 2023-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Aurora 2024-H1",
+      "incidents": 6
+    },
+    {
+      "unit": "Aurora 2024-H2",
+      "incidents": 5
+    },
+    {
+      "unit": "Aurora 2025-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "Aurora 2025-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "Aurora 2026-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "Aurora 2026-H2",
+      "incidents": 4
+    },
+    {
+      "unit": "Argo AI 2021-H2",
+      "incidents": 6
+    },
+    {
+      "unit": "Argo AI 2022-H1",
+      "incidents": 8
+    },
+    {
+      "unit": "Argo AI 2022-H2",
+      "incidents": 6
+    },
+    {
+      "unit": "Nuro 2024-H1",
+      "incidents": 7
+    },
+    {
+      "unit": "Nuro 2024-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Nuro 2025-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Nuro 2025-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Nuro 2026-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "Nuro 2026-H2",
+      "incidents": 4
+    },
+    {
+      "unit": "Beep 2021-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Beep 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Beep 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Beep 2023-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "Beep 2024-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Beep 2024-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Beep 2025-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "Beep 2025-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Beep 2026-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "WeRide 2021-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "WeRide 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "WeRide 2023-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "WeRide 2023-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "WeRide 2024-H1",
+      "incidents": 3
+    },
+    {
+      "unit": "WeRide 2024-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "WeRide 2025-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "WeRide 2026-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Pony.ai 2021-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Pony.ai 2022-H1",
+      "incidents": 3
+    },
+    {
+      "unit": "Pony.ai 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Pony.ai 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Pony.ai 2024-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Kodiak Robotics 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Kodiak Robotics 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Kodiak Robotics 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Kodiak Robotics 2024-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Kodiak Robotics 2025-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "MOIA America LLC 2026-H1",
+      "incidents": 3
+    },
+    {
+      "unit": "MOIA America LLC 2026-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Gatik 2026-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Gatik 2026-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "Torc Robotics 2022-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Torc Robotics 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Torc Robotics 2026-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Apollo Autonomous Driving USA 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Apollo Autonomous Driving USA 2023-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Apple Inc. 2021-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Apple Inc. 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Apple Inc. 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Stack AV 2025-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Stack AV 2026-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Stack AV 2026-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "VinFast 2024-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "Waabi 2026-H2",
+      "incidents": 3
+    },
+    {
+      "unit": "Colorado School of Mines 2021-H2",
+      "incidents": 2
+    },
+    {
+      "unit": "Ghost Autonomy Inc. 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Ghost Autonomy Inc. 2024-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Mercedes-Benz Research and Development North America 2023-H1",
+      "incidents": 2
+    },
+    {
+      "unit": "NVIDIA 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "NVIDIA 2025-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "PlusAI 2025-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "PlusAI 2026-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "AutoX Technologies, Inc. 2025-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Bot Auto 2026-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Chrysler (FCA US) 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "First Transit, Inc. 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Hyundai Motor America 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "International Motors 2026-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Kia 2024-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Lucid 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "MBUS 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "Mercedes-Benz RD NA 2023-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Mercedes-Benz Research and Development NA 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "NAVYA 2021-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Navistar 2021-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Ohmio 2025-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Polestar 2022-H2",
+      "incidents": 1
+    },
+    {
+      "unit": "Robotic Research 2023-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "TuSimple 2022-H1",
+      "incidents": 1
+    },
+    {
+      "unit": "VisLab, SRL (subsidiary of Ambarella, Inc.) 2023-H2",
+      "incidents": 1
+    }
+  ],
+  "hypothesis": {
+    "statement": "Does AQ Adjuster's <35 bottleneck safeguard flag operators or half-years whose reported crash outcomes hide a weak dimension that a plain linear average would rate higher?",
+    "operators": {
+      "units": 13,
+      "bottleneck_triggered": 8,
+      "bottleneck_triggered_units": [
+        {
+          "unit": "Zoox",
+          "linear_aq": 56.44,
+          "bottleneck_adjusted_aq": 48.77,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Cruise",
+          "linear_aq": 43.94,
+          "bottleneck_adjusted_aq": 24.69,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Avride",
+          "linear_aq": 54.22,
+          "bottleneck_adjusted_aq": 51.47,
+          "below_35": [
+            "Containment",
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "May Mobility",
+          "linear_aq": 56.76,
+          "bottleneck_adjusted_aq": 37.51,
+          "below_35": [
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Motional",
+          "linear_aq": 60.7,
+          "bottleneck_adjusted_aq": 59.93,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Aurora",
+          "linear_aq": 53.8,
+          "bottleneck_adjusted_aq": 34.55,
+          "below_35": [
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Argo AI",
+          "linear_aq": 59.7,
+          "bottleneck_adjusted_aq": 50.46,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "VW ADMT",
+          "linear_aq": 61.25,
+          "bottleneck_adjusted_aq": 51.93,
+          "below_35": [
+            "Diversity & independence"
+          ]
+        }
+      ],
+      "linear_aq_at_least_70": 0,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_units": [],
+      "dimensions_below_35_counts": {
+        "Collective learning": 3,
+        "Containment": 5,
+        "Diversity & independence": 1
+      },
+      "weakest_observed_dimension_counts": {
+        "Collective learning": 5,
+        "Containment": 5,
+        "Diversity & independence": 3
+      },
+      "max_linear_minus_adjusted": 19.25
+    },
+    "operator_half_years": {
+      "units": 33,
+      "bottleneck_triggered": 18,
+      "bottleneck_triggered_units": [
+        {
+          "unit": "Waymo 2022-H1",
+          "linear_aq": 39.24,
+          "bottleneck_adjusted_aq": 19.99,
+          "below_35": [
+            "Recovery",
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Waymo 2023-H1",
+          "linear_aq": 55.25,
+          "bottleneck_adjusted_aq": 54.75,
+          "below_35": [
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Waymo 2026-H2",
+          "linear_aq": 48.6,
+          "bottleneck_adjusted_aq": 48.56,
+          "below_35": [
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Zoox 2022-H1",
+          "linear_aq": 53.07,
+          "bottleneck_adjusted_aq": 33.82,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Zoox 2023-H1",
+          "linear_aq": 49.89,
+          "bottleneck_adjusted_aq": 30.64,
+          "below_35": [
+            "Containment",
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Zoox 2024-H1",
+          "linear_aq": 49.12,
+          "bottleneck_adjusted_aq": 29.87,
+          "below_35": [
+            "Containment",
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Zoox 2024-H2",
+          "linear_aq": 53.89,
+          "bottleneck_adjusted_aq": 34.64,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Zoox 2025-H1",
+          "linear_aq": 39.17,
+          "bottleneck_adjusted_aq": 19.92,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Zoox 2025-H2",
+          "linear_aq": 53.64,
+          "bottleneck_adjusted_aq": 44.29,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Cruise 2021-H2",
+          "linear_aq": 52.61,
+          "bottleneck_adjusted_aq": 43.36,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Cruise 2022-H1",
+          "linear_aq": 37.79,
+          "bottleneck_adjusted_aq": 18.54,
+          "below_35": [
+            "Containment",
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Cruise 2022-H2",
+          "linear_aq": 52.78,
+          "bottleneck_adjusted_aq": 47.63,
+          "below_35": [
+            "Containment",
+            "Diversity & independence"
+          ]
+        },
+        {
+          "unit": "Cruise 2023-H1",
+          "linear_aq": 51.11,
+          "bottleneck_adjusted_aq": 49.4,
+          "below_35": [
+            "Recovery"
+          ]
+        },
+        {
+          "unit": "Cruise 2023-H2",
+          "linear_aq": 39.86,
+          "bottleneck_adjusted_aq": 20.88,
+          "below_35": [
+            "Containment",
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "Avride 2026-H2",
+          "linear_aq": 54.78,
+          "bottleneck_adjusted_aq": 45.43,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Tesla 2025-H2",
+          "linear_aq": 55.1,
+          "bottleneck_adjusted_aq": 48.01,
+          "below_35": [
+            "Containment"
+          ]
+        },
+        {
+          "unit": "Tesla 2026-H2",
+          "linear_aq": 52.67,
+          "bottleneck_adjusted_aq": 33.42,
+          "below_35": [
+            "Collective learning"
+          ]
+        },
+        {
+          "unit": "VW ADMT 2024-H1",
+          "linear_aq": 61.25,
+          "bottleneck_adjusted_aq": 51.93,
+          "below_35": [
+            "Diversity & independence"
+          ]
+        }
+      ],
+      "linear_aq_at_least_70": 1,
+      "linear_aq_at_least_70_but_bottleneck_triggered": 0,
+      "hidden_blind_spot_units": [],
+      "dimensions_below_35_counts": {
+        "Collective learning": 8,
+        "Containment": 12,
+        "Diversity & independence": 2,
+        "Recovery": 2
+      },
+      "weakest_observed_dimension_counts": {
+        "Collective learning": 9,
+        "Containment": 14,
+        "Diversity & independence": 5,
+        "Recovery": 5
+      },
+      "max_linear_minus_adjusted": 19.25
+    }
+  },
+  "outcome_contrast": {
+    "note": "NHTSA SGO data has no ground-truth label saying whether the ADS was at fault, so detection and false-alarm rates are not applicable. This block only contrasts outcomes: incidents with any injury alleged versus none, and subject vehicle towed versus not.",
+    "injury_alleged_incidents": 349,
+    "no_injury_reported_incidents": 3056,
+    "unknown_severity_incidents": 59,
+    "tow_share_when_injury_alleged": 0.58,
+    "tow_share_when_no_injury": 0.36,
+    "injury_share_when_towed": 0.15,
+    "injury_share_when_not_towed": 0.07
+  },
+  "california_dmv_cross_check": {
+    "note": "The California DMV data cover Nov 2017 - Nov 2019 and use miles driven; the NHTSA SGO data start in Jul 2021 and have no miles. The mappings differ, so agreement of the weakest dimension is a descriptive cross-check, not a replication.",
+    "entities_in_both": 3,
+    "weakest_observed_agrees": 2,
+    "entities": [
+      {
+        "california_dmv_fleet": "Cruise",
+        "california_dmv_period": "T1-T24",
+        "california_weakest_dimension": "Containment",
+        "california_linear_aq": 72.65,
+        "california_adjusted_aq": 60.67,
+        "california_bottleneck_triggered": true,
+        "nhtsa_scored": true,
+        "nhtsa_incidents": 156,
+        "nhtsa_period": "2021-07 to 2024-11",
+        "nhtsa_weakest_dimension": "Containment",
+        "nhtsa_weakest_observed_dimension": "Containment",
+        "nhtsa_linear_aq": 43.94,
+        "nhtsa_adjusted_aq": 24.69,
+        "nhtsa_bottleneck_triggered": true,
+        "nhtsa_dimensions_below_35": [
+          "Containment"
+        ],
+        "weakest_observed_agrees": true,
+        "weakest_overall_agrees": true
+      },
+      {
+        "california_dmv_fleet": "PonyAI",
+        "california_dmv_period": "T1-T24",
+        "california_weakest_dimension": "Diversity & independence",
+        "california_linear_aq": 87.73,
+        "california_adjusted_aq": 87.73,
+        "california_bottleneck_triggered": false,
+        "nhtsa_scored": false
+      },
+      {
+        "california_dmv_fleet": "Waymo",
+        "california_dmv_period": "T1-T24",
+        "california_weakest_dimension": "Recovery",
+        "california_linear_aq": 71.77,
+        "california_adjusted_aq": 71.77,
+        "california_bottleneck_triggered": false,
+        "nhtsa_scored": true,
+        "nhtsa_incidents": 2705,
+        "nhtsa_period": "2021-07 to 2026-11",
+        "nhtsa_weakest_dimension": "Collective learning",
+        "nhtsa_weakest_observed_dimension": "Collective learning",
+        "nhtsa_linear_aq": 51.58,
+        "nhtsa_adjusted_aq": 51.58,
+        "nhtsa_bottleneck_triggered": false,
+        "nhtsa_dimensions_below_35": [],
+        "weakest_observed_agrees": false,
+        "weakest_overall_agrees": false
+      },
+      {
+        "california_dmv_fleet": "Zoox",
+        "california_dmv_period": "T1-T24",
+        "california_weakest_dimension": "Containment",
+        "california_linear_aq": 53.99,
+        "california_adjusted_aq": 36.68,
+        "california_bottleneck_triggered": true,
+        "nhtsa_scored": true,
+        "nhtsa_incidents": 193,
+        "nhtsa_period": "2021-07 to 2026-11",
+        "nhtsa_weakest_dimension": "Containment",
+        "nhtsa_weakest_observed_dimension": "Containment",
+        "nhtsa_linear_aq": 56.44,
+        "nhtsa_adjusted_aq": 48.77,
+        "nhtsa_bottleneck_triggered": true,
+        "nhtsa_dimensions_below_35": [
+          "Containment"
+        ],
+        "weakest_observed_agrees": true,
+        "weakest_overall_agrees": true
+      }
+    ]
+  }
+}
