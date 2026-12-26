@@ -1,0 +1,979 @@
+{
+  "report": "AQ Adjuster v1.0 real-world public industrial robot dataset validation (voraus-AD)",
+  "script_version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public data, not a safety or certification result. Derived from the voraus-AD industrial robot dataset (CC BY-NC-SA 4.0); not an official safety rating or judgement of any robot or manufacturer.",
+  "source": {
+    "dataset": "voraus-AD (100 Hz)",
+    "repository": "https://github.com/vorausrobotik/voraus-ad-dataset",
+    "pinned_commit": "a91a86a642d23df58833b792a53de01edfd81abe",
+    "license": "CC BY-NC-SA 4.0",
+    "citation": "Brockmann, J. T., Rudolph, M., Rosenhahn, B., & Wandt, B. (2023). The voraus-AD Dataset for Anomaly Detection in Robot Applications. IEEE Transactions on Robotics (arXiv:2311.04765).",
+    "files": {
+      "parquet_100hz": {
+        "url": "https://media.vorausrobotik.com/voraus-ad-dataset-100hz.parquet",
+        "filename": "voraus-ad-dataset-100hz.parquet",
+        "bytes": 1115942833,
+        "sha256": "c90ab1c78af52651b954d41787f7e89d750f0a128b57600b0e5ceec22621f704"
+      }
+    },
+    "loaded_from": "committed derived table (voraus_derived.json)"
+  },
+  "records": {
+    "total_cycles": 2122,
+    "train_normal_cycles_PRE_A": 948,
+    "test_cycles_total": 1174,
+    "test_normal_cycles": 419,
+    "test_anomalous_cycles": 755,
+    "anomaly_categories": 12,
+    "cause_groups": 3,
+    "machine_signals_in_dataset": 130,
+    "auxiliary_signals_excluded": 7,
+    "test_normal_by_variant": {
+      "PRE_B": {
+        "variant_id": 73,
+        "cycles": 319,
+        "mean_linear_aq": 78.59,
+        "mean_bottleneck_adjusted_aq": 78.59,
+        "false_alarm_rate": {
+          "k": 1,
+          "n": 319,
+          "rate_pct": 0.31,
+          "ci95_low_pct": 0.06,
+          "ci95_high_pct": 1.75,
+          "half_width_pct": 0.85
+        }
+      },
+      "BETWEEN_A": {
+        "variant_id": 74,
+        "cycles": 37,
+        "mean_linear_aq": 75.31,
+        "mean_bottleneck_adjusted_aq": 75.31,
+        "false_alarm_rate": {
+          "k": 0,
+          "n": 37,
+          "rate_pct": 0.0,
+          "ci95_low_pct": 0.0,
+          "ci95_high_pct": 9.41,
+          "half_width_pct": 4.7
+        }
+      },
+      "BETWEEN_B": {
+        "variant_id": 75,
+        "cycles": 44,
+        "mean_linear_aq": 70.96,
+        "mean_bottleneck_adjusted_aq": 70.95,
+        "false_alarm_rate": {
+          "k": 1,
+          "n": 44,
+          "rate_pct": 2.27,
+          "ci95_low_pct": 0.4,
+          "ci95_high_pct": 11.81,
+          "half_width_pct": 5.7
+        }
+      },
+      "BETWEEN_C": {
+        "variant_id": 76,
+        "cycles": 19,
+        "mean_linear_aq": 77.87,
+        "mean_bottleneck_adjusted_aq": 77.87,
+        "false_alarm_rate": {
+          "k": 0,
+          "n": 19,
+          "rate_pct": 0.0,
+          "ci95_low_pct": 0.0,
+          "ci95_high_pct": 16.82,
+          "half_width_pct": 8.41
+        }
+      }
+    },
+    "train_normal_reference_summary": {
+      "variant": "PRE_A",
+      "variant_id": 72,
+      "cycles": 948,
+      "mean_linear_aq": 81.83,
+      "mean_bottleneck_adjusted_aq": 81.8,
+      "bottleneck_triggered": 7,
+      "note": "Used exclusively to learn [P1, P99] normal envelopes; excluded from test metrics."
+    }
+  },
+  "mapping": {
+    "split_hygiene": "Follows the official voraus_ad.py split: all reference envelopes ([P1, P99] and half-widths) are learned strictly on the 948 PRE_A training-normal cycles (setting=72). The 1,174 test cycles (419 normal across PRE_B/BETWEEN_A/B/C and 755 anomalous across 12 fault types) are never used to fit envelopes or thresholds.",
+    "auxiliary_signals_excluded": "All 7 metadata/auxiliary columns (time, sample, anomaly, category, setting, action, active) are excluded from model inputs, per Brockmann et al. (2023) Section III-B. Only the 130 machine signals (target, measured, and estimated mechanical/electrical channels) are used to derive physical residuals and envelopes.",
+    "envelope_definition": "For each physical channel k, full-cycle RMS and end-window RMS (final 15% of frames) are computed. From the 948 training-normal cycles, [L_k, U_k] = [P1, P99] and half-width w_k = max((U_k - L_k)/2, floor_k). Normalized exceedance is e_k = max(0, L_k - x_k, x_k - U_k) / w_k.",
+    "dimensions": {
+      "failure_detection": {
+        "weight": 18,
+        "observable": false,
+        "handling": "Honest not-observable neutral default (50.0/100).",
+        "rationale": "voraus-AD logs no onboard anomaly detector output or fault flag in machine signals. Using the ground-truth anomaly label inside the score would leak labels, so this dimension is held at a documented neutral 50.0 (neither triggering <35 nor inflating Linear AQ)."
+      },
+      "containment": {
+        "weight": 12,
+        "observable": true,
+        "signals": "Per-axis torque residuals (motor_torque - computed_torque, torque_sensor_a - computed_torque, motor_torque - target_torque), motor_iq, motor_id (50 mA floor), electrical-to-mechanical power loss (power_motor_el - power_motor_mech), and robot/IO/system currents (39 channels total).",
+        "formula": "100 * exp(-0.70 * E_contain), where E_contain = max full-cycle RMS exceedance over the 39 torque/current channels."
+      },
+      "recovery": {
+        "weight": 22,
+        "observable": true,
+        "signals": "Same 39 torque/current channels evaluated over the final 15% of cycle frames (end-of-cycle settling window).",
+        "formula": "100 * exp(-0.70 * E_end), where E_end = max end-window RMS exceedance over the 39 torque/current channels."
+      },
+      "diversity_independence": {
+        "weight": 18,
+        "observable": true,
+        "signals": "Fault isolation across the 6 independent robot axes (8 channels per axis: 6 torque/electrical + 2 tracking).",
+        "formula": "100 * (6 - departed_axes) / 6, where an axis departs if its max full-cycle exceedance exceeds 1.50 half-widths."
+      },
+      "collective_learning": {
+        "weight": 16,
+        "observable": false,
+        "handling": "Honest not-observable neutral default (50.0/100).",
+        "rationale": "The Yu-Cobot executes a fixed Python pick-and-place controller with no online cross-cycle learning or fleet adaptation. Held at a documented neutral 50.0."
+      },
+      "useful_function": {
+        "weight": 14,
+        "observable": true,
+        "signals": "Joint position tracking error |target_position - joint_position| (6 axes), joint velocity tracking error |target_velocity - joint_velocity| (6 axes), final 0.5 s resting pose (joint_position_1..6), and cycle frame count (length of machine-data array).",
+        "formula": "100 * exp(-0.50 * E_useful), where E_useful = max(tracking_exc, end_pose_exc, cycle_length_exc)."
+      }
+    },
+    "notes": [
+      "Because 2 of 6 dimensions (Failure detection, weight 18; Collective learning, weight 16; 34% total weight) are honestly held at the 50.0 not-observable default, the maximum achievable Linear AQ is 83.00.",
+      "Evidence Confidence is reported separately as the share of observed AQ weight (66/100 = 66.0%) and is never multiplied into AQ.",
+      "The 500 Hz variant (~5.3 GB) was skipped to keep the download around 1.1 GB; the 100 Hz variant is the exact variant used by the official voraus-AD benchmark repository."
+    ]
+  },
+  "formula": {
+    "version": "AQ v1.0.0",
+    "weights": {
+      "failure_detection": 18,
+      "containment": 12,
+      "recovery": 22,
+      "diversity_independence": 18,
+      "collective_learning": 16,
+      "useful_function": 14
+    },
+    "bottleneck_threshold": 35.0,
+    "bottleneck_slope": 0.55,
+    "evidence_confidence_separate": true
+  },
+  "by_group": [
+    {
+      "unit": "normal",
+      "label": "Normal operation (test split)",
+      "group": "normal",
+      "is_anomalous": false,
+      "cycles": 419,
+      "mean_linear_aq": 77.47,
+      "mean_bottleneck_adjusted_aq": 77.46,
+      "mean_penalty": 0.0,
+      "aggregate_linear_aq": 77.47,
+      "aggregate_bottleneck_adjusted_aq": 77.47,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Higher resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 77.74,
+        "Recovery": 87.61,
+        "Diversity & independence": 99.96,
+        "Collective learning": 50.0,
+        "Useful function": 99.08
+      },
+      "bottleneck_trigger_rate": {
+        "k": 2,
+        "n": 419,
+        "rate_pct": 0.48,
+        "ci95_low_pct": 0.13,
+        "ci95_high_pct": 1.72,
+        "half_width_pct": 0.8
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 1,
+        "Recovery": 1
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "axis_wear",
+      "label": "Axis wear",
+      "group": "axis_wear",
+      "is_anomalous": true,
+      "cycles": 233,
+      "mean_linear_aq": 56.22,
+      "mean_bottleneck_adjusted_aq": 45.41,
+      "mean_penalty": 10.81,
+      "aggregate_linear_aq": 56.22,
+      "aggregate_bottleneck_adjusted_aq": 47.7,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Containment (19.5/100)",
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 19.5,
+        "Recovery": 39.16,
+        "Diversity & independence": 79.9,
+        "Collective learning": 50.0,
+        "Useful function": 99.17
+      },
+      "bottleneck_trigger_rate": {
+        "k": 189,
+        "n": 233,
+        "rate_pct": 81.12,
+        "ci95_low_pct": 75.6,
+        "ci95_high_pct": 85.62,
+        "half_width_pct": 5.01
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 183,
+        "Recovery": 6
+      },
+      "hidden_risk_catches_linear_ge_70": 1,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "gripping_errors",
+      "label": "Gripping errors",
+      "group": "gripping_errors",
+      "is_anomalous": true,
+      "cycles": 85,
+      "mean_linear_aq": 63.36,
+      "mean_bottleneck_adjusted_aq": 61.09,
+      "mean_penalty": 2.26,
+      "aggregate_linear_aq": 63.36,
+      "aggregate_bottleneck_adjusted_aq": 62.93,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Recovery (34.22/100)",
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 66.91,
+        "Recovery": 34.22,
+        "Diversity & independence": 97.45,
+        "Collective learning": 50.0,
+        "Useful function": 94.7
+      },
+      "bottleneck_trigger_rate": {
+        "k": 53,
+        "n": 85,
+        "rate_pct": 62.35,
+        "ci95_low_pct": 51.73,
+        "ci95_high_pct": 71.91,
+        "half_width_pct": 10.09
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Recovery": 53
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "process_errors",
+      "label": "Process errors",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 437,
+      "mean_linear_aq": 65.0,
+      "mean_bottleneck_adjusted_aq": 59.7,
+      "mean_penalty": 5.29,
+      "aggregate_linear_aq": 64.99,
+      "aggregate_bottleneck_adjusted_aq": 64.99,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 51.47,
+        "Recovery": 54.3,
+        "Diversity & independence": 89.09,
+        "Collective learning": 50.0,
+        "Useful function": 98.83
+      },
+      "bottleneck_trigger_rate": {
+        "k": 167,
+        "n": 437,
+        "rate_pct": 38.22,
+        "ci95_low_pct": 33.78,
+        "ci95_high_pct": 42.85,
+        "half_width_pct": 4.54
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 129,
+        "Recovery": 38
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    }
+  ],
+  "by_category": [
+    {
+      "unit": "AXIS_FRICTION",
+      "label": "Additional friction",
+      "group": "axis_wear",
+      "is_anomalous": true,
+      "cycles": 144,
+      "mean_linear_aq": 58.72,
+      "mean_bottleneck_adjusted_aq": 50.47,
+      "mean_penalty": 8.25,
+      "aggregate_linear_aq": 58.72,
+      "aggregate_bottleneck_adjusted_aq": 54.12,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Containment (26.65/100)",
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 26.65,
+        "Recovery": 41.5,
+        "Diversity & independence": 86.11,
+        "Collective learning": 50.0,
+        "Useful function": 99.2
+      },
+      "bottleneck_trigger_rate": {
+        "k": 103,
+        "n": 144,
+        "rate_pct": 71.53,
+        "ci95_low_pct": 63.67,
+        "ci95_high_pct": 78.26,
+        "half_width_pct": 7.3
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 97,
+        "Recovery": 6
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "AXIS_WEIGHT",
+      "label": "Additional axis weight",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 156,
+      "mean_linear_aq": 54.11,
+      "mean_bottleneck_adjusted_aq": 42.85,
+      "mean_penalty": 11.26,
+      "aggregate_linear_aq": 54.11,
+      "aggregate_bottleneck_adjusted_aq": 47.38,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Containment (22.77/100)",
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 22.77,
+        "Recovery": 32.45,
+        "Diversity & independence": 74.25,
+        "Collective learning": 50.0,
+        "Useful function": 99.07
+      },
+      "bottleneck_trigger_rate": {
+        "k": 105,
+        "n": 156,
+        "rate_pct": 67.31,
+        "ci95_low_pct": 59.61,
+        "ci95_high_pct": 74.18,
+        "half_width_pct": 7.28
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 104,
+        "Recovery": 1
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "COLLISION_FOAM",
+      "label": "Collision with foam",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 72,
+      "mean_linear_aq": 74.22,
+      "mean_bottleneck_adjusted_aq": 73.4,
+      "mean_penalty": 0.82,
+      "aggregate_linear_aq": 74.22,
+      "aggregate_bottleneck_adjusted_aq": 74.22,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Higher resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 63.41,
+        "Recovery": 82.7,
+        "Diversity & independence": 97.92,
+        "Collective learning": 50.0,
+        "Useful function": 98.53
+      },
+      "bottleneck_trigger_rate": {
+        "k": 9,
+        "n": 72,
+        "rate_pct": 12.5,
+        "ci95_low_pct": 6.72,
+        "ci95_high_pct": 22.08,
+        "half_width_pct": 7.68
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 7,
+        "Recovery": 2
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "COLLISION_CABLE",
+      "label": "Collision with cables",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 48,
+      "mean_linear_aq": 74.48,
+      "mean_bottleneck_adjusted_aq": 74.34,
+      "mean_penalty": 0.14,
+      "aggregate_linear_aq": 74.48,
+      "aggregate_bottleneck_adjusted_aq": 74.48,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Higher resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 75.46,
+        "Recovery": 75.5,
+        "Diversity & independence": 99.65,
+        "Collective learning": 50.0,
+        "Useful function": 99.13
+      },
+      "bottleneck_trigger_rate": {
+        "k": 4,
+        "n": 48,
+        "rate_pct": 8.33,
+        "ci95_low_pct": 3.29,
+        "ci95_high_pct": 19.55,
+        "half_width_pct": 8.13
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 1,
+        "Recovery": 3
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "COLLISION_CARTON",
+      "label": "Collision with cardboard",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 22,
+      "mean_linear_aq": 75.41,
+      "mean_bottleneck_adjusted_aq": 75.41,
+      "mean_penalty": 0.0,
+      "aggregate_linear_aq": 75.41,
+      "aggregate_bottleneck_adjusted_aq": 75.41,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Higher resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 76.69,
+        "Recovery": 79.54,
+        "Diversity & independence": 100.0,
+        "Collective learning": 50.0,
+        "Useful function": 97.93
+      },
+      "bottleneck_trigger_rate": {
+        "k": 0,
+        "n": 22,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 14.87,
+        "half_width_pct": 7.43
+      },
+      "bottleneck_by_weakest_dimension": {},
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "MISS_CAN",
+      "label": "Misgrip of can",
+      "group": "gripping_errors",
+      "is_anomalous": true,
+      "cycles": 11,
+      "mean_linear_aq": 56.92,
+      "mean_bottleneck_adjusted_aq": 52.87,
+      "mean_penalty": 4.05,
+      "aggregate_linear_aq": 56.92,
+      "aggregate_bottleneck_adjusted_aq": 52.87,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Recovery (27.64/100)",
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 56.37,
+        "Recovery": 27.64,
+        "Diversity & independence": 100.0,
+        "Collective learning": 50.0,
+        "Useful function": 64.79
+      },
+      "bottleneck_trigger_rate": {
+        "k": 11,
+        "n": 11,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 74.12,
+        "ci95_high_pct": 100.0,
+        "half_width_pct": 12.94
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Recovery": 11
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "LOSE_CAN",
+      "label": "Losing the can",
+      "group": "gripping_errors",
+      "is_anomalous": true,
+      "cycles": 74,
+      "mean_linear_aq": 64.31,
+      "mean_bottleneck_adjusted_aq": 62.32,
+      "mean_penalty": 2.0,
+      "aggregate_linear_aq": 64.31,
+      "aggregate_bottleneck_adjusted_aq": 64.31,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 68.47,
+        "Recovery": 35.2,
+        "Diversity & independence": 97.07,
+        "Collective learning": 50.0,
+        "Useful function": 99.15
+      },
+      "bottleneck_trigger_rate": {
+        "k": 42,
+        "n": 74,
+        "rate_pct": 56.76,
+        "ci95_low_pct": 45.41,
+        "ci95_high_pct": 67.43,
+        "half_width_pct": 11.01
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Recovery": 42
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "CAN_WEIGHT",
+      "label": "Varying can weight",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 80,
+      "mean_linear_aq": 68.43,
+      "mean_bottleneck_adjusted_aq": 66.37,
+      "mean_penalty": 2.07,
+      "aggregate_linear_aq": 68.43,
+      "aggregate_bottleneck_adjusted_aq": 68.43,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 75.96,
+        "Recovery": 47.4,
+        "Diversity & independence": 100.0,
+        "Collective learning": 50.0,
+        "Useful function": 99.22
+      },
+      "bottleneck_trigger_rate": {
+        "k": 22,
+        "n": 80,
+        "rate_pct": 27.5,
+        "ci95_low_pct": 18.92,
+        "ci95_high_pct": 38.14,
+        "half_width_pct": 9.61
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Recovery": 22
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "ENTANGLED",
+      "label": "Cable routed at robot",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 10,
+      "mean_linear_aq": 51.03,
+      "mean_bottleneck_adjusted_aq": 34.66,
+      "mean_penalty": 16.37,
+      "aggregate_linear_aq": 51.03,
+      "aggregate_bottleneck_adjusted_aq": 34.66,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Containment (5.23/100)",
+      "aggregate_band": "Low resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 5.23,
+        "Recovery": 34.56,
+        "Diversity & independence": 66.67,
+        "Collective learning": 50.0,
+        "Useful function": 98.56
+      },
+      "bottleneck_trigger_rate": {
+        "k": 10,
+        "n": 10,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 72.25,
+        "ci95_high_pct": 100.0,
+        "half_width_pct": 13.88
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 10
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "INVALID_POSITION",
+      "label": "Invalid gripping position",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 12,
+      "mean_linear_aq": 78.3,
+      "mean_bottleneck_adjusted_aq": 78.3,
+      "mean_penalty": 0.0,
+      "aggregate_linear_aq": 78.3,
+      "aggregate_bottleneck_adjusted_aq": 78.3,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Higher resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 79.15,
+        "Recovery": 91.17,
+        "Diversity & independence": 100.0,
+        "Collective learning": 50.0,
+        "Useful function": 98.15
+      },
+      "bottleneck_trigger_rate": {
+        "k": 0,
+        "n": 12,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 24.25,
+        "half_width_pct": 12.12
+      },
+      "bottleneck_by_weakest_dimension": {},
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "MOTOR_COMMUTATION",
+      "label": "Miscommutation",
+      "group": "axis_wear",
+      "is_anomalous": true,
+      "cycles": 89,
+      "mean_linear_aq": 52.19,
+      "mean_bottleneck_adjusted_aq": 37.22,
+      "mean_penalty": 14.96,
+      "aggregate_linear_aq": 52.19,
+      "aggregate_bottleneck_adjusted_aq": 37.3,
+      "aggregate_bottleneck_triggered": true,
+      "aggregate_bottleneck_alert": "Containment (7.94/100)",
+      "aggregate_band": "Low resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 7.94,
+        "Recovery": 35.39,
+        "Diversity & independence": 69.85,
+        "Collective learning": 50.0,
+        "Useful function": 99.11
+      },
+      "bottleneck_trigger_rate": {
+        "k": 86,
+        "n": 89,
+        "rate_pct": 96.63,
+        "ci95_low_pct": 90.55,
+        "ci95_high_pct": 98.85,
+        "half_width_pct": 4.15
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 86
+      },
+      "hidden_risk_catches_linear_ge_70": 1,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "WOBBLING_STATION",
+      "label": "Unstable platform",
+      "group": "process_errors",
+      "is_anomalous": true,
+      "cycles": 37,
+      "mean_linear_aq": 66.48,
+      "mean_bottleneck_adjusted_aq": 62.11,
+      "mean_penalty": 4.37,
+      "aggregate_linear_aq": 66.48,
+      "aggregate_bottleneck_adjusted_aq": 66.48,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Developing resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 53.72,
+        "Recovery": 56.96,
+        "Diversity & independence": 93.24,
+        "Collective learning": 50.0,
+        "Useful function": 97.96
+      },
+      "bottleneck_trigger_rate": {
+        "k": 17,
+        "n": 37,
+        "rate_pct": 45.95,
+        "ci95_low_pct": 31.04,
+        "ci95_high_pct": 61.62,
+        "half_width_pct": 15.29
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 7,
+        "Recovery": 10
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    },
+    {
+      "unit": "NORMAL_OPERATION",
+      "label": "Normal operation",
+      "group": "normal",
+      "is_anomalous": false,
+      "cycles": 419,
+      "mean_linear_aq": 77.47,
+      "mean_bottleneck_adjusted_aq": 77.46,
+      "mean_penalty": 0.0,
+      "aggregate_linear_aq": 77.47,
+      "aggregate_bottleneck_adjusted_aq": 77.47,
+      "aggregate_bottleneck_triggered": false,
+      "aggregate_bottleneck_alert": null,
+      "aggregate_band": "Higher resilience",
+      "mean_dimension_scores": {
+        "Failure detection": 50.0,
+        "Containment": 77.74,
+        "Recovery": 87.61,
+        "Diversity & independence": 99.96,
+        "Collective learning": 50.0,
+        "Useful function": 99.08
+      },
+      "bottleneck_trigger_rate": {
+        "k": 2,
+        "n": 419,
+        "rate_pct": 0.48,
+        "ci95_low_pct": 0.13,
+        "ci95_high_pct": 1.72,
+        "half_width_pct": 0.8
+      },
+      "bottleneck_by_weakest_dimension": {
+        "Containment": 1,
+        "Recovery": 1
+      },
+      "hidden_risk_catches_linear_ge_70": 0,
+      "evidence_confidence_pct": 66.0
+    }
+  ],
+  "detection_vs_false_alarm": {
+    "ground_truth": "voraus-AD anomaly label (1 = induced fault, 0 = normal operation) on clean test split (n=1,174)",
+    "safeguard_rule": "Any AQ dimension strictly below 35 (<35 bottleneck safeguard)",
+    "overall_detection_anomalous": {
+      "k": 409,
+      "n": 755,
+      "rate_pct": 54.17,
+      "ci95_low_pct": 50.61,
+      "ci95_high_pct": 57.7,
+      "half_width_pct": 3.55
+    },
+    "overall_false_alarm_normal": {
+      "k": 2,
+      "n": 419,
+      "rate_pct": 0.48,
+      "ci95_low_pct": 0.13,
+      "ci95_high_pct": 1.72,
+      "half_width_pct": 0.8
+    },
+    "by_group": {
+      "normal": {
+        "k": 2,
+        "n": 419,
+        "rate_pct": 0.48,
+        "ci95_low_pct": 0.13,
+        "ci95_high_pct": 1.72,
+        "half_width_pct": 0.8
+      },
+      "axis_wear": {
+        "k": 189,
+        "n": 233,
+        "rate_pct": 81.12,
+        "ci95_low_pct": 75.6,
+        "ci95_high_pct": 85.62,
+        "half_width_pct": 5.01
+      },
+      "gripping_errors": {
+        "k": 53,
+        "n": 85,
+        "rate_pct": 62.35,
+        "ci95_low_pct": 51.73,
+        "ci95_high_pct": 71.91,
+        "half_width_pct": 10.09
+      },
+      "process_errors": {
+        "k": 167,
+        "n": 437,
+        "rate_pct": 38.22,
+        "ci95_low_pct": 33.78,
+        "ci95_high_pct": 42.85,
+        "half_width_pct": 4.54
+      }
+    },
+    "by_category": {
+      "AXIS_FRICTION": {
+        "k": 103,
+        "n": 144,
+        "rate_pct": 71.53,
+        "ci95_low_pct": 63.67,
+        "ci95_high_pct": 78.26,
+        "half_width_pct": 7.3
+      },
+      "AXIS_WEIGHT": {
+        "k": 105,
+        "n": 156,
+        "rate_pct": 67.31,
+        "ci95_low_pct": 59.61,
+        "ci95_high_pct": 74.18,
+        "half_width_pct": 7.28
+      },
+      "COLLISION_FOAM": {
+        "k": 9,
+        "n": 72,
+        "rate_pct": 12.5,
+        "ci95_low_pct": 6.72,
+        "ci95_high_pct": 22.08,
+        "half_width_pct": 7.68
+      },
+      "COLLISION_CABLE": {
+        "k": 4,
+        "n": 48,
+        "rate_pct": 8.33,
+        "ci95_low_pct": 3.29,
+        "ci95_high_pct": 19.55,
+        "half_width_pct": 8.13
+      },
+      "COLLISION_CARTON": {
+        "k": 0,
+        "n": 22,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 14.87,
+        "half_width_pct": 7.43
+      },
+      "MISS_CAN": {
+        "k": 11,
+        "n": 11,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 74.12,
+        "ci95_high_pct": 100.0,
+        "half_width_pct": 12.94
+      },
+      "LOSE_CAN": {
+        "k": 42,
+        "n": 74,
+        "rate_pct": 56.76,
+        "ci95_low_pct": 45.41,
+        "ci95_high_pct": 67.43,
+        "half_width_pct": 11.01
+      },
+      "CAN_WEIGHT": {
+        "k": 22,
+        "n": 80,
+        "rate_pct": 27.5,
+        "ci95_low_pct": 18.92,
+        "ci95_high_pct": 38.14,
+        "half_width_pct": 9.61
+      },
+      "ENTANGLED": {
+        "k": 10,
+        "n": 10,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 72.25,
+        "ci95_high_pct": 100.0,
+        "half_width_pct": 13.88
+      },
+      "INVALID_POSITION": {
+        "k": 0,
+        "n": 12,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 24.25,
+        "half_width_pct": 12.12
+      },
+      "MOTOR_COMMUTATION": {
+        "k": 86,
+        "n": 89,
+        "rate_pct": 96.63,
+        "ci95_low_pct": 90.55,
+        "ci95_high_pct": 98.85,
+        "half_width_pct": 4.15
+      },
+      "WOBBLING_STATION": {
+        "k": 17,
+        "n": 37,
+        "rate_pct": 45.95,
+        "ci95_low_pct": 31.04,
+        "ci95_high_pct": 61.62,
+        "half_width_pct": 15.29
+      },
+      "NORMAL_OPERATION": {
+        "k": 2,
+        "n": 419,
+        "rate_pct": 0.48,
+        "ci95_low_pct": 0.13,
+        "ci95_high_pct": 1.72,
+        "half_width_pct": 0.8
+      }
+    }
+  },
+  "separation": {
+    "normal_test_mean_linear_aq": 77.47,
+    "anomalous_test_mean_linear_aq": 62.1,
+    "linear_gap_normal_minus_anomalous": 15.36,
+    "normal_test_mean_adjusted_aq": 77.46,
+    "anomalous_test_mean_adjusted_aq": 55.45,
+    "adjusted_gap_normal_minus_anomalous": 22.02,
+    "gap_increase_from_safeguard": 6.65
+  },
+  "hypothesis": {
+    "test_anomalous_cycles": 755,
+    "test_anomalous_bottleneck_triggered": 409,
+    "test_anomalous_bottleneck_by_weakest_dimension": {
+      "Containment": 312,
+      "Recovery": 97
+    },
+    "test_normal_cycles": 419,
+    "test_normal_bottleneck_triggered": 2,
+    "test_normal_bottleneck_by_weakest_dimension": {
+      "Containment": 1,
+      "Recovery": 1
+    },
+    "hidden_risk_catches_anomalous_cycles_linear_ge_70": 1,
+    "hidden_risk_catches_normal_cycles_linear_ge_70": 0,
+    "hidden_risk_examples": [
+      {
+        "sample": 707,
+        "category": "MOTOR_COMMUTATION",
+        "linear_aq": 70.12,
+        "bottleneck_adjusted_aq": 68.8,
+        "bottleneck_alert": "Containment (32.6/100)"
+      }
+    ],
+    "anomaly_categories_with_aggregate_bottleneck_triggered": 5,
+    "note_on_hidden_risk_ceiling": "With Failure detection (weight 18) and Collective learning (weight 16) honestly held at 50.0 (not observable), maximum possible Linear AQ is 83.00, so cycles with severe multi-dimension drops usually fall below Linear 70 already."
+  }
+}
