@@ -291,6 +291,110 @@ Engine-flight mean dimension scores: Failure detection 85.55, Containment 16.31,
 
 **What this does and does not show.** The studies show that the \`< 35\` safeguard behaves as designed on real public records from four different kinds of system, and that it surfaces single-dimension collapses a linear average hides. They do **not** validate the provisional weights, thresholds or proxy mappings, and they are not safety ratings.
 
+### 8.1 Why it matters
+
+Think of a car with great brakes and no steering. Its average can still look fine, but it is not safe to drive.
+
+Many AI and robot scores work like that. AQ Adjuster scores six skills. If any skill falls below 35, the **bottleneck safeguard** lowers the score and marks it as capped. One broken skill cannot hide inside a good average.
+
+**What the real tests showed**
+
+- On labelled drone flights, it fired on 22 of 23 engine failures (95.65%) and 0 of 10 flights with no fault. It caught only 5 of 13 control-surface faults, so it misses some.
+- It caught cases that looked healthy (plain average 70 or higher): 1 of 4 self-driving fleets (Cruise, 72.65 down to 60.67), 10 of 87 fleet-months, 1 drone flight, 2 of 18 multi-agent groups, and 377 of 1,567 single multi-agent runs.
+- Engine-failure drones scored 54.63 points below no-fault drones after adjustment, versus 43.30 on the plain average.
+
+**Why more tests help**
+
+A 95% confidence range shows where the true rate likely sits. Today it spans 79.01% to 99.23%, a half-width of 10.11 points. That is wide, because 23 flights is small.
+
+The table is a **projection**, not a new result. It assumes the rate stays near 95.65%.
+
+| Engine-failure flights tested | Projected 95% half-width |
+|---|---|
+| 23 (today) | ±10.11 points |
+| 50 | ±6.35 points |
+| 100 | ±4.27 points |
+| 250 | ±2.60 points |
+| 500 | ±1.81 points |
+| 1,000 | ±1.27 points |
+
+If the rate stays the same, 1 more engine-failure flight brings the half-width under 10 points, and 53 more bring it under 5. More tests could also show if each kind of system needs its own warning line, and prepare AQ Adjuster for stricter, certification-style checks later. Today it is still exploratory, not a safety certificate.
+
+### 8.2 Benefit in numbers
+
+All numbers below are produced by `python3 aq_benefit_metrics.py` from the committed files in `examples/` and stored in `examples/benefit_metrics.json`. `tests/test_benefit_metrics.py` checks that the script rebuilds that file exactly.
+
+**Hidden-risk catches.** A hidden-risk catch is a unit whose plain average (Linear AQ) was 70 or higher, but which had one skill below 35, so the safeguard capped it.
+
+| Group | Units | Hidden-risk catches (Linear ≥ 70, capped) | Average drop | Largest drop |
+|---|---|---|---|---|
+| Self-driving: fleets | 4 | 1 | 11.98 | 11.98 |
+| Self-driving: fleet-months | 87 | 10 | 8.14 | 19.15 |
+| Drones: all scored ALFA flights | 46 | 1 | 4.21 | 4.21 |
+| Multi-agent AI: trace collections | 18 | 2 | 2.84 | 4.58 |
+| Multi-agent AI: frameworks | 7 | 0 | — | — |
+| Multi-agent AI: distinct traces scored one by one | 1567 | 377 | 14.19 | 19.25 |
+| Latin Hypercube synthetic sample (1,000 points, seed 42) | 1000 | 21 | 6.64 | 16.66 |
+
+The Latin Hypercube row is a synthetic formula sample, not real-world data. In the live LLM logs, qwen2.5:0.5b was capped (Linear 67.22, Adjusted 58.97, Containment 20.0) but its Linear AQ was below 70, so it is not a hidden-risk catch; qwen2.5:1.5b was not capped (83.58).
+
+**Detection and false alarms, where the data has labels.**
+
+| Labelled group | Safeguard fired | Rate | Wilson 95% range | Half-width |
+|---|---|---|---|---|
+| Drones: engine-failure flights (detection) | 22 of 23 | 95.65% | 79.01% to 99.23% | ±10.11 |
+| Drones: control-surface fault flights (detection) | 5 of 13 | 38.46% | 17.71% to 64.48% | ±23.38 |
+| Drones: all fault flights (detection) | 27 of 36 | 75.00% | 58.93% to 86.25% | ±13.66 |
+| Drones: no-fault flights (false alarms) | 0 of 10 | 0.00% | 0.00% to 27.75% | ±13.88 |
+| Multi-agent: traces with a flagged failure (detection) | 866 of 1166 | 74.27% | 71.69% to 76.70% | ±2.51 |
+| Multi-agent: clean traces (false alarms) | 0 of 401 | 0.00% | 0.00% to 0.95% | ±0.47 |
+
+The drone labels are the ALFA fault records, which are independent of AQ. With only 10 to 36 flights per group, the drone ranges are wide: for example, 0 false alarms in 10 no-fault flights still leaves a 95% range up to 27.75%. The multi-agent check uses the same MAST labels that build the AQ scores, so it is a consistency check, not an independent test; a clean trace has no flagged failure, so every skill scores 100. The self-driving filings have no separate fault label, so no detection rate is computed for them.
+
+**Separation between faulty and healthy groups.**
+
+| Comparison | Fault group mean Adjusted AQ | Reference mean Adjusted AQ | Adjusted gap | Linear gap | Gap added by safeguard |
+|---|---|---|---|---|---|
+| Drones: engine failure vs no fault | 38.50 | 93.13 | 54.63 | 43.30 | +11.33 |
+| Drones: control-surface faults vs no fault | 72.86 | 93.13 | 20.27 | 16.21 | +4.06 |
+| Drones: all fault flights vs no fault | 50.91 | 93.13 | 42.22 | 33.51 | +8.71 |
+| Multi-agent AI: traces with a flagged failure vs clean traces | 56.23 | 100.00 | 43.77 | 31.31 | +12.46 |
+
+**More tests: projection of the 95% confidence half-width.** This is a **projection, not a measured result**. It assumes each rate stays at the value observed today. Half-width means half the width of the Wilson 95% range, in percentage points.
+
+| Cases tested (n) | Engine-failure detection (22 of 23) | Control-surface detection (5 of 13) | All-fault detection (27 of 36) |
+|---|---|---|---|
+| 13 (today: control-surface) | — | ±23.38 | — |
+| 23 (today: engine-failure) | ±10.11 | ±18.48 | ±16.77 |
+| 36 (today: all-fault) | — | — | ±13.66 |
+| 50 | ±6.35 | ±13.02 | ±11.70 |
+| 100 | ±4.27 | ±9.37 | ±8.38 |
+| 250 | ±2.60 | ±5.99 | ±5.34 |
+| 500 | ±1.81 | ±4.25 | ±3.79 |
+| 1000 | ±1.27 | ±3.01 | ±2.68 |
+
+| Rate | Cases needed for half-width under 10 points | Cases needed for half-width under 5 points |
+|---|---|---|
+| Drones: engine-failure detection (22 of 23 today) | 24 (1 more) | 76 (53 more) |
+| Drones: control-surface detection (5 of 13 today) | 88 (75 more) | 361 (348 more) |
+| Drones: all-fault detection (27 of 36 today) | 70 (34 more) | 286 (250 more) |
+
+**Which skill broke first.**
+
+| Domain | Units | Below-35 alerts | Most common alert dimension | All alert dimensions |
+|---|---|---|---|---|
+| Self-driving fleets | 4 | 2 | Containment | Containment 2 |
+| Self-driving fleet-months | 87 | 53 | Containment | Containment 31, Recovery 15, Collective learning 5, Diversity & independence 2 |
+| Drones: engine-failure flights | 23 | 22 | Containment | Containment 20, Diversity & independence 1, Recovery 1 |
+| Drones: all fault flights | 36 | 27 | Containment | Containment 22, Diversity & independence 2, Collective learning 1, Failure detection 1, Recovery 1 |
+| Multi-agent AI collections | 18 | 7 | Collective learning | Collective learning 5, Useful function 2 |
+| Multi-agent AI traces | 1567 | 866 | Collective learning | Collective learning 464, Failure detection 226, Useful function 122, Recovery 45, Containment 7, Diversity & independence 2 |
+| Live LLM runs | 2 | 1 | Containment | Containment 1 |
+
+Physical systems (self-driving fleet-months and drone engine failures) most often tripped on Containment. Multi-agent AI most often tripped on Collective learning.
+
+> These benefit metrics are exploratory. AQ Adjuster v1.0 is not an official safety rating or certification.
+
 ## 9. Reproducibility and Provenance
 
 Run everything with:

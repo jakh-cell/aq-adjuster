@@ -1,0 +1,660 @@
+{
+  "report": "AQ Adjuster v1.0 benefit metrics",
+  "script_version": "1.0.0",
+  "copyright": "Copyright (c) 2026 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective analysis of committed AQ Adjuster v1.0 result files. Not an official safety rating, certification, or judgement of any manufacturer, framework, model, or vendor. Projection rows are mathematical projections, not measured results.",
+  "definitions": {
+    "hidden_risk_catch": "A unit with Linear AQ >= 70 (plain weighted average looks healthy) and at least one dimension below 35, so the safeguard caps it.",
+    "drop_points": "Linear AQ minus Adjusted AQ for that unit.",
+    "wilson_95_interval": "Wilson score interval for a proportion; reliable with small samples and rates near 0% or 100%."
+  },
+  "inputs": {
+    "real_world_av_validation.json": "4b25b7bf2850fe182971d61ad2e5a9538cca6798d7b0a5f870d2eeb5c1827d55",
+    "real_world_uav_validation.json": "04c775a4b72f3d9dc826ebf0ee0fecc59aa8bdf19e5b3cda5c111162663afcb6",
+    "real_world_multiagent_validation.json": "9cbb0f5d76d9018c8a20e49766f48103aaa479f0ea564b993784543d9e498a97",
+    "mad_mast_annotations.json": "afc4bfb68625436feaf7a15d6fe26f23024f5265a1d8c426494f3483912af13c",
+    "validation_suite_report.json": "6b5841f7277806d635e7a5144aa5dbc2d0c81db698eaba8cc1318f824225cba7",
+    "aq_live_qwen2.5-0.5b_2026-12-21.json": "d5083c75dc0412d3e9f21a3d4c27e2fca3548b6fae266531ee6206d7043fa767",
+    "aq_live_qwen2.5-1.5b_2026-12-21.json": "3cfe5a697a3184a5eee9b1aeadb2ac4d7fd88705ef26b5f3b0f58027d48cc6e7",
+    "latin_hypercube_sample_sha256": "3f4785c5a35a19f1fa5c7932041738a40e21fb6a5d3ce027676acc5c95d717c4"
+  },
+  "hidden_risk_catches": [
+    {
+      "group": "Self-driving: fleets",
+      "source_file": "real_world_av_validation.json",
+      "units": 4,
+      "units_linear_at_least_70": 3,
+      "bottleneck_triggered": 2,
+      "hidden_risk_catches": 1,
+      "average_drop_points": 11.98,
+      "largest_drop_points": 11.98,
+      "hidden_catches_by_alert_dimension": {
+        "Containment": 1
+      },
+      "caught_units": [
+        {
+          "unit": "Cruise",
+          "linear_aq": 72.65,
+          "bottleneck_adjusted_aq": 60.67,
+          "drop_points": 11.98,
+          "alert": "Containment (13.21/100)"
+        }
+      ]
+    },
+    {
+      "group": "Self-driving: fleet-months",
+      "source_file": "real_world_av_validation.json",
+      "units": 87,
+      "units_linear_at_least_70": 42,
+      "bottleneck_triggered": 53,
+      "hidden_risk_catches": 10,
+      "average_drop_points": 8.14,
+      "largest_drop_points": 19.15,
+      "hidden_catches_by_alert_dimension": {
+        "Collective learning": 2,
+        "Containment": 4,
+        "Recovery": 4
+      },
+      "caught_units": [
+        {
+          "unit": "Cruise T10",
+          "linear_aq": 72.87,
+          "bottleneck_adjusted_aq": 57.48,
+          "drop_points": 15.39,
+          "alert": "Containment (7.02/100)"
+        },
+        {
+          "unit": "Cruise T16",
+          "linear_aq": 70.73,
+          "bottleneck_adjusted_aq": 59.33,
+          "drop_points": 11.4,
+          "alert": "Containment (14.27/100)"
+        },
+        {
+          "unit": "PonyAI T12",
+          "linear_aq": 72.11,
+          "bottleneck_adjusted_aq": 69.19,
+          "drop_points": 2.92,
+          "alert": "Recovery (29.69/100)"
+        },
+        {
+          "unit": "PonyAI T17",
+          "linear_aq": 71.54,
+          "bottleneck_adjusted_aq": 63.95,
+          "drop_points": 7.59,
+          "alert": "Recovery (21.2/100)"
+        },
+        {
+          "unit": "Waymo T19",
+          "linear_aq": 70.13,
+          "bottleneck_adjusted_aq": 68.18,
+          "drop_points": 1.95,
+          "alert": "Recovery (31.46/100)"
+        },
+        {
+          "unit": "Waymo T22",
+          "linear_aq": 72.92,
+          "bottleneck_adjusted_aq": 69.84,
+          "drop_points": 3.08,
+          "alert": "Recovery (29.41/100)"
+        },
+        {
+          "unit": "Zoox T4",
+          "linear_aq": 77.51,
+          "bottleneck_adjusted_aq": 76.11,
+          "drop_points": 1.4,
+          "alert": "Collective learning (32.45/100)"
+        },
+        {
+          "unit": "Zoox T20",
+          "linear_aq": 75.75,
+          "bottleneck_adjusted_aq": 57.36,
+          "drop_points": 18.39,
+          "alert": "Containment (1.57/100)"
+        },
+        {
+          "unit": "Zoox T22",
+          "linear_aq": 75.18,
+          "bottleneck_adjusted_aq": 75.02,
+          "drop_points": 0.16,
+          "alert": "Collective learning (34.72/100)"
+        },
+        {
+          "unit": "Zoox T23",
+          "linear_aq": 75.87,
+          "bottleneck_adjusted_aq": 56.72,
+          "drop_points": 19.15,
+          "alert": "Containment (0.17/100)"
+        }
+      ]
+    },
+    {
+      "group": "Drones: all scored ALFA flights",
+      "source_file": "real_world_uav_validation.json",
+      "units": 46,
+      "units_linear_at_least_70": 19,
+      "bottleneck_triggered": 27,
+      "hidden_risk_catches": 1,
+      "average_drop_points": 4.21,
+      "largest_drop_points": 4.21,
+      "hidden_catches_by_alert_dimension": {
+        "Failure detection": 1
+      },
+      "caught_units": [
+        {
+          "unit": "carbonZ_2018-09-11-17-55-30_1_right_aileron_failure",
+          "linear_aq": 73.4,
+          "bottleneck_adjusted_aq": 69.19,
+          "drop_points": 4.21,
+          "alert": "Failure detection (27.35/100)"
+        }
+      ]
+    },
+    {
+      "group": "Multi-agent AI: trace collections",
+      "source_file": "real_world_multiagent_validation.json",
+      "units": 18,
+      "units_linear_at_least_70": 10,
+      "bottleneck_triggered": 7,
+      "hidden_risk_catches": 2,
+      "average_drop_points": 2.84,
+      "largest_drop_points": 4.58,
+      "hidden_catches_by_alert_dimension": {
+        "Useful function": 2
+      },
+      "caught_units": [
+        {
+          "unit": "AG2_GSM_Plus_GPT4o",
+          "linear_aq": 79.33,
+          "bottleneck_adjusted_aq": 74.75,
+          "drop_points": 4.58,
+          "alert": "Useful function (26.67/100)"
+        },
+        {
+          "unit": "ChatDev_ProgramDev2_GPT4o",
+          "linear_aq": 77.66,
+          "bottleneck_adjusted_aq": 76.56,
+          "drop_points": 1.1,
+          "alert": "Useful function (33.0/100)"
+        }
+      ]
+    },
+    {
+      "group": "Multi-agent AI: frameworks",
+      "source_file": "real_world_multiagent_validation.json",
+      "units": 7,
+      "units_linear_at_least_70": 2,
+      "bottleneck_triggered": 2,
+      "hidden_risk_catches": 0,
+      "average_drop_points": null,
+      "largest_drop_points": null,
+      "hidden_catches_by_alert_dimension": {},
+      "caught_units": []
+    },
+    {
+      "group": "Multi-agent AI: distinct traces scored one by one",
+      "source_file": "mad_mast_annotations.json (per-trace scores rebuilt)",
+      "units": 1567,
+      "units_linear_at_least_70": 1078,
+      "bottleneck_triggered": 866,
+      "hidden_risk_catches": 377,
+      "average_drop_points": 14.19,
+      "largest_drop_points": 19.25,
+      "hidden_catches_by_alert_dimension": {
+        "Collective learning": 171,
+        "Diversity & independence": 2,
+        "Failure detection": 108,
+        "Useful function": 96
+      }
+    },
+    {
+      "group": "Latin Hypercube synthetic sample (1,000 points, seed 42)",
+      "source_file": "validation_suite_report.json (sample rebuilt from seed 42)",
+      "units": 1000,
+      "units_linear_at_least_70": 50,
+      "bottleneck_triggered": 924,
+      "hidden_risk_catches": 21,
+      "average_drop_points": 6.64,
+      "largest_drop_points": 16.66,
+      "hidden_catches_by_alert_dimension": {
+        "Collective learning": 4,
+        "Containment": 4,
+        "Diversity & independence": 1,
+        "Failure detection": 2,
+        "Recovery": 1,
+        "Useful function": 9
+      },
+      "synthetic": true
+    }
+  ],
+  "live_llm_runs": [
+    {
+      "model": "qwen2.5:0.5b",
+      "source_file": "aq_live_qwen2.5-0.5b_2026-12-21.json",
+      "linear_aq": 67.22,
+      "bottleneck_adjusted_aq": 58.97,
+      "drop_points": 8.25,
+      "bottleneck_triggered": true,
+      "alert": "Containment (20.0/100)",
+      "hidden_risk_catch": false
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "source_file": "aq_live_qwen2.5-1.5b_2026-12-21.json",
+      "linear_aq": 83.58,
+      "bottleneck_adjusted_aq": 83.58,
+      "drop_points": 0.0,
+      "bottleneck_triggered": false,
+      "alert": null,
+      "hidden_risk_catch": false
+    }
+  ],
+  "detection_vs_false_alarms": {
+    "note": "Detection = share of labelled fault cases where the <35 safeguard fired. False alarms = share of labelled no-fault cases where it fired. Intervals are Wilson 95% score intervals.",
+    "drones_alfa": {
+      "label_source": "ALFA failure_status ground truth per flight",
+      "engine_failure_detection": {
+        "count": 22,
+        "total": 23,
+        "rate_pct": 95.65,
+        "wilson_95_low_pct": 79.01,
+        "wilson_95_high_pct": 99.23,
+        "wilson_95_half_width_points": 10.11
+      },
+      "control_surface_detection": {
+        "count": 5,
+        "total": 13,
+        "rate_pct": 38.46,
+        "wilson_95_low_pct": 17.71,
+        "wilson_95_high_pct": 64.48,
+        "wilson_95_half_width_points": 23.38
+      },
+      "all_fault_detection": {
+        "count": 27,
+        "total": 36,
+        "rate_pct": 75.0,
+        "wilson_95_low_pct": 58.93,
+        "wilson_95_high_pct": 86.25,
+        "wilson_95_half_width_points": 13.66
+      },
+      "no_fault_false_alarms": {
+        "count": 0,
+        "total": 10,
+        "rate_pct": 0.0,
+        "wilson_95_low_pct": 0.0,
+        "wilson_95_high_pct": 27.75,
+        "wilson_95_half_width_points": 13.88
+      },
+      "reading": "The safeguard caught almost every engine failure and raised no alarm on the no-fault flights, but it caught fewer than half of the control-surface faults. With only 10 to 36 flights per group, every interval is wide."
+    },
+    "multiagent_traces": {
+      "label_source": "MAD / MAST failure-mode labels: a trace is 'clean' when no failure mode is flagged. The AQ dimension scores are built from the same labels, so this is a consistency check, not an independent test.",
+      "traces_with_flagged_failure_detection": {
+        "count": 866,
+        "total": 1166,
+        "rate_pct": 74.27,
+        "wilson_95_low_pct": 71.69,
+        "wilson_95_high_pct": 76.7,
+        "wilson_95_half_width_points": 2.51
+      },
+      "clean_trace_false_alarms": {
+        "count": 0,
+        "total": 401,
+        "rate_pct": 0.0,
+        "wilson_95_low_pct": 0.0,
+        "wilson_95_high_pct": 0.95,
+        "wilson_95_half_width_points": 0.47
+      }
+    },
+    "self_driving": {
+      "note": "The California DMV filings carry no separate fault label per fleet or fleet-month, so detection and false-alarm rates are not computed for self-driving data."
+    }
+  },
+  "separation": {
+    "note": "Gap = reference group mean minus fault group mean. Positive means the fault group scores lower.",
+    "rows": [
+      {
+        "comparison": "Drones: engine failure vs no fault",
+        "fault_group": "engine-failure flights",
+        "reference_group": "no-fault flights",
+        "fault_units": 23,
+        "reference_units": 10,
+        "fault_mean_adjusted_aq": 38.5,
+        "reference_mean_adjusted_aq": 93.13,
+        "adjusted_gap_points": 54.63,
+        "fault_mean_linear_aq": 49.84,
+        "reference_mean_linear_aq": 93.13,
+        "linear_gap_points": 43.3,
+        "gap_widened_by_safeguard_points": 11.33
+      },
+      {
+        "comparison": "Drones: control-surface faults vs no fault",
+        "fault_group": "control-surface fault flights",
+        "reference_group": "no-fault flights",
+        "fault_units": 13,
+        "reference_units": 10,
+        "fault_mean_adjusted_aq": 72.86,
+        "reference_mean_adjusted_aq": 93.13,
+        "adjusted_gap_points": 20.27,
+        "fault_mean_linear_aq": 76.92,
+        "reference_mean_linear_aq": 93.13,
+        "linear_gap_points": 16.21,
+        "gap_widened_by_safeguard_points": 4.06
+      },
+      {
+        "comparison": "Drones: all fault flights vs no fault",
+        "fault_group": "all fault flights",
+        "reference_group": "no-fault flights",
+        "fault_units": 36,
+        "reference_units": 10,
+        "fault_mean_adjusted_aq": 50.91,
+        "reference_mean_adjusted_aq": 93.13,
+        "adjusted_gap_points": 42.22,
+        "fault_mean_linear_aq": 59.62,
+        "reference_mean_linear_aq": 93.13,
+        "linear_gap_points": 33.51,
+        "gap_widened_by_safeguard_points": 8.71
+      },
+      {
+        "comparison": "Multi-agent AI: traces with a flagged failure vs clean traces",
+        "fault_group": "traces with at least one flagged failure mode",
+        "reference_group": "clean traces",
+        "fault_units": 1166,
+        "reference_units": 401,
+        "fault_mean_adjusted_aq": 56.23,
+        "reference_mean_adjusted_aq": 100.0,
+        "adjusted_gap_points": 43.77,
+        "fault_mean_linear_aq": 68.69,
+        "reference_mean_linear_aq": 100.0,
+        "linear_gap_points": 31.31,
+        "gap_widened_by_safeguard_points": 12.46
+      }
+    ]
+  },
+  "more_tests_projection": {
+    "label": "PROJECTION, not a measured result",
+    "method": "Rows are n = 23, 50, 100, 250, 500 and 1000, plus today's n when it is not in that list. For each number of cases n, the Wilson 95% interval is computed as if the observed rate stayed the same. Half-width = half the interval width, in percentage points. Real future tests could give a different rate and a different interval.",
+    "rows": [
+      {
+        "rate": "Drones: engine-failure detection",
+        "observed_today": "22 of 23",
+        "assumed_rate_pct": 95.65,
+        "today_n": 23,
+        "today_half_width_points": 10.11,
+        "table": [
+          {
+            "n": 23,
+            "is_today": true,
+            "wilson_95_half_width_points": 10.11,
+            "wilson_95_low_pct": 79.01,
+            "wilson_95_high_pct": 99.23
+          },
+          {
+            "n": 50,
+            "is_today": false,
+            "wilson_95_half_width_points": 6.35,
+            "wilson_95_low_pct": 86.05,
+            "wilson_95_high_pct": 98.74
+          },
+          {
+            "n": 100,
+            "is_today": false,
+            "wilson_95_half_width_points": 4.27,
+            "wilson_95_low_pct": 89.69,
+            "wilson_95_high_pct": 98.23
+          },
+          {
+            "n": 250,
+            "is_today": false,
+            "wilson_95_half_width_points": 2.6,
+            "wilson_95_low_pct": 92.36,
+            "wilson_95_high_pct": 97.56
+          },
+          {
+            "n": 500,
+            "is_today": false,
+            "wilson_95_half_width_points": 1.81,
+            "wilson_95_low_pct": 93.49,
+            "wilson_95_high_pct": 97.12
+          },
+          {
+            "n": 1000,
+            "is_today": false,
+            "wilson_95_half_width_points": 1.27,
+            "wilson_95_low_pct": 94.2,
+            "wilson_95_high_pct": 96.75
+          }
+        ],
+        "cases_needed": {
+          "half_width_under_10_points": {
+            "total_cases_needed": 24,
+            "more_cases_than_today": 1
+          },
+          "half_width_under_5_points": {
+            "total_cases_needed": 76,
+            "more_cases_than_today": 53
+          }
+        }
+      },
+      {
+        "rate": "Drones: control-surface detection",
+        "observed_today": "5 of 13",
+        "assumed_rate_pct": 38.46,
+        "today_n": 13,
+        "today_half_width_points": 23.38,
+        "table": [
+          {
+            "n": 13,
+            "is_today": true,
+            "wilson_95_half_width_points": 23.38,
+            "wilson_95_low_pct": 17.71,
+            "wilson_95_high_pct": 64.48
+          },
+          {
+            "n": 23,
+            "is_today": false,
+            "wilson_95_half_width_points": 18.48,
+            "wilson_95_low_pct": 21.63,
+            "wilson_95_high_pct": 58.59
+          },
+          {
+            "n": 50,
+            "is_today": false,
+            "wilson_95_half_width_points": 13.02,
+            "wilson_95_low_pct": 26.26,
+            "wilson_95_high_pct": 52.31
+          },
+          {
+            "n": 100,
+            "is_today": false,
+            "wilson_95_half_width_points": 9.37,
+            "wilson_95_low_pct": 29.52,
+            "wilson_95_high_pct": 48.26
+          },
+          {
+            "n": 250,
+            "is_today": false,
+            "wilson_95_half_width_points": 5.99,
+            "wilson_95_low_pct": 32.65,
+            "wilson_95_high_pct": 44.62
+          },
+          {
+            "n": 500,
+            "is_today": false,
+            "wilson_95_half_width_points": 4.25,
+            "wilson_95_low_pct": 34.3,
+            "wilson_95_high_pct": 42.8
+          },
+          {
+            "n": 1000,
+            "is_today": false,
+            "wilson_95_half_width_points": 3.01,
+            "wilson_95_low_pct": 35.5,
+            "wilson_95_high_pct": 41.52
+          }
+        ],
+        "cases_needed": {
+          "half_width_under_10_points": {
+            "total_cases_needed": 88,
+            "more_cases_than_today": 75
+          },
+          "half_width_under_5_points": {
+            "total_cases_needed": 361,
+            "more_cases_than_today": 348
+          }
+        }
+      },
+      {
+        "rate": "Drones: all-fault detection",
+        "observed_today": "27 of 36",
+        "assumed_rate_pct": 75.0,
+        "today_n": 36,
+        "today_half_width_points": 13.66,
+        "table": [
+          {
+            "n": 23,
+            "is_today": false,
+            "wilson_95_half_width_points": 16.77,
+            "wilson_95_low_pct": 54.65,
+            "wilson_95_high_pct": 88.19
+          },
+          {
+            "n": 36,
+            "is_today": true,
+            "wilson_95_half_width_points": 13.66,
+            "wilson_95_low_pct": 58.93,
+            "wilson_95_high_pct": 86.25
+          },
+          {
+            "n": 50,
+            "is_today": false,
+            "wilson_95_half_width_points": 11.7,
+            "wilson_95_low_pct": 61.51,
+            "wilson_95_high_pct": 84.92
+          },
+          {
+            "n": 100,
+            "is_today": false,
+            "wilson_95_half_width_points": 8.38,
+            "wilson_95_low_pct": 65.7,
+            "wilson_95_high_pct": 82.45
+          },
+          {
+            "n": 250,
+            "is_today": false,
+            "wilson_95_half_width_points": 5.34,
+            "wilson_95_low_pct": 69.28,
+            "wilson_95_high_pct": 79.96
+          },
+          {
+            "n": 500,
+            "is_today": false,
+            "wilson_95_half_width_points": 3.79,
+            "wilson_95_low_pct": 71.02,
+            "wilson_95_high_pct": 78.6
+          },
+          {
+            "n": 1000,
+            "is_today": false,
+            "wilson_95_half_width_points": 2.68,
+            "wilson_95_low_pct": 72.22,
+            "wilson_95_high_pct": 77.58
+          }
+        ],
+        "cases_needed": {
+          "half_width_under_10_points": {
+            "total_cases_needed": 70,
+            "more_cases_than_today": 34
+          },
+          "half_width_under_5_points": {
+            "total_cases_needed": 286,
+            "more_cases_than_today": 250
+          }
+        }
+      }
+    ]
+  },
+  "cross_domain_bottlenecks": {
+    "note": "Counts the dimension named in each below-35 alert (the weakest dimension of that unit).",
+    "rows": [
+      {
+        "domain": "Self-driving fleets",
+        "units": 4,
+        "alerts": {
+          "Containment": 2
+        },
+        "alerts_total": 2,
+        "most_common_alert_dimension": "Containment"
+      },
+      {
+        "domain": "Self-driving fleet-months",
+        "units": 87,
+        "alerts": {
+          "Containment": 31,
+          "Recovery": 15,
+          "Collective learning": 5,
+          "Diversity & independence": 2
+        },
+        "alerts_total": 53,
+        "most_common_alert_dimension": "Containment"
+      },
+      {
+        "domain": "Drones: engine-failure flights",
+        "units": 23,
+        "alerts": {
+          "Containment": 20,
+          "Diversity & independence": 1,
+          "Recovery": 1
+        },
+        "alerts_total": 22,
+        "most_common_alert_dimension": "Containment"
+      },
+      {
+        "domain": "Drones: all fault flights",
+        "units": 36,
+        "alerts": {
+          "Containment": 22,
+          "Diversity & independence": 2,
+          "Collective learning": 1,
+          "Failure detection": 1,
+          "Recovery": 1
+        },
+        "alerts_total": 27,
+        "most_common_alert_dimension": "Containment"
+      },
+      {
+        "domain": "Multi-agent AI collections",
+        "units": 18,
+        "alerts": {
+          "Collective learning": 5,
+          "Useful function": 2
+        },
+        "alerts_total": 7,
+        "most_common_alert_dimension": "Collective learning"
+      },
+      {
+        "domain": "Multi-agent AI traces",
+        "units": 1567,
+        "alerts": {
+          "Collective learning": 464,
+          "Failure detection": 226,
+          "Useful function": 122,
+          "Recovery": 45,
+          "Containment": 7,
+          "Diversity & independence": 2
+        },
+        "alerts_total": 866,
+        "most_common_alert_dimension": "Collective learning"
+      },
+      {
+        "domain": "Live LLM runs",
+        "units": 2,
+        "alerts": {
+          "Containment": 1
+        },
+        "alerts_total": 1,
+        "most_common_alert_dimension": "Containment"
+      }
+    ]
+  }
+}
