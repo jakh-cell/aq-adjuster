@@ -551,7 +551,39 @@ Physical failures, such as moving, dropping, crashing or worn joints, mostly bre
 - The weights, the threshold of 35 and the penalty are provisional and not calibrated.
 - Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
 
-The repository test suite now has **217 unit tests** (`python3 -m unittest discover -s tests`).
+The repository test suite now has **226 unit tests** (`python3 -m unittest discover -s tests`).
+
+## Head-to-head: AQ vs simpler scores
+
+To test what the AQ formula actually adds, we ran a fair head-to-head contest on every committed dataset that has both faulty and healthy units (`python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary`). No new data was downloaded.
+
+**The five rules compared (lower score = riskier):**
+1. **AQ Adjusted (v1.0)** — the official formula (v1.0 weights + `< 35` safeguard).
+2. **Plain average (v1.0)** — same weights, no safeguard.
+3. **Equal-weight average** — all six skills weighted 1/6.
+4. **AQ Adjusted (equal weights)** — equal weights + `< 35` safeguard (separates the safeguard from the weights).
+5. **Lowest skill only** — just the single weakest skill.
+6. **1,000 random weight sets** — Dirichlet(1,…,1) linear averages, fixed seed.
+
+**ROC AUC (1.00 = perfect split, 0.50 = coin flip; 95% bootstrap CI in brackets):**
+
+| Dataset (faulty / healthy) | AQ Adjusted (v1.0) | Plain avg (v1.0) | Equal-wt avg | AQ Adj (eq wt) | Lowest skill | AQ vs Plain (Δ AUC) | AQ vs 1,000 random |
+|---|---|---|---|---|---|---|---|
+| **voraus-AD robot arm** (755 / 419) | **0.9014** [0.885–0.917] | 0.9007 [0.884–0.917] | 0.8918 [0.874–0.909] | 0.8929 [0.875–0.910] | 0.8269 [0.810–0.845] | **+0.0008** (sig.) | **90.4th pct** (beats 904) |
+| **CMU ALFA drones** (36 / 10) | **0.9500** [0.883–0.992] | 0.9500 [0.883–0.992] | 0.9611 [0.903–1.000] | 0.9611 [0.903–1.000] | 0.9361 [0.856–0.989] | 0.0000 (tie) | 42.2nd pct (beats 400, 43 ties) |
+| **NASA SMAP/MSL** (105 / 105) | **0.7169** [0.654–0.778] | 0.7157 [0.653–0.776] | 0.7176 [0.655–0.778] | 0.7181 [0.655–0.779] | 0.6533 [0.602–0.705] | +0.0012 (n.s.) | 45.7th pct (beats 454, 5 ties) |
+| **DROID lab-months** (30 high / 19 low) | 0.7228 [0.561–0.860] | **0.8421** [0.723–0.935] | **0.8833** [0.777–0.961] | 0.7667 [0.611–0.897] | 0.5719 [0.393–0.747] | **−0.1193** (loss) | 29.0th pct (beats 289, 2 ties) |
+| *MAD/MAST multi-agent* (1,166 / 401)* | *1.0000* | *1.0000* | *1.0000* | *1.0000* | *1.0000* | *0.0000 (tie)* | *50.0th pct (all 1,000 tie)* |
+
+*\*MAD/MAST is a consistency check only: the six dimension scores come directly from the 14 failure labels, so every positive-weight rule ties at 1.0000.*
+
+**What this shows in plain words**
+
+- **AQ beats "lowest skill only" on all 4 independent datasets** (3 of 4 statistically significant: voraus-AD +0.0745, NASA +0.0636, DROID +0.1509; drones +0.0139). Looking at only one skill throws away too much information.
+- **Against a plain average, the safeguard helps most at low false alarms on physical fault data.** On voraus-AD, AQ wins overall (+0.0008, 95% CI excludes zero) and raises fault detection at 1% false alarms from **50.60% to 54.04%**. On NASA, it raises detection at 5% false alarms from **24.76% to 28.57%**. On drones, both tie at 0.9500 AUC.
+- **AQ loses clearly on DROID lab-months (−0.1193 AUC; Spearman ρ −0.3841 vs −0.5425 across all 76 lab-months; −0.5989 vs −0.6264 across 13 labs).** Why: 9 of 19 low-failure months had only 1 human collector, which tripped Diversity & independence below 35 (47.4% false alarms) even when the robot rarely failed.
+- **The v1.0 weights are still provisional.** AQ beats 90.4% of random weight sets on voraus-AD, sits near the middle on drones (42.2%) and NASA (45.7%), and falls below median on DROID (29.0%). Equal weights slightly beat v1.0 weights on drones, NASA and DROID.
+- **Limits:** Neutral-50 placeholder scores (2 skills in voraus-AD and NASA, 1 in DROID) make weights on those skills affect score level but not ranking. Standardizing the mean gap (Cohen's *d*) shows that while the safeguard widens the raw score gap, it also increases spread inside the faulty group (mean *d* across the 4 independent sets: 1.24 for AQ Adjusted vs 1.46 for Plain average).
 
 ## Fifth evidence type: AI assistant self-test (self-tested, not independent)
 

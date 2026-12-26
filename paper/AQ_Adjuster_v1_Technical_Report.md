@@ -411,13 +411,31 @@ Physical systems (self-driving fleet-months and drone engine failures) most ofte
 
 > These benefit metrics are exploratory. AQ Adjuster v1.0 is not an official safety rating or certification.
 
+### 8.3 Head-to-head comparison against simpler baselines
+
+To test what the bottleneck-adjusted formula adds beyond simpler scoring rules, `aq_head_to_head.py` compares **AQ Adjusted (v1.0)** against **Plain average (v1.0)**, **Equal-weight average**, **AQ Adjusted (equal weights)**, **Lowest skill only**, and **1,000 Dirichlet(1,…,1) random linear weightings** across all five committed datasets with both faulty and healthy units (`examples/head_to_head.json`, 2,000 stratified bootstrap resamples, fixed seeds).
+
+| Dataset (faulty / healthy) | AQ Adjusted | Plain avg | Equal-wt avg | AQ Adj (eq) | Lowest skill | Δ AUC (AQ − Plain) | AQ rank vs 1,000 random |
+|---|---|---|---|---|---|---|---|
+| voraus-AD (755 / 419) | **0.9014** | 0.9007 | 0.8918 | 0.8929 | 0.8269 | +0.0008 [0.0003, 0.0015] | 90.4th pct (beats 904) |
+| CMU ALFA UAV (36 / 10) | 0.9500 | 0.9500 | **0.9611** | **0.9611** | 0.9361 | 0.0000 [0.0000, 0.0000] | 42.2nd pct (beats 400, 43 ties) |
+| NASA SMAP/MSL (105 / 105) | 0.7169 | 0.7157 | 0.7176 | **0.7181** | 0.6533 | +0.0012 [0.0000, 0.0034] | 45.7th pct (beats 454, 5 ties) |
+| DROID lab-months (30 / 19) | 0.7228 | 0.8421 | **0.8833** | 0.7667 | 0.5719 | −0.1193 [−0.2123, −0.0439] | 29.0th pct (beats 289, 2 ties) |
+| MAD/MAST (1,166 / 401, consistency check) | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0.0000 (all tie) | 50.0th pct (all 1,000 tie) |
+
+**Honest findings:**
+- **AQ Adjusted beats Lowest skill only on all 4 independent datasets** (3 of 4 with 95% paired CI excluding zero: voraus-AD +0.0745, NASA +0.0636, DROID +0.1509; UAV +0.0139).
+- **Against Plain average**, AQ Adjusted wins on voraus-AD (+0.0008, significant; TPR at 1% FPR rises from 50.60% to 54.04%), edges ahead on NASA (+0.0012, non-significant; TPR at 5% FPR rises from 24.76% to 28.57%), ties on UAV (0.9500), and **loses clearly on DROID** (−0.1193 AUC; continuous Spearman ρ across 76 lab-months −0.3841 vs −0.5425, across 13 labs −0.5989 vs −0.6264) because single-collector months trip the Diversity & independence safeguard on low-failure months (9 of 19, 47.37%).
+- **Weight calibration:** Equal weights slightly outperform v1.0 weights on UAV, NASA and DROID, while v1.0 weights rank in the 90.4th percentile of random weights on voraus-AD. Neutral-50 placeholder dimensions (2 in voraus-AD and NASA, 1 in DROID) make weights on those dimensions rank-invariant. MAD/MAST is a consistency check only because scores derive from its labels.
+
 ## 9. Reproducibility and Provenance
 
 Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 217 tests
+python3 -m unittest discover -s tests -v          # 226 tests
+python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-0.5b_2026-12-21.json
 python3 aq_live_benchmark.py --verify examples/aq_live_qwen2.5-1.5b_2026-12-21.json
 python3 aq_validation_suite.py --out examples/validation_suite_report.json
@@ -426,7 +444,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 217 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 226 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|
