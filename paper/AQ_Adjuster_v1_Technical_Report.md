@@ -444,13 +444,26 @@ To confirm the two exploratory hints from Section 8.4 on fresh, never-before-use
 - **H1 (Equal weights vs v1.0): NOT CONFIRMED.** Equal weights won 3/3 fresh datasets (`0.9468`, `0.5701`, `0.7631`), but pooled macro-average ΔAUC was `+0.0028` `[−0.0014, +0.0069]` (CI includes zero). Under the secondary sensitivity check with H2 applied on C-MAPSS, pooled ΔAUC was `+0.0061` `[+0.0016, +0.0110]` (real but small). AQ v1.0 weights remain unchanged.
 - **Head-to-head replication:** AQ v1.0 beat `lowest_skill` on 2/3 fresh datasets (UCI Robot `0.9421` vs `0.9158`, C-MAPSS `0.7603` vs `0.5831`; lost on SKAB `0.5692` vs `0.6535`) and beat `plain_average` on 1/3 (UCI Robot `0.9421` vs `0.9395`; near-tie on SKAB; beat plain average on C-MAPSS once H2 is applied: `0.8110` vs `0.8096`).
 
+### 8.6 Round 3 validation: SWE-bench, SMD, slow-fault drift check, and v1.1 candidate on CWRU (Dec 26, 2026)
+
+Five additional public datasets were added in Round 3, bringing the public repository to **17 real-world datasets, 169,990 records analyzed** (77,509 scored units), and **274 passing unit tests**:
+
+1. **SWE-bench AI coding agents (`examples/real_world_swebench_validation.json`, commit `5eab3e1`).** Across 219 Lite and Verified submissions (92,700 task evaluations), **Diversity & independence** was the top breaking skill (49 of 93 alerts), flagging 16 agents with ≥50% overall resolve rate that collapsed on one major repository (e.g., `20241125_enginelabs`: 51.8% overall, 0% on `sphinx-doc/sphinx`). Across 33 agents matched from Lite to held-out Verified with zero fitting, AQ predicted held-out worst-repo collapse better than a plain average or raw solve rate (Spearman ρ 0.8586 vs 0.8278 and 0.8478; binary ROC AUC 0.8860 vs 0.8566), whereas raw Lite solve rate remained best for predicting overall Verified resolve rate (ρ 0.9903 vs 0.9477).
+2. **Server Machine Dataset — SMD (`examples/real_world_smd_validation.json`, commit `ccf7a0d`).** Across 28 production servers (327 outage segments vs 327 matched normal windows = 654 windows), AQ flagged 139/327 outages (42.51%) vs 19/327 normal windows (5.81%), with **Recovery** as the top breaking skill (77/139 alerts) and 12 hidden-risk catches (Linear AQ ≥ 70). Head-to-head ROC AUC tied the plain average (0.7944 vs 0.7943) and beat lowest-skill-only (0.6954). In-range outages were largely missed (2/109 vs 137/218 out-of-range).
+3. **Pre-registered slow-fault drift candidate (`calibration/PREREGISTRATION_SLOWFAULT.md`, commit `cbf863b`; `examples/slowfault_confirmation.json`, commit `39694bc`).** On the known NASA SMAP/MSL contextual-fault weakness (**S2**), the drift check was **CONFIRMED**: detection rose from 1/43 to 11/43 with 0/43 matched-normal false alarms and ROC AUC rose from 0.5370 to 0.7488 (+0.2117). On two fresh bearing datasets (**S1**: NASA IMS 228 windows, FEMTO/PRONOSTIA 486 windows), the check was **NOT CONFIRMED** (IMS ΔAUC −0.0017, FEMTO ΔAUC +0.0059, pooled +0.0021 [−0.0011, +0.0053]; FEMTO FAR +2.47 pp). The drift check remains an experimental candidate.
+4. **Pre-registered AQ v1.1 candidate (`diversity_setup_exempt`) on CWRU bearings (`calibration/PREREGISTRATION_V11.md`, commit `ab8a7de`; `aq_formula_v11.py`; `docs/V1_1_CANDIDATE.md`; `examples/real_world_v11_validation.json`, commit `3893f96`).** **CONFIRMED:** healthy false alarms dropped from 70/70 (100%) to 0/70 (0%) while maintaining 492/492 (100%) fault detection (ROC AUC 1.0000 for both; healthy-vs-faulty gap widened 43.66 → 62.91). Combined with NASA C-MAPSS, this provides two pre-registered confirmations; SWE-bench establishes the guardrail that Diversity must never be exempted when it reflects real system behavior. By owner decision on Dec 26, 2026, v1.1 remains a **candidate** pending further testing and v1.0 stays official.
+
+### 8.7 Synthesis: where AQ Adjuster fits best
+
+Across all 17 public datasets, a clear operational pattern emerges: **physical hardware failures** (robots, drones, AVs, spacecraft, pumps) break **Containment** first; **servers and rotating bearings** break **Recovery** first; **AI coding agents** break **Diversity & independence** first; and **planning/multi-agent AI** breaks **Failure detection** and **Collective learning** first. Because AQ ties a plain average on raw ROC AUC while consistently beating single-lowest-skill scoring and naming the exact bottleneck, its best-supported uses are: (1) an **explainability and triage layer** on top of existing anomaly detectors, (2) an **AI-agent benchmark report card** exposing hidden cross-repo collapse, (3) a **fleet health dashboard** naming the weakest skill per unit, and (4) **test-rig / data-collection QA** using the v1.1 candidate Diversity-setup declaration. Readiness gates and incident post-mortem templates have moderate support pending blind external pilots; insurer/underwriter risk summaries remain speculative until weights are calibrated and an independent tester validates the framework.
+
 ## 9. Reproducibility and Provenance
 
 Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 242 tests
+python3 -m unittest discover -s tests -v          # 274 tests
 python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary
 python3 aq_calibration_lodo.py --out examples/calibration_lodo.json --print-summary
 python3 aq_confirm_fresh.py --out examples/confirm_fresh.json --print-summary
@@ -462,7 +475,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 242 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 274 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|

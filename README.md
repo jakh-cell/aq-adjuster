@@ -527,6 +527,14 @@ Five more public datasets were scored with the same formula and the same `< 35` 
 | Spacecraft telemetry, NASA SMAP/MSL | 105 anomaly windows | 32 of 105 anomaly windows (30.48%) | 5 of 105 matched normal windows (4.76%) | 12.26 → 16.41 | Containment (18 of 28 channel alerts) |
 | Robot-arm episodes, DROID | 66,957 episodes, 13 labs, 76 lab-months | 14 of 30 high-failure months (46.67%), performance alerts | 1 of 19 low-failure months (5.26%) | 10.06 → 10.51 (low- vs high-failure months) | Diversity & independence (22 of 37 lab-month alerts); Recovery for both flagged labs |
 | Robot failure explanations, RoboFail | 130 failures | Failure-only data | No healthy runs | Not available | Failure detection (79 of 130 failures) |
+| Wrist force/torque robot arm, UCI Robot Execution | 399 runs | 280 of 334 faulty runs (83.83%) | 9 of 65 healthy runs (13.85%) | 36.20 → 48.90 | Diversity (132) & Containment (127) |
+| Industrial water pump, SKAB | 68 segments | 33 of 34 faulty segments (97.06%) | 28 of 34 pre-fault segments (82.35%, baseline drift) | 5.38 → 8.29 | Containment (61 of 61 alerts) |
+| Turbofan jet engines, NASA C-MAPSS | 707 test engines | 66 of 159 near-failure (41.51%, v1.0) | 157 of 548 (28.65%, v1.0) → 3 of 548 (0.55%, H2 fix) | 11.07 → 11.64 (v1.0) | Diversity (setup) → Containment (exempt) |
+| AI coding agents, SWE-bench (Lite & Verified) | 219 agents (92,700 task evaluations) | 93 of 219 flagged (42.47%); 16 with ≥50% resolve rate | Cross-split held-out check (33 matched agents) | 14.93 → 26.63 (repo collapse) | Diversity & independence (49 of 93 alerts) |
+| Data-center servers, SMD (28 machines) | 654 windows (327 outage + 327 normal) | 139 of 327 outage segments (42.51%); in-range 2 of 109 | 19 of 327 matched normal windows (5.81%) | 21.93 → 28.44 | Recovery (77 of 139 alerts) |
+| Rotating bearings, NASA IMS | 228 windows | 69 of 114 degraded (60.53%) | 15 of 114 healthy (13.16%) | 38.48 → 45.08 | Containment (32 v1.0) / Failure detection (51 drift) |
+| Rotating bearings, FEMTO/PRONOSTIA | 486 windows | 138 of 243 degraded (56.79%, v1.0) | 70 of 243 healthy (28.81%, v1.0) | 29.21 → 31.98 | Failure detection (75) & Diversity (74) |
+| Rotating bearings, CWRU (v1.1 test) | 562 windows | 492 of 492 faulty (100.00%, v1.0 & v1.1) | 70 of 70 (100%, v1.0) → 0 of 70 (0%, v1.1 fix) | 44.80 → 62.91 (v1.1) | Recovery (290) & Containment (202) |
 
 The multi-agent check uses the same labels that build its AQ scores, so it is a consistency check, not an independent test. DROID "performance alerts" ignore Diversity & independence, because a month with one collector trips that skill even when few runs fail. Counting every skill, the safeguard fired on 18 of 30 high-failure months and 9 of 19 low-failure months.
 
@@ -551,7 +559,7 @@ Physical failures, such as moving, dropping, crashing or worn joints, mostly bre
 - The weights, the threshold of 35 and the penalty are provisional and not calibrated.
 - Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
 
-The repository test suite now has **242 unit tests** (`python3 -m unittest discover -s tests`).
+The public repository now covers **17 real-world datasets, 169,990 records analyzed** (77,509 scored units), and **274 passing unit tests** (`python3 -m unittest discover -s tests`).
 
 ## Head-to-head: AQ vs simpler scores
 
@@ -631,6 +639,33 @@ We tested **3 fresh datasets (1,174 evaluated units)**:
 - **H2 (Diversity-setup exemption on NASA C-MAPSS): CONFIRMED.** Exempting test-cell Diversity from triggering `<35` cut healthy false alarms from **28.65% (157/548) to 0.55% (3/548)** (−28.10 percentage points, non-overlapping 95% Wilson CIs), raised ROC AUC from **0.7603 to 0.8110** (+0.0507 [+0.0340, +0.0687]), and improved Spearman ρ vs `-RUL` from **0.4810 to 0.5416**.
 - **H1 (Equal weights vs v1.0): NOT CONFIRMED.** Equal weights edged ahead on 3/3 datasets, but the pooled macro-average ΔAUC was only **+0.0028 [−0.0014, +0.0069]** (95% CI crosses zero). Secondary check: with H2 applied on C-MAPSS, equal weights still won 3/3 with pooled ΔAUC **+0.0061 [+0.0016, +0.0110]** (statistically positive, but tiny).
 - **Head-to-head replication:** AQ v1.0 beat `lowest_skill` on **2/3** fresh datasets (UCI Robot, C-MAPSS) and beat `plain_average` on **1/3** (UCI Robot; and also edges ahead on C-MAPSS once H2 is applied: 0.8110 vs 0.8096). Full output: [`examples/confirm_fresh.json`](examples/confirm_fresh.json).
+
+## Round 3 results and where AQ fits (Dec 26, 2026)
+
+Five more public datasets and two pre-registered candidate checks were added, bringing the public repository to **17 real-world datasets, 169,990 records analyzed** (every event, flight, cycle, crash, window, episode, scenario, or task evaluation analyzed; **77,509 scored units**), and **274 passing unit tests**.
+
+### Round 3 highlights
+
+- **SWE-bench AI coding agents (219 submissions, 92,700 task evaluations; [`examples/real_world_swebench_validation.json`](examples/real_world_swebench_validation.json)).** **Diversity & independence** broke first (49 of 93 alerts). AQ flagged **16 strong agents** that solved ≥50% of tasks overall yet collapsed on one major repository (for example, `20241125_enginelabs` solved 51.8% overall but 0% on `sphinx-doc/sphinx`). Across 33 agents matched from Lite to held-out Verified (zero fitting), AQ predicted worst-repo collapse better than a plain average or raw solve rate (Spearman ρ **0.8586** vs **0.8278** and **0.8478**; binary ROC AUC **0.8860** vs **0.8566**). For overall resolve rate, raw Lite solve rate stayed best (ρ **0.9903** vs **0.9477**).
+- **Server Machine Dataset — SMD (28 servers, 654 windows; [`examples/real_world_smd_validation.json`](examples/real_world_smd_validation.json)).** AQ flagged **139 of 327** outage segments (**42.51%**) vs **19 of 327** matched normal windows (**5.81%**), catching **12 hidden-risk outages** with Linear AQ ≥ 70. **Recovery** broke first (77 of 139 alerts). Head-to-head ROC AUC tied the plain average (**0.7944** vs **0.7943**) and beat lowest-skill-only (**0.6954**). In-range outages were mostly missed (**2 of 109** vs **137 of 218** out-of-range), matching the NASA slow-fault blind spot.
+- **Slow-fault drift check — pre-registered candidate ([`calibration/PREREGISTRATION_SLOWFAULT.md`](calibration/PREREGISTRATION_SLOWFAULT.md), commit `cbf863b`; [`examples/slowfault_confirmation.json`](examples/slowfault_confirmation.json)).**
+  - **S2 (NASA SMAP/MSL known weakness): CONFIRMED.** Contextual slow-fault detection rose from **1/43 to 11/43** (2.33% → 25.58%) with **0/43** false alarms on matched contextual normals, and ROC AUC rose from **0.5370 to 0.7488** (+0.2117).
+  - **S1 (fresh bearings — NASA IMS 228 windows & FEMTO 486 windows): NOT CONFIRMED.** IMS ΔAUC was −0.0017 (0.8658 → 0.8642) and FEMTO ΔAUC was +0.0059 (0.8053 → 0.8112); pooled macro ΔAUC was **+0.0021 [−0.0011, +0.0053]** (CI crossed zero) and FEMTO false alarms rose +2.47 pp. The drift check stays an experimental candidate.
+- **AQ v1.1 candidate (`diversity_setup_exempt`) on CWRU bearings — pre-registered ([`calibration/PREREGISTRATION_V11.md`](calibration/PREREGISTRATION_V11.md), commit `ab8a7de`; [`aq_formula_v11.py`](aq_formula_v11.py); [`docs/V1_1_CANDIDATE.md`](docs/V1_1_CANDIDATE.md); [`examples/real_world_v11_validation.json`](examples/real_world_v11_validation.json)).** **CONFIRMED:** healthy bearing false alarms dropped from **70/70 (100%) to 0/70 (0%)** while keeping **492/492 (100%)** fault detection (AUC **1.0000** for both; healthy-vs-faulty gap widened 43.66 → 62.91). That is the second pre-registered confirmation after NASA C-MAPSS. **Status:** kept as a **candidate** by owner decision on Dec 26, 2026 until more tests are run; **v1.0 remains the official formula**. SWE-bench also proved the guardrail: Diversity must never be exempted when it reflects real system collapse.
+
+### Where AQ fits best
+
+Across all 17 public datasets, AQ does **not** beat a plain average at raw binary ranking (ROC AUC is usually a tie), and v1.0 still misses most slow/in-range faults and light bumps. Its real strength is **explainability and triage**: naming which skill broke first, stopping one broken skill from hiding in an average, and separating test-rig limits from real failure.
+
+| Rank | Best-fit use | Evidence | Why it fits |
+|---:|---|---|---|
+| **1** | **Explainability & triage layer on top of existing anomaly detectors** | Well-supported | Keeps domain detectors for alerting, then labels *which* of the 6 skills broke (Containment on robots/drones/AVs, Recovery on servers/bearings, Diversity on AI agents). |
+| **2** | **AI-agent benchmark report card** | Well-supported | Exposes hidden single-repo collapse on high-scoring agents (16 SWE-bench agents ≥50% flagged; beats plain average on held-out worst-repo collapse). |
+| **3** | **Fleet health dashboard (robots, drones, AVs, servers)** | Well-supported | Names the weakest skill per unit with low false alarms (voraus-AD 0.48% FA, ALFA 0% FA, SMD 5.8% FA, DROID Recovery labs). |
+| **4** | **Test-rig & data-collection QA (v1.1 candidate rule)** | Well-supported (candidate) | Cuts setup-driven false alarms (C-MAPSS 28.65% → 0.55%, CWRU 100% → 0%) while auditing single-condition test coverage. |
+| **5** | **Pre-deployment readiness gates** | Moderate | `< 35` safeguard catches hidden single-skill failures that pass Linear AQ ≥ 70; needs blind external pilot. |
+| **6** | **Incident post-mortem template** | Moderate | Splits planning/thinking failures (Failure detection, Collective learning) from physical execution failures (Containment, Recovery). |
+| **7** | **Insurer / standards risk summaries** | Speculative | Useful research summary from public filings, but not ready for underwriting or certification without calibrated weights and independent audit. |
 
 ## Fifth evidence type: AI assistant self-test (self-tested, not independent)
 
