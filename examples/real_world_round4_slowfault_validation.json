@@ -1,0 +1,389 @@
+{
+  "schema_version": "1.0",
+  "version": "1.0.0-slowfault-candidate-round4-ucr",
+  "copyright": "Copyright (c) 2026-2027 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public data, not a safety or certification result. AQ v1.0 in aq_formula.py remains unchanged as the published formula; the slow-fault drift check is a candidate input.",
+  "preregistration": {
+    "path": "calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md",
+    "commit": "8145885505f7857dabd76680701830b5e65c9ad9",
+    "sha256": "3ca039cf0079a3e3f567d175e3e1f8c0e7348bb7028503a1202be571735538f6"
+  },
+  "source": {
+    "url": "https://www.cs.ucr.edu/~eamonn/time_series_data_2018/UCR_TimeSeriesAnomalyDatasets2021.zip",
+    "archive_name": "UCR_TimeSeriesAnomalyDatasets2021.zip",
+    "archive_bytes": 184066400,
+    "archive_sha256": "ac4b991c701e620ae9cc5ebd57ae45593a36cc9c0b6ed5e3c4b7e466cf4783d4",
+    "series_count": 250,
+    "window_count": 500,
+    "license": "Public academic benchmark (UC Riverside / KDD Cup 2021)",
+    "citation": "Wu, R., & Keogh, E. J. (2021). Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress. IEEE Transactions on Knowledge and Data Engineering, 35(3), 2421-2429."
+  },
+  "verdict": {
+    "outcome": "CONFIRMED",
+    "criteria": {
+      "detection_improved_over_v1": true,
+      "v1_detected": 3,
+      "cand_detected": 13,
+      "matched_normal_far_le_10pct": true,
+      "cand_matched_normal_far_pct": 0.4,
+      "delta_auc_ci95_low_gt_0": true,
+      "delta_auc": 0.0201,
+      "delta_auc_ci95": [
+        0.0059,
+        0.0363
+      ]
+    }
+  },
+  "full_benchmark_500_windows": {
+    "n_anomalies": 250,
+    "n_matched_normal": 250,
+    "aq_v1_0": {
+      "anomaly_detection": {
+        "k": 3,
+        "n": 250,
+        "rate_pct": 1.2,
+        "ci95_low_pct": 0.41,
+        "ci95_high_pct": 3.47
+      },
+      "normal_false_alarm": {
+        "k": 0,
+        "n": 250,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 1.51
+      }
+    },
+    "slowfault_drift_adjusted": {
+      "anomaly_detection": {
+        "k": 13,
+        "n": 250,
+        "rate_pct": 5.2,
+        "ci95_low_pct": 3.06,
+        "ci95_high_pct": 8.69
+      },
+      "normal_false_alarm": {
+        "k": 1,
+        "n": 250,
+        "rate_pct": 0.4,
+        "ci95_low_pct": 0.07,
+        "ci95_high_pct": 2.23
+      },
+      "anomaly_trigger_dimensions": {
+        "Failure detection (20.23/100)": 1,
+        "Failure detection (13.0/100)": 1,
+        "Failure detection (16.98/100)": 1,
+        "Failure detection (4.51/100)": 1,
+        "Failure detection (21.21/100)": 1,
+        "Failure detection (20.42/100)": 1,
+        "Failure detection (18.67/100)": 1,
+        "Failure detection (7.16/100)": 1,
+        "Failure detection (17.42/100)": 1,
+        "Failure detection (3.15/100)": 1,
+        "Failure detection (16.59/100)": 1,
+        "Failure detection (25.56/100)": 1,
+        "Failure detection (10.0/100)": 1
+      }
+    },
+    "paired_auc": {
+      "auc_v1": 0.5868,
+      "auc_v1_ci95": [
+        0.5411,
+        0.6336
+      ],
+      "auc_cand": 0.6069,
+      "auc_cand_ci95": [
+        0.5603,
+        0.654
+      ],
+      "delta_cand_minus_v1": 0.0201,
+      "delta_ci95": [
+        0.0059,
+        0.0363
+      ]
+    },
+    "score_gaps_normal_minus_anomaly": {
+      "v1_linear": {
+        "normal_mean": 82.48,
+        "anomaly_mean": 81.25,
+        "gap": 1.23
+      },
+      "aq_v1_0": {
+        "normal_mean": 82.48,
+        "anomaly_mean": 81.11,
+        "gap": 1.37
+      },
+      "slowfault_drift_adjusted": {
+        "normal_mean": 82.27,
+        "anomaly_mean": 79.82,
+        "gap": 2.46
+      }
+    },
+    "head_to_head_roc_auc": {
+      "aq_v1_0": {
+        "roc_auc": 0.5868,
+        "ci95": [
+          0.5411,
+          0.6336
+        ]
+      },
+      "slowfault_drift_adjusted": {
+        "roc_auc": 0.6069,
+        "ci95": [
+          0.5603,
+          0.654
+        ]
+      },
+      "plain_average_v1": {
+        "roc_auc": 0.5868,
+        "ci95": [
+          0.5411,
+          0.6336
+        ]
+      },
+      "lowest_skill_v1": {
+        "roc_auc": 0.52,
+        "ci95": [
+          0.5079,
+          0.534
+        ]
+      },
+      "lowest_skill_cand": {
+        "roc_auc": 0.5243,
+        "ci95": [
+          0.508,
+          0.5422
+        ]
+      }
+    }
+  },
+  "secondary_in_range_anomalies_outside_lt_5pct": {
+    "n_anomalies": 176,
+    "n_matched_normal": 176,
+    "aq_v1_0": {
+      "anomaly_detection": {
+        "k": 0,
+        "n": 176,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 2.14
+      },
+      "normal_false_alarm": {
+        "k": 0,
+        "n": 176,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 2.14
+      }
+    },
+    "slowfault_drift_adjusted": {
+      "anomaly_detection": {
+        "k": 0,
+        "n": 176,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 2.14
+      },
+      "normal_false_alarm": {
+        "k": 1,
+        "n": 176,
+        "rate_pct": 0.57,
+        "ci95_low_pct": 0.1,
+        "ci95_high_pct": 3.15
+      },
+      "anomaly_trigger_dimensions": {}
+    },
+    "paired_auc": {
+      "auc_v1": 0.4521,
+      "auc_v1_ci95": [
+        0.3977,
+        0.503
+      ],
+      "auc_cand": 0.4812,
+      "auc_cand_ci95": [
+        0.4262,
+        0.5337
+      ],
+      "delta_cand_minus_v1": 0.0291,
+      "delta_ci95": [
+        0.0107,
+        0.0515
+      ]
+    },
+    "score_gaps_normal_minus_anomaly": {
+      "v1_linear": {
+        "normal_mean": 82.51,
+        "anomaly_mean": 82.84,
+        "gap": -0.33
+      },
+      "aq_v1_0": {
+        "normal_mean": 82.51,
+        "anomaly_mean": 82.84,
+        "gap": -0.33
+      },
+      "slowfault_drift_adjusted": {
+        "normal_mean": 82.22,
+        "anomaly_mean": 82.56,
+        "gap": -0.34
+      }
+    },
+    "head_to_head_roc_auc": {
+      "aq_v1_0": {
+        "roc_auc": 0.4521,
+        "ci95": [
+          0.3977,
+          0.503
+        ]
+      },
+      "slowfault_drift_adjusted": {
+        "roc_auc": 0.4812,
+        "ci95": [
+          0.4262,
+          0.5337
+        ]
+      },
+      "plain_average_v1": {
+        "roc_auc": 0.4521,
+        "ci95": [
+          0.3977,
+          0.503
+        ]
+      },
+      "lowest_skill_v1": {
+        "roc_auc": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ]
+      },
+      "lowest_skill_cand": {
+        "roc_auc": 0.4943,
+        "ci95": [
+          0.483,
+          0.5031
+        ]
+      }
+    }
+  },
+  "secondary_out_of_range_anomalies_outside_ge_5pct": {
+    "n_anomalies": 74,
+    "n_matched_normal": 74,
+    "aq_v1_0": {
+      "anomaly_detection": {
+        "k": 3,
+        "n": 74,
+        "rate_pct": 4.05,
+        "ci95_low_pct": 1.39,
+        "ci95_high_pct": 11.25
+      },
+      "normal_false_alarm": {
+        "k": 0,
+        "n": 74,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 4.93
+      }
+    },
+    "slowfault_drift_adjusted": {
+      "anomaly_detection": {
+        "k": 13,
+        "n": 74,
+        "rate_pct": 17.57,
+        "ci95_low_pct": 10.56,
+        "ci95_high_pct": 27.77
+      },
+      "normal_false_alarm": {
+        "k": 0,
+        "n": 74,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 4.93
+      },
+      "anomaly_trigger_dimensions": {
+        "Failure detection (20.23/100)": 1,
+        "Failure detection (13.0/100)": 1,
+        "Failure detection (16.98/100)": 1,
+        "Failure detection (4.51/100)": 1,
+        "Failure detection (21.21/100)": 1,
+        "Failure detection (20.42/100)": 1,
+        "Failure detection (18.67/100)": 1,
+        "Failure detection (7.16/100)": 1,
+        "Failure detection (17.42/100)": 1,
+        "Failure detection (3.15/100)": 1,
+        "Failure detection (16.59/100)": 1,
+        "Failure detection (25.56/100)": 1,
+        "Failure detection (10.0/100)": 1
+      }
+    },
+    "paired_auc": {
+      "auc_v1": 0.9534,
+      "auc_v1_ci95": [
+        0.9131,
+        0.9838
+      ],
+      "auc_cand": 0.9587,
+      "auc_cand_ci95": [
+        0.9226,
+        0.9854
+      ],
+      "delta_cand_minus_v1": 0.0053,
+      "delta_ci95": [
+        0.0009,
+        0.0131
+      ]
+    },
+    "score_gaps_normal_minus_anomaly": {
+      "v1_linear": {
+        "normal_mean": 82.41,
+        "anomaly_mean": 77.46,
+        "gap": 4.94
+      },
+      "aq_v1_0": {
+        "normal_mean": 82.41,
+        "anomaly_mean": 77.0,
+        "gap": 5.41
+      },
+      "slowfault_drift_adjusted": {
+        "normal_mean": 82.4,
+        "anomaly_mean": 73.29,
+        "gap": 9.11
+      }
+    },
+    "head_to_head_roc_auc": {
+      "aq_v1_0": {
+        "roc_auc": 0.9534,
+        "ci95": [
+          0.9131,
+          0.9838
+        ]
+      },
+      "slowfault_drift_adjusted": {
+        "roc_auc": 0.9587,
+        "ci95": [
+          0.9226,
+          0.9854
+        ]
+      },
+      "plain_average_v1": {
+        "roc_auc": 0.9534,
+        "ci95": [
+          0.9131,
+          0.9838
+        ]
+      },
+      "lowest_skill_v1": {
+        "roc_auc": 0.5671,
+        "ci95": [
+          0.5251,
+          0.6082
+        ]
+      },
+      "lowest_skill_cand": {
+        "roc_auc": 0.5956,
+        "ci95": [
+          0.5486,
+          0.643
+        ]
+      }
+    }
+  }
+}
