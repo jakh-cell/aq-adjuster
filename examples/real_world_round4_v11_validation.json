@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "version": "1.1.0-candidate.1-round4-pv",
+  "formula_status": "candidate \u2014 NOT YET OFFICIAL (v1.0 in aq_formula.py remains the published default)",
+  "copyright": "Copyright (c) 2026-2027 Jackson Korakianitis - MIT License",
+  "disclaimer": "Exploratory retrospective mapping of public data, not a safety or certification result. AQ v1.0 in aq_formula.py remains unchanged as the published formula; v1.1 (diversity_setup_exempt) is a candidate.",
+  "preregistration": {
+    "path": "calibration/PREREGISTRATION_ROUND4_V11.md",
+    "commit": "c933df6ad19968fb5a78158fd55e22072562cb56",
+    "sha256": "44f157630e29bcfedcc8d4059e35e299a22a0e41dc59337da0f4423c4bca5cff"
+  },
+  "source": {
+    "repository": "https://github.com/clayton-h-costa/pv_fault_dataset",
+    "commit": "e9ed8ad8072dcb3ffc643b0f3604219798708551",
+    "archive_url": "https://github.com/clayton-h-costa/pv_fault_dataset/archive/e9ed8ad8072dcb3ffc643b0f3604219798708551.tar.gz",
+    "archive_name": "pv_fault_e9ed8ad8.tar.gz",
+    "archive_bytes": 27957978,
+    "archive_sha256": "7acdb6435d8e992aa61249f7bd2d3dde32fad5110e0d82c912029d933862b6ff",
+    "files": {
+      "dataset_amb.mat": {
+        "bytes": 9933741,
+        "sha256": "e4619812a5b6c1331332248f052cb09938f9a43ccac8bcc512796c6e906da7e0"
+      },
+      "dataset_elec.mat": {
+        "bytes": 18143444,
+        "sha256": "c04ed3fcc0e338703e87d387b1ce6ef51da1848e77b4d491e62afe08934ce494"
+      }
+    },
+    "license": "Apache-2.0",
+    "citation": "Lazzaretti, A. E., da Costa, C. H., Rodrigues, M. P., et al. (2020). A Monitoring System for Online Fault Detection and Classification in Photovoltaic Plants. Sensors, 20(17), 4688. doi:10.3390/s20174688."
+  },
+  "split": {
+    "total_samples": 1373798,
+    "midpoint_sample": 686899,
+    "window_size": 300,
+    "calibration_normal_windows": 1862,
+    "calibration_normal_samples": 558600,
+    "evaluation_units": 2117,
+    "evaluation_healthy": 1860,
+    "evaluation_faulty": 257
+  },
+  "diversity_exemption_audit": {
+    "diversity_setup_exempt": true,
+    "category": "environment_or_site_count",
+    "reason": "All PV plant windows are recorded at a single fixed 5 kW grid-tie solar installation (1 physical site); Diversity=0 reflects the single-site data-collection setup rather than PV fault behaviour.",
+    "declared_by": "AQ Adjuster benchmark designer (pre-registered in calibration/PREREGISTRATION_ROUND4_V11.md)"
+  },
+  "verdict": {
+    "outcome": "CONFIRMED",
+    "criteria": {
+      "not_testable_guard_passed": true,
+      "fa_drop_pp": 98.17,
+      "wilson_cis_non_overlapping": true,
+      "fa_criterion_met_nonoverlap_or_ge_10pp": true,
+      "delta_auc_v11_minus_v10": 0.0009,
+      "delta_auc_ci95": [
+        0.0005,
+        0.0015
+      ],
+      "auc_ci95_low_ge_minus_0_02": true
+    }
+  },
+  "safeguard_comparison": {
+    "aq_v1_0": {
+      "healthy_false_alarm": {
+        "k": 1860,
+        "n": 1860,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 99.79,
+        "ci95_high_pct": 100.0
+      },
+      "faulty_detection": {
+        "k": 257,
+        "n": 257,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 98.53,
+        "ci95_high_pct": 100.0
+      },
+      "hidden_risk_faulty_linear_ge_70": 0,
+      "hidden_risk_healthy_linear_ge_70": 0
+    },
+    "v1_1_diversity_setup_exempt": {
+      "healthy_false_alarm": {
+        "k": 34,
+        "n": 1860,
+        "rate_pct": 1.83,
+        "ci95_low_pct": 1.31,
+        "ci95_high_pct": 2.54
+      },
+      "faulty_detection": {
+        "k": 170,
+        "n": 257,
+        "rate_pct": 66.15,
+        "ci95_low_pct": 60.16,
+        "ci95_high_pct": 71.66
+      },
+      "hidden_risk_faulty_linear_ge_70": 0,
+      "hidden_risk_healthy_linear_ge_70": 0,
+      "faulty_trigger_dimensions": {
+        "Containment (0.12/100)": 1,
+        "Containment (7.13/100)": 1,
+        "Containment (0.29/100)": 1,
+        "Containment (0.03/100)": 3,
+        "Containment (0.0/100)": 58,
+        "Containment (3.23/100)": 1,
+        "Containment (0.28/100)": 2,
+        "Containment (0.09/100)": 3,
+        "Containment (0.14/100)": 2,
+        "Containment (0.57/100)": 1,
+        "Containment (1.58/100)": 1,
+        "Containment (5.07/100)": 1,
+        "Containment (17.87/100)": 1,
+        "Containment (12.66/100)": 1,
+        "Containment (7.65/100)": 1,
+        "Containment (5.01/100)": 1,
+        "Containment (3.22/100)": 1,
+        "Containment (2.01/100)": 1,
+        "Containment (1.57/100)": 1,
+        "Containment (17.99/100)": 1,
+        "Containment (5.17/100)": 1,
+        "Containment (29.95/100)": 1,
+        "Containment (33.62/100)": 1,
+        "Containment (25.85/100)": 1,
+        "Containment (29.31/100)": 1,
+        "Containment (30.26/100)": 1,
+        "Containment (28.78/100)": 1,
+        "Containment (28.4/100)": 1,
+        "Containment (25.95/100)": 1,
+        "Containment (0.06/100)": 5,
+        "Containment (1.04/100)": 1,
+        "Containment (0.04/100)": 2,
+        "Containment (0.01/100)": 6,
+        "Containment (9.99/100)": 1,
+        "Containment (0.34/100)": 1,
+        "Containment (0.02/100)": 3,
+        "Containment (30.84/100)": 1,
+        "Containment (22.21/100)": 1,
+        "Containment (3.79/100)": 1,
+        "Containment (2.58/100)": 1,
+        "Containment (2.06/100)": 1,
+        "Containment (13.51/100)": 1,
+        "Containment (2.03/100)": 1,
+        "Containment (1.36/100)": 1,
+        "Containment (2.94/100)": 1,
+        "Containment (0.72/100)": 1,
+        "Containment (3.32/100)": 1,
+        "Containment (0.2/100)": 2,
+        "Containment (0.44/100)": 1,
+        "Containment (1.91/100)": 1,
+        "Containment (1.47/100)": 1,
+        "Containment (0.97/100)": 1,
+        "Containment (34.9/100)": 1,
+        "Containment (0.11/100)": 2,
+        "Containment (2.08/100)": 1,
+        "Containment (0.05/100)": 2,
+        "Containment (2.84/100)": 1,
+        "Containment (0.26/100)": 1,
+        "Containment (0.1/100)": 1,
+        "Containment (0.08/100)": 2,
+        "Containment (0.13/100)": 2,
+        "Containment (3.28/100)": 1,
+        "Containment (2.17/100)": 1,
+        "Containment (1.41/100)": 1,
+        "Containment (1.33/100)": 1,
+        "Containment (1.05/100)": 1,
+        "Containment (6.76/100)": 1,
+        "Containment (31.07/100)": 1,
+        "Containment (31.36/100)": 1,
+        "Containment (0.18/100)": 1,
+        "Containment (1.64/100)": 1,
+        "Containment (12.06/100)": 1,
+        "Containment (2.14/100)": 1,
+        "Containment (0.07/100)": 1,
+        "Containment (0.31/100)": 2,
+        "Containment (10.81/100)": 1,
+        "Containment (0.22/100)": 2,
+        "Containment (1.74/100)": 1,
+        "Containment (0.52/100)": 1,
+        "Containment (0.15/100)": 1,
+        "Containment (0.23/100)": 1,
+        "Containment (1.65/100)": 1,
+        "Containment (16.79/100)": 1,
+        "Containment (34.86/100)": 1,
+        "Containment (0.85/100)": 1,
+        "Containment (25.05/100)": 1,
+        "Containment (8.3/100)": 1,
+        "Containment (0.92/100)": 1
+      }
+    }
+  },
+  "score_gaps_healthy_minus_faulty": {
+    "linear_aq": {
+      "healthy_mean": 63.81,
+      "faulty_mean": 46.1,
+      "gap": 17.71
+    },
+    "aq_v1_0": {
+      "healthy_mean": 44.56,
+      "faulty_mean": 26.85,
+      "gap": 17.71
+    },
+    "v1_1_diversity_setup_exempt": {
+      "healthy_mean": 63.67,
+      "faulty_mean": 34.79,
+      "gap": 28.88
+    }
+  },
+  "head_to_head": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 20270101,
+    "paired_v11_vs_v10": {
+      "auc_a": 0.906,
+      "auc_a_ci95": [
+        0.8823,
+        0.9275
+      ],
+      "auc_b": 0.9069,
+      "auc_b_ci95": [
+        0.883,
+        0.9286
+      ],
+      "delta_b_minus_a": 0.0009,
+      "delta_ci95": [
+        0.0005,
+        0.0015
+      ]
+    },
+    "roc_auc": {
+      "aq_v1_0": {
+        "roc_auc": 0.906,
+        "ci95": [
+          0.8823,
+          0.9275
+        ]
+      },
+      "v1_1_diversity_setup_exempt": {
+        "roc_auc": 0.9069,
+        "ci95": [
+          0.883,
+          0.9286
+        ]
+      },
+      "plain_average": {
+        "roc_auc": 0.906,
+        "ci95": [
+          0.8823,
+          0.9275
+        ]
+      },
+      "lowest_skill": {
+        "roc_auc": 0.5,
+        "ci95": [
+          0.5,
+          0.5
+        ]
+      },
+      "lowest_skill_other5": {
+        "roc_auc": 0.848,
+        "ci95": [
+          0.8196,
+          0.8766
+        ]
+      }
+    },
+    "detection_at_1pct_fpr": {
+      "aq_v1_0": {
+        "target_max_fpr_pct": 1.0,
+        "sample_size_allows_nonzero_fpr": true,
+        "detection_rate_pct": 52.14,
+        "achieved_fpr_pct": 0.91,
+        "detected": 134,
+        "total_faulty": 257,
+        "false_alarms": 17,
+        "total_healthy": 1860,
+        "threshold_le": 25.47
+      },
+      "v1_1_diversity_setup_exempt": {
+        "target_max_fpr_pct": 1.0,
+        "sample_size_allows_nonzero_fpr": true,
+        "detection_rate_pct": 59.92,
+        "achieved_fpr_pct": 0.97,
+        "detected": 154,
+        "total_faulty": 257,
+        "false_alarms": 18,
+        "total_healthy": 1860,
+        "threshold_le": 36.96
+      },
+      "plain_average": {
+        "target_max_fpr_pct": 1.0,
+        "sample_size_allows_nonzero_fpr": true,
+        "detection_rate_pct": 52.14,
+        "achieved_fpr_pct": 0.91,
+        "detected": 134,
+        "total_faulty": 257,
+        "false_alarms": 17,
+        "total_healthy": 1860,
+        "threshold_le": 44.72
+      },
+      "lowest_skill_other5": {
+        "target_max_fpr_pct": 1.0,
+        "sample_size_allows_nonzero_fpr": true,
+        "detection_rate_pct": 60.31,
+        "achieved_fpr_pct": 0.86,
+        "detected": 155,
+        "total_faulty": 257,
+        "false_alarms": 16,
+        "total_healthy": 1860,
+        "threshold_le": 17.99
+      }
+    }
+  },
+  "by_fault_class": {
+    "Short-Circuit": {
+      "n": 9,
+      "v1_0_detected": {
+        "k": 9,
+        "n": 9,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 70.09,
+        "ci95_high_pct": 100.0
+      },
+      "v1_1_detected": {
+        "k": 0,
+        "n": 9,
+        "rate_pct": 0.0,
+        "ci95_low_pct": 0.0,
+        "ci95_high_pct": 29.91
+      },
+      "mean_linear_aq": 56.52,
+      "mean_v1_1_adjusted": 56.52
+    },
+    "Degradation": {
+      "n": 23,
+      "v1_0_detected": {
+        "k": 23,
+        "n": 23,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 85.69,
+        "ci95_high_pct": 100.0
+      },
+      "v1_1_detected": {
+        "k": 13,
+        "n": 23,
+        "rate_pct": 56.52,
+        "ci95_low_pct": 36.81,
+        "ci95_high_pct": 74.37
+      },
+      "mean_linear_aq": 53.29,
+      "mean_v1_1_adjusted": 51.29
+    },
+    "Open Circuit": {
+      "n": 10,
+      "v1_0_detected": {
+        "k": 10,
+        "n": 10,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 72.25,
+        "ci95_high_pct": 100.0
+      },
+      "v1_1_detected": {
+        "k": 10,
+        "n": 10,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 72.25,
+        "ci95_high_pct": 100.0
+      },
+      "mean_linear_aq": 31.0,
+      "mean_v1_1_adjusted": 11.75
+    },
+    "Shadowing": {
+      "n": 215,
+      "v1_0_detected": {
+        "k": 215,
+        "n": 215,
+        "rate_pct": 100.0,
+        "ci95_low_pct": 98.24,
+        "ci95_high_pct": 100.0
+      },
+      "v1_1_detected": {
+        "k": 147,
+        "n": 215,
+        "rate_pct": 68.37,
+        "ci95_low_pct": 61.88,
+        "ci95_high_pct": 74.22
+      },
+      "mean_linear_aq": 45.6,
+      "mean_v1_1_adjusted": 33.19
+    }
+  }
+}
