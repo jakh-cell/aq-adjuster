@@ -457,13 +457,21 @@ Five additional public datasets were added in Round 3, bringing the public repos
 
 Across all 17 public datasets, a clear operational pattern emerges: **physical hardware failures** (robots, drones, AVs, spacecraft, pumps) break **Containment** first; **servers and rotating bearings** break **Recovery** first; **AI coding agents** break **Diversity & independence** first; and **planning/multi-agent AI** breaks **Failure detection** and **Collective learning** first. Because AQ ties a plain average on raw ROC AUC while consistently beating single-lowest-skill scoring and naming the exact bottleneck, its best-supported uses are: (1) an **explainability and triage layer** on top of existing anomaly detectors, (2) an **AI-agent benchmark report card** exposing hidden cross-repo collapse, (3) a **fleet health dashboard** naming the weakest skill per unit, and (4) **test-rig / data-collection QA** using the v1.1 candidate Diversity-setup declaration. Readiness gates and incident post-mortem templates have moderate support pending blind external pilots; insurer/underwriter risk summaries remain speculative until weights are calibrated and an independent tester validates the framework.
 
+
+### 8.7 Round 4 (Jan 2027): Third v1.1 confirmation (Solar PV) and fresh slow-fault confirmation (UCR Anomaly Archive)
+
+Two additional pre-registered fresh-data confirmations were executed under locked protocols pushed before scoring, bringing the public repository to **19 real-world datasets, 172,607 records analyzed** (**80,126 scored units**), and **286 passing unit tests**:
+
+1. **AQ v1.1 `diversity_setup_exempt` — Third Fresh Confirmation on Solar PV Plant (`calibration/PREREGISTRATION_ROUND4_V11.md`, commit `c933df6`; `examples/real_world_round4_v11_validation.json`, commit `8c2e23e`): CONFIRMED.** On 2,117 held-out 5-minute windows (1,860 healthy vs 257 faulty across 4 fault classes) from a real 5 kW grid-tie solar PV plant (Lazzaretti et al., *Sensors* 2020, Apache-2.0; `environment_or_site_count`), exempting setup-driven Diversity lowered healthy `<35` false alarms from **100.00% (1,860/1,860)** to **1.83% (34/1,860)** (−98.17 pp, non-overlapping 95% Wilson CIs) and raised ROC AUC from **0.9060 to 0.9069** (ΔAUC **+0.0009 [+0.0005, +0.0015]**), catching 170/257 faulty windows (Open Circuit 10/10, Shadowing 147/215, Degradation 13/23, Short-Circuit 0/9) and widening the healthy–faulty gap from +17.71 to +28.88 pts.
+2. **Slow-Fault Drift Check (Candidate) — Fresh Confirmation on UCR Time Series Anomaly Archive (`calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md`, commit `8145885`; `examples/real_world_round4_slowfault_validation.json`, commit `01e7a6f`): CONFIRMED.** Reusing the Round-3 drift statistic unchanged across all 250 KDD Cup 2021 series (500 paired windows), `<35` detection rose from **1.20% (3/250)** to **5.20% (13/250)** with **0.40% (1/250)** matched-normal false alarms (≤10% gate) and paired ΔAUC **+0.0201 [+0.0059, +0.0363]** (AUC 0.5868 → 0.6069; beats plain average 0.5868 and lowest-skill 0.5200). On the 176 strictly in-range anomalies (<5% outside envelope), drift lifted AUC by +0.0291 [+0.0107, +0.0515] yet 0/176 crossed `<35`, confirming that subtle waveform-shape/phase distortions remain an honest limit.
+
 ## 9. Reproducibility and Provenance
 
 Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 274 tests
+python3 -m unittest discover -s tests -v          # 286 tests
 python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary
 python3 aq_calibration_lodo.py --out examples/calibration_lodo.json --print-summary
 python3 aq_confirm_fresh.py --out examples/confirm_fresh.json --print-summary
@@ -475,7 +483,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 274 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 286 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|

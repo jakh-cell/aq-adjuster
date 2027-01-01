@@ -559,7 +559,7 @@ Physical failures, such as moving, dropping, crashing or worn joints, mostly bre
 - The weights, the threshold of 35 and the penalty are provisional and not calibrated.
 - Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
 
-The public repository now covers **17 real-world datasets, 169,990 records analyzed** (77,509 scored units), and **274 passing unit tests** (`python3 -m unittest discover -s tests`).
+The public repository now covers **19 real-world datasets, 172,607 records analyzed** (80,126 scored units), and **286 passing unit tests** (`python3 -m unittest discover -s tests`).
 
 ## Head-to-head: AQ vs simpler scores
 
@@ -689,6 +689,14 @@ Official `aq_formula.compute_aq`: Linear AQ **58.5**, Adjusted AQ **55.75**, bot
 Self-reported real-world notes from the same week, generalized for privacy and not independently checked: it caught a duplicate-application block on a job site, flagged a missing required form answer instead of guessing, spotted a rescheduled appointment from an email, always paused before an irreversible submit, and recovered a form after a browser session reset. The main weakness: when the weekly usage allowance ran out, the daily routine failed 3 times and nothing kept running, because the assistant depends on one usage pool and one computer. That is an untested Diversity & independence gap.
 
 The sanitized summary is [`examples/agent_selftest_mochi.json`](examples/agent_selftest_mochi.json). It records the adopted scores, the official result, the trial counts and the pre-run SHA-256 hashes. The original scenario, answer-key, grader and raw files are not published here because they contain personal and job-search details. [`tests/test_agent_selftest.py`](tests/test_agent_selftest.py) checks that the stored result matches `compute_aq` and that the self-tested label is present.
+
+
+## Round 4 (Jan 2027)
+
+Two additional pre-registered fresh-data confirmations were run under locked protocols pushed before scoring, bringing the public repository to **19 real-world datasets, 172,607 records analyzed** (**80,126 scored units**), and **286 passing unit tests**.
+
+- **Test 1 — Third confirmation of v1.1 `diversity_setup_exempt` on Solar PV Plant Fault Dataset ([`calibration/PREREGISTRATION_ROUND4_V11.md`](calibration/PREREGISTRATION_ROUND4_V11.md), commit `c933df6`; [`examples/real_world_round4_v11_validation.json`](examples/real_world_round4_v11_validation.json)): CONFIRMED.** Across **2,117 held-out 5-minute windows** (1,860 healthy vs 257 faulty across 4 fault classes) from a real 5 kW grid-tie solar installation (Lazzaretti et al., *Sensors* 2020, Apache-2.0; `environment_or_site_count` single-site setup), exempting setup-driven Diversity cut healthy `<35` false alarms from **100.00% (1,860/1,860)** to **1.83% (34/1,860)** (**−98.17 pp**, non-overlapping 95% Wilson CIs) while slightly raising ROC AUC from **0.9060 to 0.9069** (paired ΔAUC **+0.0009 [+0.0005, +0.0015]**; beats plain average **0.9060** and lowest-other-5 **0.8480**). v1.1 caught **66.15% (170/257)** of faulty windows (Open Circuit **10/10**, Shadowing **147/215**, Degradation **13/23**, Short-Circuit **0/9**) and widened the healthy–faulty AQ gap from **+17.71** (Linear) to **+28.88** pts. With three independent fresh confirmations across turbofan simulation (C-MAPSS), motor bearings (CWRU), and solar power electronics (PV Plant), v1.1 `diversity_setup_exempt` now has strong evidence for official release (v1.0 remains published default until Jackson approves).
+- **Test 2 — Fresh confirmation of the slow-fault drift check on UCR Time Series Anomaly Archive ([`calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md`](calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md), commit `8145885`; [`examples/real_world_round4_slowfault_validation.json`](examples/real_world_round4_slowfault_validation.json)): CONFIRMED.** Reusing the exact Round-3 drift statistic unchanged across all **250 KDD Cup 2021 series (500 paired windows)**, `<35` anomaly detection rose from **1.20% (3/250)** to **5.20% (13/250)** while matched-normal false alarms stayed at **0.40% (1/250)** (≤10% gate), and ROC AUC rose from **0.5868 to 0.6069** (paired ΔAUC **+0.0201 [+0.0059, +0.0363]**, beating plain average **0.5868** and lowest-skill **0.5200**). *Honest limit:* while all three pre-registered criteria passed cleanly, absolute detection on UCR is still low — on the 176 strictly in-range anomalies (`<5%` outside the normal envelope), drift lifted AUC by **+0.0291 [+0.0107, +0.0515]** yet **0/176** crossed `<35`, showing that subtle waveform-shape/phase anomalies still slip past.
 
 ## License
 
