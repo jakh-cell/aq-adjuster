@@ -915,7 +915,7 @@ def build_report(derived, loaded_from):
         "copyright": COPYRIGHT,
         "script_version": __version__,
         "formula": {
-            "version": "AQ v" + aq_formula.__version__,
+            "version": "AQ v" + aq_formula.V1_0_VERSION,
             "weights": {aq_formula.LABELS[k]: aq_formula.WEIGHTS[k] for k in aq_formula.DIMENSIONS},
             "bottleneck_threshold": aq_formula.BOTTLENECK_THRESHOLD,
             "bottleneck_slope": aq_formula.BOTTLENECK_SLOPE,

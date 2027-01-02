@@ -285,7 +285,7 @@ def run_all():
         "suite": "AQ Adjuster v1.0 validation suite",
         "version": __version__,
         "copyright": COPYRIGHT,
-        "formula": "aq_formula.py v" + aq_formula.__version__,
+        "formula": "aq_formula.py v" + aq_formula.V1_0_VERSION,
         "step1_latin_hypercube": s1,
         "step2_edges_and_corners": s2,
         "step3_sensitivity": s3,

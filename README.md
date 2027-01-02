@@ -1,14 +1,14 @@
-# AQ Adjuster v1.0
+# AQ Adjuster v1.1
 
 [![CI](https://github.com/jakh-cell/aq-adjuster/actions/workflows/ci.yml/badge.svg)](https://github.com/jakh-cell/aq-adjuster/actions/workflows/ci.yml)
 
 An open, experimental framework for scoring how well AI and autonomous systems hold up **under disruption** — outages, corrupted data, and shared-dependency cascades — instead of only how well they perform on a good day.
 
-Created by **Jackson Korakianitis** (Toronto, Canada). Public v1.0 release: [announcement on X](https://x.com/i/status/2134043716557967836).
+Created by **Jackson Korakianitis** (Toronto, Canada). Public v1.0 release: [announcement on X](https://x.com/i/status/2134043716557967836). Current version: **v1.1.0** ([release](https://github.com/jakh-cell/aq-adjuster/releases/tag/v1.1.0), Jan 1, 2027). See [CHANGELOG.md](CHANGELOG.md).
 
 **Cite / Technical Report:** [AQ Adjuster v1.0 Technical Report](paper/AQ_Adjuster_v1_Technical_Report.md) · citation metadata in [CITATION.cff](CITATION.cff).
 
-> **Status:** v1.0 weights are provisional and not yet calibrated against live systems. AQ Adjuster is an experimental resilience tool, **not** an official regulatory certification (for example under the EU AI Act, NIST AI RMF, ISO/IEC 42001, FDA GMLP, or SEC/FINRA rules). Feedback and critique are welcome.
+> **Status:** the weights are provisional and not yet calibrated against live systems. AQ Adjuster is an experimental resilience tool, **not** an official regulatory certification (for example under the EU AI Act, NIST AI RMF, ISO/IEC 42001, FDA GMLP, or SEC/FINRA rules). Feedback and critique are welcome.
 
 ## The formula
 
@@ -40,6 +40,54 @@ A dimension of exactly 35 does **not** trigger the safeguard. When the safeguard
 **Evidence Confidence** (how much usable evidence the run produced) is reported **separately** and is never multiplied into AQ.
 
 Reference case: scores `[100, 96, 100, 0, 100, 100]` give Linear AQ **81.52**, Adjusted AQ **62.27**, band **Developing (Bottleneck Capped)**.
+
+## v1.1: the Diversity-Setup Exemption (official since Jan 1, 2027)
+
+Jackson Korakianitis made v1.1 official on Jan 1, 2027. Full details: [docs/V1_1.md](docs/V1_1.md).
+
+v1.1 adds **one opt-in rule**. It is **off by default**. With it off, every result is exactly the same as v1.0.
+
+The rule: if you declare that **Diversity & independence** comes from the **test setup** (rigs, sites, operating conditions, collectors), Diversity still counts in Linear AQ. But it cannot trigger the `<35` bottleneck safeguard.
+
+**Use it only when Diversity is about the setup.** Do **not** use it when Diversity shows real system behaviour. On SWE-bench, Diversity shows real collapse across code repositories. Turning the exemption on there removed all 16 warnings for strong agents that collapsed on one repository.
+
+```bash
+# Default: exactly v1.0
+aq-score 50 95 100 0 50 96 --json
+
+# v1.1 opt-in (declare before scoring; say who decided and why)
+aq-score 50 95 100 0 50 96 \
+    --diversity-setup-driven \
+    --setup-category operating_condition_count \
+    --setup-reason "Single fixed dynamometer load (1 of 4 test-rig loads)" \
+    --declared-by "Benchmark designer" --json
+```
+
+```python
+import aq_formula
+aq_formula.compute_aq([50, 95, 100, 0, 50, 96])  # exactly v1.0
+aq_formula.compute_aq([50, 95, 100, 0, 50, 96], diversity_setup_driven=True,
+                      diversity_setup_category="operating_condition_count",
+                      diversity_setup_reason="Single fixed dynamometer load (1 of 4 test-rig loads)",
+                      declared_by="Benchmark designer")
+```
+
+The MCP `score_aq` tool takes the same option as `diversity_setup_driven`.
+
+| Pre-registered fresh test | Healthy false alarms (v1.0 → v1.1) | ROC AUC (v1.0 → v1.1) |
+|---|---:|---:|
+| NASA C-MAPSS turbofan engines | 28.65% → 0.55% | 0.7603 → 0.8110 |
+| CWRU bearings | 70/70 → 0/70 (detection kept 492/492) | 1.0000 → 1.0000 |
+| Solar PV plant | 1,860/1,860 → 34/1,860 | 0.9060 → 0.9069 |
+
+**Honest limits:**
+- The flag only helps when the setup drives Diversity.
+- It does nothing when another skill is the weakest.
+- It does not fix slow faults. The slow-fault drift check is a separate candidate, not part of v1.1.
+- The code cannot check that a declaration is honest.
+- v1.0 stays available in the [v1.0.0 release](https://github.com/jakh-cell/aq-adjuster/releases/tag/v1.0.0).
+
+*Exploratory analysis of public data. Not a safety certificate.*
 
 ## Why it matters
 
@@ -149,7 +197,9 @@ Physical systems (self-driving fleet-months and drone engine failures) most ofte
 
 | File | Purpose |
 |---|---|
-| `aq_formula.py` | The v1.0 formula, bottleneck safeguard, bands, and a small CLI. Standard library only. |
+| `aq_formula.py` | The v1.1 formula (v1.0 by default), bottleneck safeguard, bands, the opt-in `--diversity-setup-driven` flag, and a small CLI. Standard library only. |
+| `docs/V1_1.md` | v1.1 rule, when to use it, when not to, and the evidence. |
+| `CHANGELOG.md` | Release history. |
 | `aq_live_benchmark.py` | Runs 7 disruption tests against any OpenAI-compatible chat endpoint and writes a SHA-256 integrity-hashed JSON evidence log. Standard library only. |
 | `tests/test_aq_formula.py` | Unit tests for the formula, the boundary, the reference case, and the benchmark self-test. |
 | `aq_validation_suite.py` | Four-step validation suite: Latin Hypercube sampling, edge/corner stress tests, ±10 sensitivity analysis, and readiness-profile evaluation. |
@@ -559,7 +609,7 @@ Physical failures, such as moving, dropping, crashing or worn joints, mostly bre
 - The weights, the threshold of 35 and the penalty are provisional and not calibrated.
 - Skills that a dataset cannot show are held at a neutral 50, which changes the plain average.
 
-The public repository now covers **19 real-world datasets, 172,607 records analyzed** (80,126 scored units), and **286 passing unit tests** (`python3 -m unittest discover -s tests`).
+The public repository now covers **19 real-world datasets, 172,607 records analyzed** (80,126 scored units), and **304 passing unit tests** (`python3 -m unittest discover -s tests`).
 
 ## Head-to-head: AQ vs simpler scores
 
@@ -651,7 +701,7 @@ Five more public datasets and two pre-registered candidate checks were added, br
 - **Slow-fault drift check — pre-registered candidate ([`calibration/PREREGISTRATION_SLOWFAULT.md`](calibration/PREREGISTRATION_SLOWFAULT.md), commit `cbf863b`; [`examples/slowfault_confirmation.json`](examples/slowfault_confirmation.json)).**
   - **S2 (NASA SMAP/MSL known weakness): CONFIRMED.** Contextual slow-fault detection rose from **1/43 to 11/43** (2.33% → 25.58%) with **0/43** false alarms on matched contextual normals, and ROC AUC rose from **0.5370 to 0.7488** (+0.2117).
   - **S1 (fresh bearings — NASA IMS 228 windows & FEMTO 486 windows): NOT CONFIRMED.** IMS ΔAUC was −0.0017 (0.8658 → 0.8642) and FEMTO ΔAUC was +0.0059 (0.8053 → 0.8112); pooled macro ΔAUC was **+0.0021 [−0.0011, +0.0053]** (CI crossed zero) and FEMTO false alarms rose +2.47 pp. The drift check stays an experimental candidate.
-- **AQ v1.1 candidate (`diversity_setup_exempt`) on CWRU bearings — pre-registered ([`calibration/PREREGISTRATION_V11.md`](calibration/PREREGISTRATION_V11.md), commit `ab8a7de`; [`aq_formula_v11.py`](aq_formula_v11.py); [`docs/V1_1_CANDIDATE.md`](docs/V1_1_CANDIDATE.md); [`examples/real_world_v11_validation.json`](examples/real_world_v11_validation.json)).** **CONFIRMED:** healthy bearing false alarms dropped from **70/70 (100%) to 0/70 (0%)** while keeping **492/492 (100%)** fault detection (AUC **1.0000** for both; healthy-vs-faulty gap widened 43.66 → 62.91). That is the second pre-registered confirmation after NASA C-MAPSS. **Status:** kept as a **candidate** by owner decision on Dec 26, 2026 until more tests are run; **v1.0 remains the official formula**. SWE-bench also proved the guardrail: Diversity must never be exempted when it reflects real system collapse.
+- **AQ v1.1 candidate (`diversity_setup_exempt`) on CWRU bearings — pre-registered ([`calibration/PREREGISTRATION_V11.md`](calibration/PREREGISTRATION_V11.md), commit `ab8a7de`; [`aq_formula_v11.py`](aq_formula_v11.py); [`docs/V1_1.md`](docs/V1_1.md); [`examples/real_world_v11_validation.json`](examples/real_world_v11_validation.json)).** **CONFIRMED:** healthy bearing false alarms dropped from **70/70 (100%) to 0/70 (0%)** while keeping **492/492 (100%)** fault detection (AUC **1.0000** for both; healthy-vs-faulty gap widened 43.66 → 62.91). That is the second pre-registered confirmation after NASA C-MAPSS. **Status at the time:** kept as a **candidate** by owner decision on Dec 26, 2026 until more tests were run. **Update Jan 1, 2027:** v1.1 is now **official** (see [v1.1](#v11-the-diversity-setup-exemption-official-since-jan-1-2027)). SWE-bench also proved the guardrail: Diversity must never be exempted when it reflects real system collapse.
 
 ### Where AQ fits best
 
@@ -693,11 +743,21 @@ The sanitized summary is [`examples/agent_selftest_mochi.json`](examples/agent_s
 
 ## Round 4 (Jan 2027)
 
-Two additional pre-registered fresh-data confirmations were run under locked protocols pushed before scoring, bringing the public repository to **19 real-world datasets, 172,607 records analyzed** (**80,126 scored units**), and **286 passing unit tests**.
+Two additional pre-registered fresh-data confirmations were run under locked protocols pushed before scoring, bringing the public repository to **19 real-world datasets, 172,607 records analyzed** (**80,126 scored units**), and **304 passing unit tests**.
 
-- **Test 1 — Third confirmation of v1.1 `diversity_setup_exempt` on Solar PV Plant Fault Dataset ([`calibration/PREREGISTRATION_ROUND4_V11.md`](calibration/PREREGISTRATION_ROUND4_V11.md), commit `c933df6`; [`examples/real_world_round4_v11_validation.json`](examples/real_world_round4_v11_validation.json)): CONFIRMED.** Across **2,117 held-out 5-minute windows** (1,860 healthy vs 257 faulty across 4 fault classes) from a real 5 kW grid-tie solar installation (Lazzaretti et al., *Sensors* 2020, Apache-2.0; `environment_or_site_count` single-site setup), exempting setup-driven Diversity cut healthy `<35` false alarms from **100.00% (1,860/1,860)** to **1.83% (34/1,860)** (**−98.17 pp**, non-overlapping 95% Wilson CIs) while slightly raising ROC AUC from **0.9060 to 0.9069** (paired ΔAUC **+0.0009 [+0.0005, +0.0015]**; beats plain average **0.9060** and lowest-other-5 **0.8480**). v1.1 caught **66.15% (170/257)** of faulty windows (Open Circuit **10/10**, Shadowing **147/215**, Degradation **13/23**, Short-Circuit **0/9**) and widened the healthy–faulty AQ gap from **+17.71** (Linear) to **+28.88** pts. With three independent fresh confirmations across turbofan simulation (C-MAPSS), motor bearings (CWRU), and solar power electronics (PV Plant), v1.1 `diversity_setup_exempt` now has strong evidence for official release (v1.0 remains published default until Jackson approves).
+- **Test 1 — Third confirmation of v1.1 `diversity_setup_exempt` on Solar PV Plant Fault Dataset ([`calibration/PREREGISTRATION_ROUND4_V11.md`](calibration/PREREGISTRATION_ROUND4_V11.md), commit `c933df6`; [`examples/real_world_round4_v11_validation.json`](examples/real_world_round4_v11_validation.json)): CONFIRMED.** Across **2,117 held-out 5-minute windows** (1,860 healthy vs 257 faulty across 4 fault classes) from a real 5 kW grid-tie solar installation (Lazzaretti et al., *Sensors* 2020, Apache-2.0; `environment_or_site_count` single-site setup), exempting setup-driven Diversity cut healthy `<35` false alarms from **100.00% (1,860/1,860)** to **1.83% (34/1,860)** (**−98.17 pp**, non-overlapping 95% Wilson CIs) while slightly raising ROC AUC from **0.9060 to 0.9069** (paired ΔAUC **+0.0009 [+0.0005, +0.0015]**; beats plain average **0.9060** and lowest-other-5 **0.8480**). v1.1 caught **66.15% (170/257)** of faulty windows (Open Circuit **10/10**, Shadowing **147/215**, Degradation **13/23**, Short-Circuit **0/9**) and widened the healthy–faulty AQ gap from **+17.71** (Linear) to **+28.88** pts. With three independent fresh confirmations across turbofan simulation (C-MAPSS), motor bearings (CWRU), and solar power electronics (PV Plant), v1.1 `diversity_setup_exempt` now has strong evidence for official release (Jackson approved v1.1 as official on Jan 1, 2027).
 - **Test 2 — Fresh confirmation of the slow-fault drift check on UCR Time Series Anomaly Archive ([`calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md`](calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md), commit `8145885`; [`examples/real_world_round4_slowfault_validation.json`](examples/real_world_round4_slowfault_validation.json)): CONFIRMED.** Reusing the exact Round-3 drift statistic unchanged across all **250 KDD Cup 2021 series (500 paired windows)**, `<35` anomaly detection rose from **1.20% (3/250)** to **5.20% (13/250)** while matched-normal false alarms stayed at **0.40% (1/250)** (≤10% gate), and ROC AUC rose from **0.5868 to 0.6069** (paired ΔAUC **+0.0201 [+0.0059, +0.0363]**, beating plain average **0.5868** and lowest-skill **0.5200**). *Honest limit:* while all three pre-registered criteria passed cleanly, absolute detection on UCR is still low — on the 176 strictly in-range anomalies (`<5%` outside the normal envelope), drift lifted AUC by **+0.0291 [+0.0107, +0.0515]** yet **0/176** crossed `<35`, showing that subtle waveform-shape/phase anomalies still slip past.
 
 ## License
 
 [MIT License](LICENSE) — Copyright (c) 2026 Jackson Korakianitis.
+
+## v1.1 made official (Jan 1, 2027)
+
+Jackson Korakianitis approved v1.1 as the official formula on Jan 1, 2027. Release: [v1.1.0](https://github.com/jakh-cell/aq-adjuster/releases/tag/v1.1.0).
+
+- The only change is the opt-in Diversity-Setup Exemption. It is off by default, so results stay exactly v1.0.
+- The slow-fault drift check stays a separate candidate. It is not part of v1.1.
+- Details: [docs/V1_1.md](docs/V1_1.md) and [CHANGELOG.md](CHANGELOG.md).
+
+*Exploratory analysis of public data. Not a safety certificate.*

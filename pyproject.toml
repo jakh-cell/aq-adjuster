@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aq-adjuster"
-version = "1.0.0"
-description = "AQ Adjuster v1.0: an open, experimental resilience score for AI and autonomous systems under disruption, with a <35 bottleneck safeguard, live LLM benchmark, zero-dependency MCP server, and real-world public dataset validations."
+version = "1.1.0"
+description = "AQ Adjuster v1.1: an open, experimental resilience score for AI and autonomous systems under disruption, with a <35 bottleneck safeguard, live LLM benchmark, zero-dependency MCP server, and real-world public dataset validations."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

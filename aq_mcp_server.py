@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AQ Adjuster v1.0 — Model Context Protocol (MCP) server
+AQ Adjuster v1.1 — Model Context Protocol (MCP) server
 Copyright (c) 2026 Jackson Korakianitis — MIT License
 
 A zero-dependency MCP server (JSON-RPC 2.0 over stdio, one JSON message per line)
@@ -33,7 +33,7 @@ import aq_profiles  # noqa: E402
 import aq_validation_suite as vs  # noqa: E402
 import aq_live_benchmark as lb  # noqa: E402
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 COPYRIGHT = "Copyright (c) 2026 Jackson Korakianitis — MIT License"
 SERVER_NAME = "aq-adjuster"
 SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
@@ -65,6 +65,33 @@ def _dim_props():
     return props
 
 
+_V11_PROPS = {
+    "diversity_setup_driven": {
+        "type": "boolean",
+        "default": False,
+        "description": ("v1.1 opt-in (default false = exact v1.0). True declares that Diversity & independence is "
+                        "setup-driven, so it cannot trigger the <35 bottleneck safeguard. Requires "
+                        "diversity_setup_category, diversity_setup_reason and declared_by. Do not use when "
+                        "Diversity reflects real system behaviour."),
+    },
+    "diversity_setup_category": {
+        "type": "string",
+        "enum": list(aq_formula.VALID_SETUP_CATEGORIES),
+        "description": "Setup category behind Diversity (required when diversity_setup_driven is true).",
+    },
+    "diversity_setup_reason": {
+        "type": "string",
+        "description": ("Pre-scoring explanation (>= 10 characters) of what setup variable Diversity measures "
+                        "(required when diversity_setup_driven is true)."),
+    },
+    "declared_by": {
+        "type": "string",
+        "description": ("Evaluation designer or benchmark owner who made the pre-scoring decision "
+                        "(required when diversity_setup_driven is true)."),
+    },
+}
+_V11_ARGS = list(_V11_PROPS)
+
 _CONF_PROP = {
     "type": "number", "minimum": 0, "maximum": 100,
     "description": "Evidence Confidence percentage (0-100). Tracked separately and never multiplied into AQ.",
@@ -74,12 +101,16 @@ TOOLS = [
     {
         "name": "score_aq",
         "title": "Score AQ",
-        "description": ("Compute AQ Adjuster v1.0 for six dimension scores (0-100): Linear AQ, "
-                        "Bottleneck-Adjusted AQ, resilience band, the <35 bottleneck alert, and the v1.0 weights. "
-                        "Evidence Confidence is reported separately."),
+        "description": ("Compute AQ Adjuster for six dimension scores (0-100): Linear AQ, "
+                        "Bottleneck-Adjusted AQ, resilience band, the <35 bottleneck alert, and the weights. "
+                        "Evidence Confidence is reported separately. By default the result is exactly v1.0. "
+                        "v1.1 option: set diversity_setup_driven=true ONLY when the caller has declared, before "
+                        "scoring, that Diversity & independence is driven by the test setup (rigs, sites, "
+                        "operating conditions, collectors). Diversity then stays in Linear AQ but cannot trigger "
+                        "the <35 safeguard. Never set it when Diversity reflects real system behaviour."),
         "inputSchema": {
             "type": "object",
-            "properties": dict(_dim_props(), evidence_confidence_pct=_CONF_PROP),
+            "properties": dict(_dim_props(), evidence_confidence_pct=_CONF_PROP, **_V11_PROPS),
             "required": DIMENSIONS,
             "additionalProperties": False,
         },
@@ -200,11 +231,31 @@ def _confidence_from_args(args, required):
 
 # ------------------------------------------------------------------ tools
 def tool_score_aq(args):
-    args = _check_args(args, DIMENSIONS + ["evidence_confidence_pct"])
+    args = _check_args(args, DIMENSIONS + ["evidence_confidence_pct"] + _V11_ARGS)
     scores = _scores_from_args(args)
     conf = _confidence_from_args(args, required=False)
-    r = aq_formula.compute_aq(scores, conf)
-    weakest = min(DIMENSIONS, key=lambda d: scores[d])
+    flag = args.get("diversity_setup_driven", False)
+    if not isinstance(flag, bool):
+        raise ToolError("diversity_setup_driven must be a boolean")
+    if flag:
+        try:
+            r = aq_formula.compute_aq(
+                scores, conf,
+                diversity_setup_driven=True,
+                diversity_setup_category=args.get("diversity_setup_category"),
+                diversity_setup_reason=args.get("diversity_setup_reason"),
+                declared_by=args.get("declared_by"),
+            )
+        except ValueError as e:
+            raise ToolError(str(e))
+        safeguard_dims = aq_formula.SAFEGUARD_DIMS_WHEN_EXEMPT
+    else:
+        if any(args.get(k) is not None for k in _V11_ARGS[1:]):
+            raise ToolError("diversity_setup_category, diversity_setup_reason and declared_by "
+                            "need diversity_setup_driven=true")
+        r = aq_formula.compute_aq(scores, conf)
+        safeguard_dims = DIMENSIONS
+    weakest = min(safeguard_dims, key=lambda d: scores[d])
     m = scores[weakest]
     penalty = round(r["linear_aq"] - r["bottleneck_adjusted_aq"], 2)
     r["dimension_scores"] = {aq_formula.LABELS[d]: scores[d] for d in DIMENSIONS}
@@ -453,8 +504,8 @@ def handle_message(msg):
         return _result(mid, {
             "protocolVersion": version,
             "capabilities": {"tools": {"listChanged": False}},
-            "serverInfo": {"name": SERVER_NAME, "title": "AQ Adjuster v1.0", "version": __version__},
-            "instructions": ("AQ Adjuster v1.0 resilience scoring. Use score_aq for the score, "
+            "serverInfo": {"name": SERVER_NAME, "title": "AQ Adjuster v1.1", "version": __version__},
+            "instructions": ("AQ Adjuster v1.1 resilience scoring (v1.0 by default). Use score_aq for the score, "
                              "check_agent_readiness for deployment profiles, run_validation_suite for the "
                              "deterministic validation summary, and verify_evidence_log to check a benchmark "
                              "evidence log's SHA-256. Experimental tool, not a certification."),

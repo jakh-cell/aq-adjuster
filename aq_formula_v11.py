@@ -64,7 +64,7 @@ STATUS = "candidate — NOT YET OFFICIAL (v1.0 in aq_formula.py remains the publ
 COPYRIGHT = aq_formula.COPYRIGHT
 
 # Re-export v1.0 constants and functions unchanged
-V1_0_VERSION = aq_formula.__version__
+V1_0_VERSION = aq_formula.V1_0_VERSION
 DIMENSIONS = list(aq_formula.DIMENSIONS)
 LABELS = dict(aq_formula.LABELS)
 WEIGHTS = dict(aq_formula.WEIGHTS)

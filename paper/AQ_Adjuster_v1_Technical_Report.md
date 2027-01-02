@@ -451,7 +451,7 @@ Five additional public datasets were added in Round 3, bringing the public repos
 1. **SWE-bench AI coding agents (`examples/real_world_swebench_validation.json`, commit `5eab3e1`).** Across 219 Lite and Verified submissions (92,700 task evaluations), **Diversity & independence** was the top breaking skill (49 of 93 alerts), flagging 16 agents with ≥50% overall resolve rate that collapsed on one major repository (e.g., `20241125_enginelabs`: 51.8% overall, 0% on `sphinx-doc/sphinx`). Across 33 agents matched from Lite to held-out Verified with zero fitting, AQ predicted held-out worst-repo collapse better than a plain average or raw solve rate (Spearman ρ 0.8586 vs 0.8278 and 0.8478; binary ROC AUC 0.8860 vs 0.8566), whereas raw Lite solve rate remained best for predicting overall Verified resolve rate (ρ 0.9903 vs 0.9477).
 2. **Server Machine Dataset — SMD (`examples/real_world_smd_validation.json`, commit `ccf7a0d`).** Across 28 production servers (327 outage segments vs 327 matched normal windows = 654 windows), AQ flagged 139/327 outages (42.51%) vs 19/327 normal windows (5.81%), with **Recovery** as the top breaking skill (77/139 alerts) and 12 hidden-risk catches (Linear AQ ≥ 70). Head-to-head ROC AUC tied the plain average (0.7944 vs 0.7943) and beat lowest-skill-only (0.6954). In-range outages were largely missed (2/109 vs 137/218 out-of-range).
 3. **Pre-registered slow-fault drift candidate (`calibration/PREREGISTRATION_SLOWFAULT.md`, commit `cbf863b`; `examples/slowfault_confirmation.json`, commit `39694bc`).** On the known NASA SMAP/MSL contextual-fault weakness (**S2**), the drift check was **CONFIRMED**: detection rose from 1/43 to 11/43 with 0/43 matched-normal false alarms and ROC AUC rose from 0.5370 to 0.7488 (+0.2117). On two fresh bearing datasets (**S1**: NASA IMS 228 windows, FEMTO/PRONOSTIA 486 windows), the check was **NOT CONFIRMED** (IMS ΔAUC −0.0017, FEMTO ΔAUC +0.0059, pooled +0.0021 [−0.0011, +0.0053]; FEMTO FAR +2.47 pp). The drift check remains an experimental candidate.
-4. **Pre-registered AQ v1.1 candidate (`diversity_setup_exempt`) on CWRU bearings (`calibration/PREREGISTRATION_V11.md`, commit `ab8a7de`; `aq_formula_v11.py`; `docs/V1_1_CANDIDATE.md`; `examples/real_world_v11_validation.json`, commit `3893f96`).** **CONFIRMED:** healthy false alarms dropped from 70/70 (100%) to 0/70 (0%) while maintaining 492/492 (100%) fault detection (ROC AUC 1.0000 for both; healthy-vs-faulty gap widened 43.66 → 62.91). Combined with NASA C-MAPSS, this provides two pre-registered confirmations; SWE-bench establishes the guardrail that Diversity must never be exempted when it reflects real system behavior. By owner decision on Dec 26, 2026, v1.1 remains a **candidate** pending further testing and v1.0 stays official.
+4. **Pre-registered AQ v1.1 candidate (`diversity_setup_exempt`) on CWRU bearings (`calibration/PREREGISTRATION_V11.md`, commit `ab8a7de`; `aq_formula_v11.py`; `docs/V1_1.md`; `examples/real_world_v11_validation.json`, commit `3893f96`).** **CONFIRMED:** healthy false alarms dropped from 70/70 (100%) to 0/70 (0%) while maintaining 492/492 (100%) fault detection (ROC AUC 1.0000 for both; healthy-vs-faulty gap widened 43.66 → 62.91). Combined with NASA C-MAPSS, this provides two pre-registered confirmations; SWE-bench establishes the guardrail that Diversity must never be exempted when it reflects real system behavior. By owner decision on Dec 26, 2026, v1.1 remains a **candidate** pending further testing and v1.0 stays official.
 
 ### 8.7 Synthesis: where AQ Adjuster fits best
 
@@ -460,7 +460,7 @@ Across all 17 public datasets, a clear operational pattern emerges: **physical h
 
 ### 8.7 Round 4 (Jan 2027): Third v1.1 confirmation (Solar PV) and fresh slow-fault confirmation (UCR Anomaly Archive)
 
-Two additional pre-registered fresh-data confirmations were executed under locked protocols pushed before scoring, bringing the public repository to **19 real-world datasets, 172,607 records analyzed** (**80,126 scored units**), and **286 passing unit tests**:
+Two additional pre-registered fresh-data confirmations were executed under locked protocols pushed before scoring, bringing the public repository to **19 real-world datasets, 172,607 records analyzed** (**80,126 scored units**), and **304 passing unit tests**:
 
 1. **AQ v1.1 `diversity_setup_exempt` — Third Fresh Confirmation on Solar PV Plant (`calibration/PREREGISTRATION_ROUND4_V11.md`, commit `c933df6`; `examples/real_world_round4_v11_validation.json`, commit `8c2e23e`): CONFIRMED.** On 2,117 held-out 5-minute windows (1,860 healthy vs 257 faulty across 4 fault classes) from a real 5 kW grid-tie solar PV plant (Lazzaretti et al., *Sensors* 2020, Apache-2.0; `environment_or_site_count`), exempting setup-driven Diversity lowered healthy `<35` false alarms from **100.00% (1,860/1,860)** to **1.83% (34/1,860)** (−98.17 pp, non-overlapping 95% Wilson CIs) and raised ROC AUC from **0.9060 to 0.9069** (ΔAUC **+0.0009 [+0.0005, +0.0015]**), catching 170/257 faulty windows (Open Circuit 10/10, Shadowing 147/215, Degradation 13/23, Short-Circuit 0/9) and widening the healthy–faulty gap from +17.71 to +28.88 pts.
 2. **Slow-Fault Drift Check (Candidate) — Fresh Confirmation on UCR Time Series Anomaly Archive (`calibration/PREREGISTRATION_ROUND4_SLOWFAULT.md`, commit `8145885`; `examples/real_world_round4_slowfault_validation.json`, commit `01e7a6f`): CONFIRMED.** Reusing the Round-3 drift statistic unchanged across all 250 KDD Cup 2021 series (500 paired windows), `<35` detection rose from **1.20% (3/250)** to **5.20% (13/250)** with **0.40% (1/250)** matched-normal false alarms (≤10% gate) and paired ΔAUC **+0.0201 [+0.0059, +0.0363]** (AUC 0.5868 → 0.6069; beats plain average 0.5868 and lowest-skill 0.5200). On the 176 strictly in-range anomalies (<5% outside envelope), drift lifted AUC by +0.0291 [+0.0107, +0.0515] yet 0/176 crossed `<35`, confirming that subtle waveform-shape/phase distortions remain an honest limit.
@@ -471,7 +471,7 @@ Run everything with:
 
 \`\`\`bash
 git clone https://github.com/jakh-cell/aq-adjuster.git && cd aq-adjuster
-python3 -m unittest discover -s tests -v          # 286 tests
+python3 -m unittest discover -s tests -v          # 304 tests
 python3 aq_head_to_head.py --out examples/head_to_head.json --print-summary
 python3 aq_calibration_lodo.py --out examples/calibration_lodo.json --print-summary
 python3 aq_confirm_fresh.py --out examples/confirm_fresh.json --print-summary
@@ -483,7 +483,7 @@ python3 aq_alfa_uav_validation.py --out examples/real_world_uav_validation.json
 python3 aq_multiagent_validation.py --out examples/real_world_multiagent_validation.json
 \`\`\`
 
-GitHub Actions CI runs the 286 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
+GitHub Actions CI runs the 304 unit tests, the benchmark and MCP self-tests, and a \`pip install\` smoke test on Python 3.10, 3.11 and 3.12. Floating-point totals use \`math.fsum\` so results are identical across these versions.
 
 | File / artifact | SHA-256 |
 |---|---|
@@ -533,3 +533,13 @@ Machine-readable citation metadata: [\`CITATION.cff\`](../CITATION.cff).
 3. Min, J., Hong, Y., King, C. B., and Meeker, W. Q. (2022). *Journal of the Royal Statistical Society, Series C*, 71, 987–1013. (Cleaning of the California DMV records in DR-AIR.)
 4. Keipour, A., Mousaei, M., and Scherer, S. (2021). ALFA: A dataset for UAV fault and anomaly detection. *The International Journal of Robotics Research*. doi:10.1177/0278364920966642. Dataset: doi:10.1184/R1/12707963.v1.
 5. Cemri, M., Pan, M. Z., Yang, S., Agrawal, L. A., Chopra, B., Tiwari, R., Keutzer, K., Parameswaran, A., Klein, D., Ramchandran, K., Zaharia, M., Gonzalez, J. E., and Stoica, I. (2025). Why Do Multi-Agent LLM Systems Fail? NeurIPS 2025. arXiv:2503.13657.
+
+### Note added Jan 1, 2027: v1.1 is official
+
+On Jan 1, 2027, Jackson Korakianitis approved AQ Adjuster v1.1 as the official formula ([release v1.1.0](https://github.com/jakh-cell/aq-adjuster/releases/tag/v1.1.0)).
+
+v1.1 adds one opt-in rule, the Diversity-Setup Exemption (`diversity_setup_driven` in `aq_formula.py`). It is off by default. With it off, results are exactly v1.0, bit-for-bit. When the caller declares that Diversity & independence is setup-driven, Diversity stays in Linear AQ but cannot trigger the `<35` safeguard. Weights, threshold, slope, bands, and the separate Evidence Confidence are unchanged.
+
+Do not use the flag when Diversity reflects real system behaviour. SWE-bench is the counter-case. The rule passed three pre-registered fresh confirmations: C-MAPSS, CWRU, and Solar PV. The slow-fault drift check stays a separate candidate and is not part of v1.1. See `docs/V1_1.md` and `CHANGELOG.md`. The v1.0.0 release is unchanged.
+
+*Exploratory analysis of public data. Not a safety certificate.*

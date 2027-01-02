@@ -461,7 +461,7 @@ def build_report(derived_obj, loaded_from="committed derived table"):
         },
         "mapping": MAPPING,
         "formula": {
-            "version": "AQ v" + aq_formula.__version__,
+            "version": "AQ v" + aq_formula.V1_0_VERSION,
             "weights": dict(aq_formula.WEIGHTS),
             "bottleneck_threshold": aq_formula.BOTTLENECK_THRESHOLD,
             "bottleneck_slope": aq_formula.BOTTLENECK_SLOPE,
